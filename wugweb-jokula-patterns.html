@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wugweb × Jokula Patterns — Design System Recreation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================
+     WUGWEB DESIGN TOKENS
+     ============================================ */
+  :root {
+    /* Service Colors */
+    --svc-strategy: 210 80% 50%;
+    --svc-engineering: 160 60% 45%;
+    --svc-brand: 280 60% 55%;
+    --svc-experience: 340 70% 55%;
+    --svc-growth: 35 90% 55%;
+    --svc-operations: 200 50% 40%;
+
+    /* Core Palette */
+    --c-bg: #fafaf9;
+    --c-bg-alt: #f0efed;
+    --c-surface: #ffffff;
+    --c-text: #1a1a1a;
+    --c-text-muted: #6b6b6b;
+    --c-border: rgba(0,0,0,0.08);
+    --c-accent: hsl(var(--svc-strategy));
+
+    /* Typography */
+    --f-display: 'Space Grotesk', sans-serif;
+    --f-body: 'Inter', sans-serif;
+
+    /* Spacing */
+    --s-xs: 0.5rem;
+    --s-sm: 1rem;
+    --s-md: 1.5rem;
+    --s-lg: 2.5rem;
+    --s-xl: 4rem;
+    --s-2xl: 6rem;
+    --s-3xl: 10rem;
+
+    /* Radius */
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 20px;
+    --r-xl: 28px;
+    --r-full: 999px;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+    --shadow-xl: 0 20px 60px rgba(0,0,0,0.1);
+  }
+
+  /* ============================================
+     RESET & BASE
+     ============================================ */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--f-body);
+    background: var(--c-bg);
+    color: var(--c-text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ============================================
+     WUGWEB HEADER
+     ============================================ */
+  .wugweb-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(250, 250, 249, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--c-border);
+  }
+  .wugweb-logo {
+    font-family: var(--f-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .wugweb-logo span { color: hsl(var(--svc-strategy)); }
+  .wugweb-nav {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+  .wugweb-nav a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--c-text-muted);
+    transition: color 0.2s;
+  }
+  .wugweb-nav a:hover { color: var(--c-text); }
+  .wugweb-nav .btn-solid {
+    background: var(--c-text);
+    color: white;
+    padding: 10px 20px;
+    border-radius: var(--r-full);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .wugweb-nav .btn-solid:hover {
+    background: hsl(var(--svc-strategy));
+    transform: translateY(-1px);
+  }
+
+  /* ============================================
+     LAYOUT
+     ============================================ */
+  .wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .section {
+    padding: var(--s-3xl) 0;
+  }
+  .section-label {
+    font-family: var(--f-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--c-text-muted);
+    margin-bottom: var(--s-sm);
+  }
+
+  /* ============================================
+     TYPOGRAPHY (WUGWEB STYLE)
+     ============================================ */
+  .t-display {
+    font-family: var(--f-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .t-display-xl {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+  }
+  .t-display-lg {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+  }
+  .t-display-md {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  .t-display-sm {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+  }
+  .t-body-lg {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--c-text-muted);
+  }
+  .t-body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .t-body-sm {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--c-text-muted);
+  }
+  .t-body-xs {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--c-text-muted);
+  }
+
+  /* ============================================
+     BUTTONS (WUGWEB)
+     ============================================ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: var(--r-full);
+    font-family: var(--f-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: none;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--c-text);
+    border: 1.5px solid var(--c-border);
+  }
+  .btn-ghost:hover {
+    border-color: var(--c-text);
+    background: var(--c-text);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .btn-solid {
+    background: var(--c-text);
+    color: white;
+  }
+  .btn-solid:hover {
+    background: hsl(var(--svc-strategy));
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+  .btn-arrow::after {
+    content: '→';
+    transition: transform 0.2s;
+  }
+  .btn-arrow:hover::after {
+    transform: translateX(4px);
+  }
+
+  /* ============================================
+     CARDS (WUGWEB STYLE)
+     ============================================ */
+  .card-wug {
+    background: var(--c-surface);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    border: 1px solid var(--c-border);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .card-wug:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+  }
+  .card-wug-media {
+    aspect-ratio: 16/10;
+    overflow: hidden;
+    position: relative;
+  }
+  .card-wug-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .card-wug:hover .card-wug-media img {
+    transform: scale(1.03);
+  }
+  .card-wug-body {
+    padding: var(--s-md);
+  }
+  .card-wug-chip {
+    display: inline-block;
+    padding: 4px 12px;
+    background: var(--c-bg-alt);
+    border-radius: var(--r-full);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--s-xs);
+  }
+  .card-wug-title {
+    font-family: var(--f-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-top: var(--s-xs);
+  }
+  .card-wug-meta {
+    display: flex;
+    gap: 12px;
+    margin-top: var(--s-xs);
+  }
+
+  /* ============================================
+     WORK CARD (WUGWEB PORTFOLIO)
+     ============================================ */
+  .work-card {
+    position: relative;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: var(--c-bg-alt);
+  }
+  .work-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .work-card:hover img {
+    transform: scale(1.05);
+  }
+  .work-card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: var(--s-md);
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: white;
+    transform: translateY(10px);
+    opacity: 0;
+    transition: all 0.3s;
+  }
+  .work-card:hover .work-card-content {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .work-card-tags {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .work-card-tag {
+    padding: 3px 10px;
+    background: rgba(255,255,255,0.2);
+    border-radius: var(--r-full);
+    font-size: 0.7rem;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+  }
+  .work-card-client {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-bottom: 4px;
+  }
+  .work-card-title {
+    font-family: var(--f-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  /* ============================================
+     SECTOR CARD (WUGWEB)
+     ============================================ */
+  .sector-card-wug {
+    display: flex;
+    align-items: center;
+    gap: var(--s-md);
+    padding: var(--s-md) var(--s-lg);
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-lg);
+    transition: all 0.25s;
+  }
+  .sector-card-wug:hover {
+    border-color: hsl(var(--svc-strategy));
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .sector-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--r-md);
+    background: hsl(var(--svc-strategy) / 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .sector-name {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .sector-desc {
+    font-size: 0.8rem;
+    color: var(--c-text-muted);
+    margin-top: 2px;
+  }
+
+  /* ============================================
+     LOGO GRID (WUGWEB SCATTERED)
+     ============================================ */
+  .logo-scatter {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+  }
+  .logo-tile-wug {
+    position: absolute;
+    padding: 16px 24px;
+    background: var(--c-surface);
+    border-radius: var(--r-md);
+    border: 1px solid var(--c-border);
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--c-text-muted);
+    transition: all 0.3s;
+    box-shadow: var(--shadow-sm);
+  }
+  .logo-tile-wug:hover {
+    transform: rotate(0deg) scale(1.1) !important;
+    box-shadow: var(--shadow-lg);
+    z-index: 10;
+  }
+
+  /* ============================================
+     TAG FIELD (WUGWEB SERVICES)
+     ============================================ */
+  .tag-field-wug {
+    position: relative;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tag-wug {
+    position: absolute;
+    padding: 20px 28px;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-md);
+    max-width: 280px;
+    transition: all 0.3s;
+    cursor: grab;
+  }
+  .tag-wug:hover {
+    box-shadow: var(--shadow-xl);
+    transform: scale(1.05) rotate(0deg) !important;
+    z-index: 10;
+  }
+  .tag-wug-title {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+  .tag-wug-desc {
+    font-size: 0.8rem;
+    color: var(--c-text-muted);
+    line-height: 1.5;
+  }
+  .tag-wug-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+  }
+
+  /* ============================================
+     VENN DIAGRAM (WUGWEB)
+     ============================================ */
+  .venn-wug {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: var(--s-lg) auto;
+  }
+  .venn-circle {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    opacity: 0.6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+  }
+  .venn-c1 { top: 0; left: 50%; transform: translateX(-50%); background: hsl(var(--svc-strategy)); }
+  .venn-c2 { bottom: 0; left: 10px; background: hsl(var(--svc-engineering)); }
+  .venn-c3 { bottom: 0; right: 10px; background: hsl(var(--svc-brand)); }
+  .venn-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -30%);
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--c-text);
+    background: white;
+    padding: 8px 16px;
+    border-radius: var(--r-full);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ============================================
+     BREAKBAR (WUGWEB REINTERPRETATION)
+     ============================================ */
+  .ticker-wug {
+    background: var(--c-text);
+    color: white;
+    padding: 16px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-radius: var(--r-md);
+  }
+  .ticker-track {
+    display: inline-flex;
+    animation: ticker 25s linear infinite;
+  }
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    padding: 0 32px;
+    font-family: var(--f-display);
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+  .ticker-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ============================================
+     QUOTE (WUGWEB)
+     ============================================ */
+  .quote-wug {
+    padding: var(--s-xl);
+    background: var(--c-surface);
+    border-radius: var(--r-xl);
+    border: 1px solid var(--c-border);
+    position: relative;
+  }
+  .quote-wug::before {
+    content: '"';
+    font-family: var(--f-display);
+    font-size: 6rem;
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    opacity: 0.08;
+    line-height: 1;
+  }
+  .quote-wug-text {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
+  }
+  .quote-wug-author {
+    margin-top: var(--s-md);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--c-text-muted);
+  }
+
+  /* ============================================
+     STAT (WUGWEB)
+     ============================================ */
+  .stat-wug {
+    padding: var(--s-lg);
+    background: var(--c-surface);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--c-border);
+    text-align: center;
+  }
+  .stat-wug-number {
+    font-family: var(--f-display);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(135deg, hsl(var(--svc-strategy)), hsl(var(--svc-brand)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-wug-label {
+    font-size: 0.85rem;
+    color: var(--c-text-muted);
+    margin-top: 8px;
+  }
+
+  /* ============================================
+     GRIDS
+     ============================================ */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-md); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-md); }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-md); }
+  .grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--s-sm); }
+
+  /* ============================================
+     TONE RECESSED
+     ============================================ */
+  .tone-recessed {
+    background: var(--c-bg-alt);
+    border-radius: var(--r-xl);
+    padding: var(--s-xl);
+  }
+
+  /* ============================================
+     BADGE (WUGWEB CHIP)
+     ============================================ */
+  .chip-wug {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: hsl(var(--svc-strategy) / 0.1);
+    color: hsl(var(--svc-strategy));
+    border-radius: var(--r-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .chip-wug.green { background: hsl(var(--svc-engineering) / 0.1); color: hsl(var(--svc-engineering)); }
+  .chip-wug.purple { background: hsl(var(--svc-brand) / 0.1); color: hsl(var(--svc-brand)); }
+  .chip-wug.pink { background: hsl(var(--svc-experience) / 0.1); color: hsl(var(--svc-experience)); }
+  .chip-wug.orange { background: hsl(var(--svc-growth) / 0.1); color: hsl(var(--svc-growth)); }
+
+  /* ============================================
+     FORM (WUGWEB)
+     ============================================ */
+  .form-wug {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .form-wug input,
+  .form-wug textarea {
+    padding: 14px 20px;
+    border: 1.5px solid var(--c-border);
+    border-radius: var(--r-md);
+    font-family: var(--f-body);
+    font-size: 0.95rem;
+    background: var(--c-surface);
+    transition: border-color 0.2s;
+  }
+  .form-wug input:focus,
+  .form-wug textarea:focus {
+    outline: none;
+    border-color: hsl(var(--svc-strategy));
+  }
+
+  /* ============================================
+     HERO (WUGWEB)
+     ============================================ */
+  .hero-wug {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-wug::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, hsl(var(--svc-strategy) / 0.08), transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-wug::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, hsl(var(--svc-brand) / 0.06), transparent 70%);
+    border-radius: 50%;
+  }
+
+  /* ============================================
+     PATTERN TILES (JOKULA PATTERNS IN WUGWEB STYLE)
+     ============================================ */
+  .pattern-tile {
+    aspect-ratio: 1;
+    border-radius: var(--r-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .pattern-tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+    border-radius: inherit;
+  }
+  .pattern-tile.checkered::after {
+    background-image:
+      linear-gradient(45deg, rgba(0,0,0,0.2) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(0,0,0,0.2) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(0,0,0,0.2) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.2) 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  }
+  .pattern-tile.stripes::after {
+    background: repeating-linear-gradient(45deg, rgba(0,0,0,0.15), rgba(0,0,0,0.15) 2px, transparent 2px, transparent 10px);
+  }
+  .pattern-tile.spiral::after {
+    background: repeating-conic-gradient(rgba(0,0,0,0.1) 0% 25%, transparent 0% 50%) 0 0 / 30px 30px;
+  }
+  .pattern-tile.wavy::after {
+    background: repeating-radial-gradient(circle at 50% 50%, rgba(0,0,0,0.1) 0px, rgba(0,0,0,0.1) 2px, transparent 2px, transparent 15px);
+  }
+
+  /* ============================================
+     RESPONSIVE
+     ============================================ */
+  @media (max-width: 768px) {
+    .wrap { padding: 0 20px; }
+    .grid-2, .grid-3, .grid-4, .grid-6 { grid-template-columns: 1fr; }
+    .wugweb-nav { display: none; }
+    .hero-wug { min-height: 80vh; }
+    .tag-field-wug { min-height: auto; }
+    .tag-wug { position: relative; max-width: 100%; margin-bottom: 12px; }
+  }
+
+  /* ============================================
+     UTILITY
+     ============================================ */
+  .mt-sm { margin-top: var(--s-sm); }
+  .mt-md { margin-top: var(--s-md); }
+  .mt-lg { margin-top: var(--s-lg); }
+  .mt-xl { margin-top: var(--s-xl); }
+  .mb-sm { margin-bottom: var(--s-sm); }
+  .mb-md { margin-bottom: var(--s-md); }
+  .mb-lg { margin-bottom: var(--s-lg); }
+  .mb-xl { margin-bottom: var(--s-xl); }
+  .text-center { text-align: center; }
+  .flex-center { display: flex; align-items: center; justify-content: center; }
+  .gap-sm { gap: var(--s-sm); }
+  .gap-md { gap: var(--s-md); }
+  .inline-flex { display: inline-flex; }
+  .flex-wrap { flex-wrap: wrap; }
+
+  /* Demo section separator */
+  .demo-section {
+    border-top: 1px solid var(--c-border);
+    padding-top: var(--s-3xl);
+    margin-top: var(--s-3xl);
+  }
+  .demo-section:first-of-type {
+    border-top: none;
+    margin-top: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     WUGWEB HEADER
+     ============================================ -->
+<header class="wugweb-header">
+  <div class="wugweb-logo">wug<span>web</span> × patterns</div>
+  <nav class="wugweb-nav">
+    <a href="#hero-pattern">Hero</a>
+    <a href="#intro-pattern">Intro</a>
+    <a href="#services-pattern">Services</a>
+    <a href="#work-pattern">Work</a>
+    <a href="#logos-pattern">Logos</a>
+    <a href="#articles-pattern">Articles</a>
+    <a href="#contact-pattern">Contact</a>
+    <a href="#contact-pattern" class="btn-solid">Get in touch</a>
+  </nav>
+</header>
+
+<!-- ============================================
+     MAIN CONTENT
+     ============================================ -->
+<main>
+
+<!-- ==========================================
+     SECTION 1: HERO (Jokula Hero → Wugweb Style)
+     ========================================== -->
+<section class="hero-wug" id="hero-pattern">
+  <div class="wrap">
+    <div class="section-label">Pattern 01 — Hero</div>
+    <h1 class="t-display t-display-xl mb-lg" style="max-width: 800px;">
+      Where vision<br>meets velocity
+    </h1>
+    <p class="t-body-lg mb-xl" style="max-width: 600px;">
+      We craft brands, interfaces, and experiences that people love. Every pixel serves a purpose, every interaction tells a story.
+    </p>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <a href="#services-pattern" class="btn btn-ghost btn-arrow">Explore patterns</a>
+      <a href="#contact-pattern" class="btn btn-solid btn-arrow">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- Ticker / Breakbar -->
+<div class="wrap">
+  <div class="ticker-wug">
+    <div class="ticker-track">
+      <span class="ticker-item">Probably the hardest part about design <span class="ticker-dot" style="background: hsl(var(--svc-strategy));"></span></span>
+      <span class="ticker-item">Experience is everything <span class="ticker-dot" style="background: hsl(var(--svc-brand));"></span></span>
+      <span class="ticker-item">Everything is an experience <span class="ticker-dot" style="background: hsl(var(--svc-engineering));"></span></span>
+      <span class="ticker-item">Design is intelligence made visible <span class="ticker-dot" style="background: hsl(var(--svc-experience));"></span></span>
+      <span class="ticker-item">Probably the hardest part about design <span class="ticker-dot" style="background: hsl(var(--svc-strategy));"></span></span>
+      <span class="ticker-item">Experience is everything <span class="ticker-dot" style="background: hsl(var(--svc-brand));"></span></span>
+      <span class="ticker-item">Everything is an experience <span class="ticker-dot" style="background: hsl(var(--svc-engineering));"></span></span>
+      <span class="ticker-item">Design is intelligence made visible <span class="ticker-dot" style="background: hsl(var(--svc-experience));"></span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================
+     SECTION 2: INTRO STATEMENT (Jokula "What we do" → Wugweb)
+     ========================================== -->
+<section class="section" id="intro-pattern">
+  <div class="wrap">
+    <div class="section-label">Pattern 02 — Intro Statement</div>
+    <h2 class="t-display t-display-lg mb-lg" style="max-width: 700px;">
+      We create user-friendly solutions guided by accessibility and performance
+    </h2>
+    <div class="grid-2" style="align-items: start;">
+      <div>
+        <p class="t-body-lg">
+          We design and build digital products, websites and brand systems that look good and work for the people who use them.
+        </p>
+        <p class="t-body mt-md">
+          Obsessed with user experiences since 2015, companies large and small have turned to us for transformative UX, UI, and branding.
+        </p>
+      </div>
+      <div class="venn-wug">
+        <div class="venn-circle venn-c1">strategy</div>
+        <div class="venn-circle venn-c2">technology</div>
+        <div class="venn-circle venn-c3">design</div>
+        <div class="venn-core">we are here</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 3: SERVICES (Jokula Service Rows → Wugweb Tag Field)
+     ========================================== -->
+<section class="section" id="services-pattern">
+  <div class="wrap">
+    <div class="tone-recessed">
+      <div class="section-label">Pattern 03 — Services</div>
+      <h2 class="t-display t-display-lg mb-md">UI/UX design and brand systems that drive meaning</h2>
+      <p class="t-body-lg mb-xl" style="max-width: 600px;">The unexpected is becoming the norm. We build digital products ready for what is possible.</p>
+
+      <div class="tag-field-wug">
+        <div class="tag-wug" style="top: 5%; left: 5%; transform: rotate(-6deg);">
+          <div class="tag-wug-title"><span class="tag-wug-dot" style="background: hsl(var(--svc-strategy));"></span>Analysis</div>
+          <div class="tag-wug-desc">Our experts study projects to analyze challenges, opportunities, target audiences and user stories.</div>
+        </div>
+        <div class="tag-wug" style="top: 0%; right: 10%; transform: rotate(4deg);">
+          <div class="tag-wug-title"><span class="tag-wug-dot" style="background: hsl(var(--svc-brand));"></span>User Experience</div>
+          <div class="tag-wug-desc">The user's experience shapes their long-term opinion of the company.</div>
+        </div>
+        <div class="tag-wug" style="top: 40%; left: 15%; transform: rotate(-3deg);">
+          <div class="tag-wug-title"><span class="tag-wug-dot" style="background: hsl(var(--svc-experience));"></span>Design</div>
+          <div class="tag-wug-desc">All that we create is designed for ease of access and effective communication.</div>
+        </div>
+        <div class="tag-wug" style="top: 35%; right: 5%; transform: rotate(7deg);">
+          <div class="tag-wug-title"><span class="tag-wug-dot" style="background: hsl(var(--svc-engineering));"></span>Iteration</div>
+          <div class="tag-wug-desc">From Q&A to final hand-off — our job isn't done until it's done.</div>
+        </div>
+        <div class="tag-wug" style="bottom: 5%; left: 30%; transform: rotate(-2deg);">
+          <div class="tag-wug-title"><span class="tag-wug-dot" style="background: hsl(var(--svc-growth));"></span>Development</div>
+          <div class="tag-wug-desc">Scalable web solutions and custom digital products across platforms.</div>
+        </div>
+        <div class="tag-wug" style="bottom: 10%; right: 20%; transform: rotate(5deg);">
+          <div class="tag-wug-title"><span class="tag-wug-dot" style="background: hsl(var(--svc-operations));"></span>Accessibility</div>
+          <div class="tag-wug-desc">Inclusive by design — accessibility shaped every decision we made.</div>
+        </div>
+      </div>
+
+      <div class="text-center mt-xl">
+        <a href="#" class="btn btn-ghost btn-arrow">View all services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 4: WORK / PROJECTS (Jokula Masonry → Wugweb Grid)
+     ========================================== -->
+<section class="section" id="work-pattern">
+  <div class="wrap">
+    <div class="section-label">Pattern 04 — Work / Projects</div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px;" class="mb-xl">
+      <h2 class="t-display t-display-lg" style="max-width: 500px;">Work that leads with clarity and delivers with impact</h2>
+      <a href="#" class="btn btn-ghost btn-arrow">View case studies</a>
+    </div>
+
+    <div class="grid-3">
+      <a href="#" class="work-card">
+        <img src="https://cdn.wugweb.com/wp-content/uploads/2026/12/buyer-ux-agency-cover.webp" alt="Adneto project">
+        <div class="work-card-content">
+          <div class="work-card-tags">
+            <span class="work-card-tag">UI Design</span>
+            <span class="work-card-tag">Content Strategy</span>
+          </div>
+          <div class="work-card-client">University of Iceland</div>
+          <div class="work-card-title">Accessible design for higher education</div>
+        </div>
+      </a>
+      <a href="#" class="work-card">
+        <img src="https://cdn.wugweb.com/wp-content/uploads/2026/12/buyer-cost-cover.webp" alt="Cost project">
+        <div class="work-card-content">
+          <div class="work-card-tags">
+            <span class="work-card-tag">UX Design</span>
+            <span class="work-card-tag">UI Design</span>
+          </div>
+          <div class="work-card-client">Volcano Express</div>
+          <div class="work-card-title">Accessible doesn't mean boring</div>
+        </div>
+      </a>
+      <a href="#" class="work-card">
+        <img src="https://cdn.wugweb.com/wp-content/uploads/2026/12/buyer-redesign-rebuild-cover.webp" alt="Redesign project">
+        <div class="work-card-content">
+          <div class="work-card-tags">
+            <span class="work-card-tag">UX Design</span>
+            <span class="work-card-tag">Branding</span>
+          </div>
+          <div class="work-card-client">Fuglar</div>
+          <div class="work-card-title">Brand identity for Iceland's birds</div>
+        </div>
+      </a>
+      <a href="#" class="work-card">
+        <img src="https://i0.wp.com/cdn.wugweb.com/assets/logos/18_Adtech.png?resize=1500%2C876&ssl=1" alt="Adneto">
+        <div class="work-card-content">
+          <div class="work-card-tags">
+            <span class="work-card-tag">Design System</span>
+          </div>
+          <div class="work-card-client">Asembla</div>
+          <div class="work-card-title">Crafting Digital Authority</div>
+        </div>
+      </a>
+      <a href="#" class="work-card">
+        <img src="https://cdn.wugweb.com/wp-content/uploads/2026/12/buyer-ux-agency-cover.webp" alt="Walmart">
+        <div class="work-card-content">
+          <div class="work-card-tags">
+            <span class="work-card-tag">Web Design</span>
+            <span class="work-card-tag">Development</span>
+          </div>
+          <div class="work-card-client">Walmart</div>
+          <div class="work-card-title">Enterprise web solution</div>
+        </div>
+      </a>
+      <a href="#" class="work-card">
+        <img src="https://cdn.wugweb.com/wp-content/uploads/2026/12/buyer-cost-cover.webp" alt="Pirate Party">
+        <div class="work-card-content">
+          <div class="work-card-tags">
+            <span class="work-card-tag">Branding</span>
+            <span class="work-card-tag">Campaign</span>
+          </div>
+          <div class="work-card-client">The Pirate Party</div>
+          <div class="work-card-title">Political campaign design</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 5: LOGOS (Jokula Client Grid → Wugweb Scatter)
+     ========================================== -->
+<section class="section" id="logos-pattern">
+  <div class="wrap">
+    <div class="section-label">Pattern 05 — Client Logos</div>
+    <h2 class="t-display t-display-lg mb-xl text-center">Trusted by <span style="color: hsl(var(--svc-strategy));">leading brands</span></h2>
+
+    <div class="logo-scatter">
+      <div class="logo-tile-wug" style="top: 10%; left: 15%; transform: rotate(-3deg);">University of Iceland</div>
+      <div class="logo-tile-wug" style="top: 5%; left: 45%; transform: rotate(2deg);">Walmart</div>
+      <div class="logo-tile-wug" style="top: 15%; right: 15%; transform: rotate(-5deg);">Advania</div>
+      <div class="logo-tile-wug" style="top: 35%; left: 8%; transform: rotate(4deg);">National Hospital</div>
+      <div class="logo-tile-wug" style="top: 30%; left: 38%; transform: rotate(-2deg);">Volcano Express</div>
+      <div class="logo-tile-wug" style="top: 40%; right: 10%; transform: rotate(6deg);">Björninn</div>
+      <div class="logo-tile-wug" style="bottom: 25%; left: 20%; transform: rotate(-4deg);">Pirate Party</div>
+      <div class="logo-tile-wug" style="bottom: 30%; left: 50%; transform: rotate(3deg);">Token Express</div>
+      <div class="logo-tile-wug" style="bottom: 20%; right: 20%; transform: rotate(-6deg);">Gefum Saman</div>
+      <div class="logo-tile-wug" style="bottom: 5%; left: 35%; transform: rotate(2deg);">Nova</div>
+      <div class="logo-tile-wug" style="top: 55%; left: 5%; transform: rotate(5deg);">Ölgerðin</div>
+      <div class="logo-tile-wug" style="bottom: 10%; right: 35%; transform: rotate(-3deg);">SVEF</div>
+    </div>
+
+    <div class="text-center mt-xl">
+      <div style="padding: 30px; border: 2px dashed var(--c-border); border-radius: var(--r-lg); max-width: 300px; margin: 0 auto;">
+        <p style="font-weight: 600;">Drop your logo here</p>
+        <p class="t-body-xs">We reserved this spot for you</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 6: SECTORS (Jokula Patterns → Wugweb Industries)
+     ========================================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-label">Pattern 06 — Pattern Tiles</div>
+    <h2 class="t-display t-display-lg mb-md">Decorative patterns system</h2>
+    <p class="t-body-lg mb-xl" style="max-width: 600px;">Background patterns used across cards, panels, and decorative elements — reinterpreted in Wugweb style.</p>
+
+    <div class="grid-6">
+      <div class="pattern-tile checkered" style="background: hsl(var(--svc-strategy) / 0.15);">🧊</div>
+      <div class="pattern-tile stripes" style="background: hsl(var(--svc-experience) / 0.15);">💀</div>
+      <div class="pattern-tile spiral" style="background: hsl(var(--svc-engineering) / 0.15);">🚦</div>
+      <div class="pattern-tile wavy" style="background: hsl(var(--svc-growth) / 0.15);">👁️</div>
+      <div class="pattern-tile checkered" style="background: hsl(var(--svc-brand) / 0.15);">🤖</div>
+      <div class="pattern-tile stripes" style="background: hsl(var(--svc-strategy) / 0.15);">📺</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 7: ARTICLES (Jokula Article Cards → Wugweb Blog)
+     ========================================== -->
+<section class="section" id="articles-pattern">
+  <div class="wrap">
+    <div class="section-label">Pattern 07 — Articles / Blog</div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px;" class="mb-xl">
+      <h2 class="t-display t-display-lg" style="max-width: 500px;">Thoughts on design, product and strategy</h2>
+      <a href="#" class="btn btn-ghost btn-arrow">View all articles</a>
+    </div>
+
+    <div class="grid-3">
+      <a href="#" class="card-wug">
+        <div class="card-wug-media">
+          <img src="https://cdn.wugweb.com/wp-content/uploads/2026/12/buyer-ux-agency-cover.webp" alt="Article cover">
+        </div>
+        <div class="card-wug-body">
+          <span class="card-wug-chip">Design</span>
+          <div class="card-wug-meta">
+            <span class="t-body-xs">07 Dec, 26</span>
+            <span class="t-body-xs">· 2 Min Read</span>
+          </div>
+          <h3 class="card-wug-title">Is User Experience a Matter of Life and Death?</h3>
+        </div>
+      </a>
+      <a href="#" class="card-wug">
+        <div class="card-wug-media">
+          <img src="https://cdn.wugweb.com/wp-content/uploads/2026/12/buyer-cost-cover.webp" alt="Article cover">
+        </div>
+        <div class="card-wug-body">
+          <span class="card-wug-chip">Accessibility</span>
+          <div class="card-wug-meta">
+            <span class="t-body-xs">15 Nov, 26</span>
+            <span class="t-body-xs">· 3 Min Read</span>
+          </div>
+          <h3 class="card-wug-title">Why you shouldn't skip 'Skip navigation'</h3>
+        </div>
+      </a>
+      <a href="#" class="card-wug">
+        <div class="card-wug-media">
+          <img src="https://cdn.wugweb.com/wp-content/uploads/2026/12/buyer-redesign-rebuild-cover.webp" alt="Article cover">
+        </div>
+        <div class="card-wug-body">
+          <span class="card-wug-chip">UX Research</span>
+          <div class="card-wug-meta">
+            <span class="t-body-xs">02 Oct, 26</span>
+            <span class="t-body-xs">· 4 Min Read</span>
+          </div>
+          <h3 class="card-wug-title">What does our eye scanner do?</h3>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 8: QUOTE + STATS (Jokula → Wugweb)
+     ========================================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-label">Pattern 08 — Quote + Stats</div>
+    <div class="grid-2" style="align-items: start;">
+      <div class="quote-wug">
+        <p class="quote-wug-text">They delivered innovative and elegant solutions that significantly enhanced the user experience and supported users in achieving their goals.</p>
+        <p class="quote-wug-author">— The University of Iceland Web Team</p>
+      </div>
+      <div class="grid-3" style="grid-template-columns: 1fr; gap: 12px;">
+        <div class="stat-wug">
+          <div class="stat-wug-number">83</div>
+          <div class="stat-wug-label">Figma pages created</div>
+        </div>
+        <div class="stat-wug">
+          <div class="stat-wug-number">3k</div>
+          <div class="stat-wug-label">Figma elements created</div>
+        </div>
+        <div class="stat-wug">
+          <div class="stat-wug-number">1041</div>
+          <div class="stat-wug-label">Comments resolved</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 9: CASE STUDY STATEMENT (Jokula → Wugweb)
+     ========================================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-label">Pattern 09 — Case Study Statement</div>
+    <div class="grid-2" style="align-items: start;">
+      <div style="padding: var(--s-xl); background: var(--c-surface); border-radius: var(--r-xl); border: 1px solid var(--c-border);">
+        <span class="chip-wug mb-md" style="display: inline-flex;">UX Design</span>
+        <h3 class="t-display t-display-md mt-md">Built around users</h3>
+        <p class="t-body-lg mt-md">We inherited wireframes and built on user research to shape a clean, user-focused interface. Modular design components let editors build pages that adapt to any content.</p>
+      </div>
+      <div>
+        <div style="aspect-ratio: 16/10; background: var(--c-bg-alt); border-radius: var(--r-lg); margin-bottom: 12px; display: flex; align-items: center; justify-content: center;">
+          <img src="https://cdn.wugweb.com/wp-content/uploads/2026/12/buyer-ux-agency-cover.webp" alt="Case study image" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-lg);">
+        </div>
+        <div class="grid-2">
+          <div style="aspect-ratio: 1; background: var(--c-bg-alt); border-radius: var(--r-md); display: flex; align-items: center; justify-content: center;">
+            <img src="https://cdn.wugweb.com/wp-content/uploads/2026/12/buyer-cost-cover.webp" alt="Detail" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-md);">
+          </div>
+          <div style="aspect-ratio: 1; background: var(--c-bg-alt); border-radius: var(--r-md); display: flex; align-items: center; justify-content: center;">
+            <img src="https://cdn.wugweb.com/wp-content/uploads/2026/12/buyer-redesign-rebuild-cover.webp" alt="Detail" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-md);">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 10: MEGA TICKER (Jokula "See Our Work" → Wugweb)
+     ========================================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-label">Pattern 10 — Mega Ticker</div>
+    <div class="ticker-wug" style="padding: 28px 0; border-radius: var(--r-xl);">
+      <div class="ticker-track" style="animation-duration: 18s;">
+        <span class="ticker-item" style="font-size: 2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">SEE OUR WORK <span class="ticker-dot" style="background: hsl(var(--svc-strategy)); width: 12px; height: 12px;"></span></span>
+        <span class="ticker-item" style="font-size: 2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">SEE OUR WORK <span class="ticker-dot" style="background: hsl(var(--svc-brand)); width: 12px; height: 12px;"></span></span>
+        <span class="ticker-item" style="font-size: 2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">SEE OUR WORK <span class="ticker-dot" style="background: hsl(var(--svc-engineering)); width: 12px; height: 12px;"></span></span>
+        <span class="ticker-item" style="font-size: 2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">SEE OUR WORK <span class="ticker-dot" style="background: hsl(var(--svc-experience)); width: 12px; height: 12px;"></span></span>
+        <span class="ticker-item" style="font-size: 2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">SEE OUR WORK <span class="ticker-dot" style="background: hsl(var(--svc-growth)); width: 12px; height: 12px;"></span></span>
+        <span class="ticker-item" style="font-size: 2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">SEE OUR WORK <span class="ticker-dot" style="background: hsl(var(--svc-operations)); width: 12px; height: 12px;"></span></span>
+        <span class="ticker-item" style="font-size: 2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">SEE OUR WORK <span class="ticker-dot" style="background: hsl(var(--svc-strategy)); width: 12px; height: 12px;"></span></span>
+        <span class="ticker-item" style="font-size: 2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">SEE OUR WORK <span class="ticker-dot" style="background: hsl(var(--svc-brand)); width: 12px; height: 12px;"></span></span>
+        <span class="ticker-item" style="font-size: 2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">SEE OUR WORK <span class="ticker-dot" style="background: hsl(var(--svc-engineering)); width: 12px; height: 12px;"></span></span>
+        <span class="ticker-item" style="font-size: 2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">SEE OUR WORK <span class="ticker-dot" style="background: hsl(var(--svc-experience)); width: 12px; height: 12px;"></span></span>
+        <span class="ticker-item" style="font-size: 2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">SEE OUR WORK <span class="ticker-dot" style="background: hsl(var(--svc-growth)); width: 12px; height: 12px;"></span></span>
+        <span class="ticker-item" style="font-size: 2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">SEE OUR WORK <span class="ticker-dot" style="background: hsl(var(--svc-operations)); width: 12px; height: 12px;"></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 11: LOCATIONS (Jokula → Wugweb)
+     ========================================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-label">Pattern 11 — Location Cards</div>
+    <h2 class="t-display t-display-lg mb-xl">Where we are</h2>
+    <div class="grid-4">
+      <div style="padding: var(--s-lg); background: var(--c-surface); border-radius: var(--r-lg); border: 1px solid var(--c-border);">
+        <div style="font-family: var(--f-display); font-size: 2rem; font-weight: 700;">17:53</div>
+        <div style="font-weight: 600; margin-top: 4px;">Denver, CO</div>
+        <div class="t-body-sm" style="margin-top: 4px; font-style: italic;">Coffee brewed, ideas stewing!</div>
+      </div>
+      <div style="padding: var(--s-lg); background: var(--c-surface); border-radius: var(--r-lg); border: 1px solid var(--c-border);">
+        <div style="font-family: var(--f-display); font-size: 2rem; font-weight: 700;">01:53</div>
+        <div style="font-weight: 600; margin-top: 4px;">Stockholm</div>
+        <div class="t-body-sm" style="margin-top: 4px; font-style: italic;">Kanelbullar and code.</div>
+      </div>
+      <div style="padding: var(--s-lg); background: var(--c-surface); border-radius: var(--r-lg); border: 1px solid var(--c-border);">
+        <div style="font-family: var(--f-display); font-size: 2rem; font-weight: 700;">00:53</div>
+        <div style="font-weight: 600; margin-top: 4px;">Reykjavík</div>
+        <div class="t-body-sm" style="margin-top: 4px; font-style: italic;">Dark and quiet.</div>
+      </div>
+      <div style="padding: var(--s-lg); background: var(--c-surface); border-radius: var(--r-lg); border: 1px solid var(--c-border);">
+        <div style="font-family: var(--f-display); font-size: 2rem; font-weight: 700;">01:53</div>
+        <div style="font-weight: 600; margin-top: 4px;">Granada</div>
+        <div class="t-body-sm" style="margin-top: 4px; font-style: italic;">Tortilla española!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 12: CTA (Jokula → Wugweb)
+     ========================================== -->
+<section class="section" id="contact-pattern">
+  <div class="wrap">
+    <div class="section-label">Pattern 12 — Contact CTA</div>
+    <div class="tone-recessed" style="text-align: center;">
+      <h2 class="t-display t-display-lg mb-md">Together, we can achieve great things.</h2>
+      <p class="t-body-lg mb-xl" style="max-width: 500px; margin: 0 auto;">Let's have coffee. It's on us! We'd love to hear about your project and explore how we can help.</p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="#" class="btn btn-solid btn-arrow">Get in touch</a>
+        <a href="#" class="btn btn-ghost btn-arrow">View our work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 13: BENTO COMPOSITIONS
+     ========================================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-label">Pattern 13 — Bento Compositions</div>
+    <h2 class="t-display t-display-lg mb-xl">Bento grid possibilities</h2>
+
+    <!-- Bento 1: Hero + Tagline -->
+    <div class="grid-2 mb-md">
+      <div style="padding: var(--s-xl); background: var(--c-surface); border-radius: var(--r-lg); border: 1px solid var(--c-border);">
+        <h3 class="t-display t-display-md">Catchy title goes here*</h3>
+      </div>
+      <div style="padding: var(--s-xl); background: var(--c-surface); border-radius: var(--r-lg); border: 1px solid var(--c-border); display: flex; align-items: flex-end;">
+        <p class="t-body-lg" style="text-align: right; width: 100%;">We craft brands, interfaces, and experiences that people love</p>
+      </div>
+    </div>
+
+    <!-- Bento 2: Badge + Content + Pattern -->
+    <div class="grid-3 mb-md">
+      <div style="padding: var(--s-lg); background: var(--c-surface); border-radius: var(--r-lg); border: 1px solid var(--c-border); display: flex; align-items: flex-end;">
+        <div>
+          <span class="chip-wug">What we do</span>
+          <h3 class="t-display t-display-sm mt-sm">Experience is everything</h3>
+        </div>
+      </div>
+      <div class="pattern-tile" style="background: hsl(var(--svc-experience) / 0.15); aspect-ratio: auto; min-height: 180px;">
+        <div style="position:absolute;inset:0;opacity:0.15;background-image: linear-gradient(45deg, rgba(0,0,0,0.2) 25%, transparent 25%), linear-gradient(-45deg, rgba(0,0,0,0.2) 25%, transparent 25%);background-size: 20px 20px;border-radius: inherit;"></div>
+      </div>
+      <div style="padding: var(--s-lg); background: var(--c-surface); border-radius: var(--r-lg); border: 1px solid var(--c-border); display: flex; flex-direction: column; justify-content: space-between;">
+        <p class="t-body-sm">And everything is an experience. That's why we focus on creating a good experience.</p>
+        <a href="#" class="btn btn-ghost" style="align-self: flex-start; margin-top: 12px; padding: 10px 20px; font-size: 0.8rem;">Discover</a>
+      </div>
+    </div>
+
+    <!-- Bento 3: Work thumbnails -->
+    <div class="grid-4 mb-md">
+      <div style="aspect-ratio: 1; background: linear-gradient(135deg, hsl(var(--svc-strategy) / 0.3), hsl(var(--svc-brand) / 0.3)); border-radius: var(--r-lg);"></div>
+      <div style="aspect-ratio: 1; background: linear-gradient(135deg, hsl(var(--svc-experience) / 0.3), hsl(var(--svc-growth) / 0.3)); border-radius: var(--r-lg);"></div>
+      <div style="aspect-ratio: 1; background: linear-gradient(135deg, hsl(var(--svc-engineering) / 0.3), hsl(var(--svc-strategy) / 0.3)); border-radius: var(--r-lg);"></div>
+      <div style="aspect-ratio: 1; background: linear-gradient(135deg, hsl(var(--svc-brand) / 0.3), hsl(var(--svc-experience) / 0.3)); border-radius: var(--r-lg);"></div>
+    </div>
+
+    <!-- Bento 4: Stats row -->
+    <div class="grid-3 mb-md">
+      <div class="stat-wug"><div class="stat-wug-number">971</div><div class="stat-wug-label">Lines of custom code</div></div>
+      <div class="stat-wug"><div class="stat-wug-number">245</div><div class="stat-wug-label">Comments in Figma</div></div>
+      <div class="stat-wug"><div class="stat-wug-number">34</div><div class="stat-wug-label">Total new grey hairs</div></div>
+    </div>
+
+    <!-- Bento 5: Next project -->
+    <div class="grid-2">
+      <div style="padding: var(--s-xl); background: var(--c-surface); border-radius: var(--r-lg); border: 1px solid var(--c-border);">
+        <span class="t-body-xs" style="text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;">Next project</span>
+        <h3 class="t-display t-display-md mt-sm">Brand identity for Þétt</h3>
+        <p class="t-body-sm mt-sm">Branding · Illustration</p>
+        <a href="#" class="btn btn-ghost mt-md" style="padding: 10px 20px; font-size: 0.8rem;">See case study →</a>
+      </div>
+      <div class="grid-2" style="gap: 8px;">
+        <div style="aspect-ratio: 4/3; background: var(--c-bg-alt); border-radius: var(--r-md); overflow: hidden;">
+          <img src="https://cdn.wugweb.com/wp-content/uploads/2026/12/buyer-ux-agency-cover.webp" alt="" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div style="aspect-ratio: 4/3; background: var(--c-bg-alt); border-radius: var(--r-md); overflow: hidden;">
+          <img src="https://cdn.wugweb.com/wp-content/uploads/2026/12/buyer-cost-cover.webp" alt="" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 14: 404 (Jokula → Wugweb)
+     ========================================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-label">Pattern 14 — 404 Error</div>
+    <div class="grid-2" style="min-height: 400px; align-items: center;">
+      <div>
+        <div style="font-size: 5rem; margin-bottom: 20px;">💀</div>
+        <p class="t-body-lg mb-md">Oh no! It seems like you broke our website.</p>
+        <h1 style="font-family: var(--f-display); font-size: 6rem; font-weight: 700; line-height: 1;">
+          <em style="color: hsl(var(--svc-experience));">Error</em> 404
+        </h1>
+        <div class="mt-xl">
+          <a href="#" class="btn btn-solid btn-arrow">Please take me back</a>
+        </div>
+      </div>
+      <div class="grid-2" style="gap: 8px;">
+        <div class="pattern-tile" style="background: hsl(var(--svc-engineering) / 0.2); aspect-ratio: 1;">
+          <div style="position:absolute;inset:0;opacity:0.15;background-image: linear-gradient(45deg, rgba(0,0,0,0.2) 25%, transparent 25%), linear-gradient(-45deg, rgba(0,0,0,0.2) 25%, transparent 25%);background-size: 20px 20px;border-radius: inherit;"></div>
+        </div>
+        <div class="pattern-tile" style="background: hsl(var(--svc-experience) / 0.2); aspect-ratio: 1;">
+          <div style="position:absolute;inset:0;opacity:0.15;background: repeating-conic-gradient(rgba(0,0,0,0.1) 0% 25%, transparent 0% 50%) 0 0 / 30px 30px;border-radius: inherit;"></div>
+        </div>
+        <div style="padding: var(--s-lg); background: var(--c-surface); border-radius: var(--r-lg); border: 1px solid var(--c-border);">
+          <p class="t-body-sm">You probably did nothing wrong.<br>It was this person's fault →</p>
+          <a href="#" style="color: hsl(var(--svc-experience)); font-weight: 600;">Blame him.</a>
+        </div>
+        <div style="background: hsl(var(--svc-brand) / 0.2); border-radius: var(--r-lg); display: flex; align-items: center; justify-content: center;">
+          <div style="width: 60px; height: 60px; border-radius: 50%; background: hsl(var(--svc-brand) / 0.3);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer style="padding: var(--s-3xl) 0; border-top: 1px solid var(--c-border); margin-top: var(--s-3xl);">
+  <div class="wrap text-center">
+    <p class="t-display t-display-md mb-md">All Jokula patterns, reimagined in Wugweb style</p>
+    <p class="t-body-sm">Structure from jokula.com · Design language from wugweb.com · Media from cdn.wugweb.com</p>
+    <div class="mt-xl" style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+      <span class="chip-wug">Strategy</span>
+      <span class="chip-wug green">Engineering</span>
+      <span class="chip-wug purple">Brand</span>
+      <span class="chip-wug pink">Experience</span>
+      <span class="chip-wug orange">Growth</span>
+      <span class="chip-wug" style="background: hsl(var(--svc-operations) / 0.1); color: hsl(var(--svc-operations));">Operations</span>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+</body>
+</html>
