@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jokula Patterns — Wugweb Style</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Wugweb Design Tokens */
+      --neutral-0: #ffffff;
+      --neutral-1: #f4f4f4;
+      --neutral-2: #e8e8e8;
+      --neutral-3: #d4d4d4;
+      --neutral-4: #a3a3a3;
+      --neutral-5: #7d7d7d;
+      --neutral-6: #636363;
+      --neutral-7: #4a4a4a;
+      --neutral-8: #262626;
+      --color-ash: #1a1a1a;
+      --color-accent: #C6D2E0;
+      --color-link: #0062b8;
+      --color-red: #c8102e;
+      --color-green: #15803d;
+      
+      --font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      
+      --s-1: 4px;
+      --s-2: 8px;
+      --s-3: 12px;
+      --s-4: 16px;
+      --s-6: 24px;
+      --s-8: 32px;
+      --s-10: 40px;
+      --s-12: 48px;
+      
+      --radius-sm: 4px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --radius-full: 999px;
+      
+      --kit-motion-fast: 120ms;
+      --kit-motion-base: 200ms;
+      --kit-motion-slow: 320ms;
+      --kit-motion-ease: cubic-bezier(.2,.7,.2,1);
+      
+      --kit-elevation-1: 0 1px 2px rgba(20,20,20,.06), 0 2px 8px rgba(20,20,20,.06);
+      --kit-elevation-2: 0 4px 10px rgba(20,20,20,.08), 0 14px 32px rgba(20,20,20,.10);
+      --kit-elevation-3: 0 20px 48px rgba(20,20,20,.18);
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: var(--font-family);
+      background: var(--neutral-1);
+      color: var(--neutral-8);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* Header - Wugweb Style */
+    header {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(12px);
+      padding: var(--s-4) var(--s-8);
+      border-bottom: 1px solid var(--neutral-2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    
+    .logo span {
+      color: var(--color-link);
+    }
+    
+    nav {
+      display: flex;
+      gap: var(--s-8);
+    }
+    
+    nav a {
+      color: var(--neutral-6);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color var(--kit-motion-base) var(--kit-motion-ease);
+    }
+    
+    nav a:hover {
+      color: var(--neutral-8);
+    }
+    
+    .btn-nav {
+      background: var(--neutral-8);
+      color: var(--neutral-0);
+      padding: 10px 24px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all var(--kit-motion-base) var(--kit-motion-ease);
+    }
+    
+    .btn-nav:hover {
+      background: var(--color-link);
+      transform: translateY(-1px);
+    }
+    
+    /* Wrap */
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--s-4);
+    }
+    
+    @media (min-width: 768px) {
+      .wrap { padding: 0 var(--s-8); }
+    }
+    
+    @media (min-width: 1200px) {
+      .wrap { padding: 0 var(--s-12); }
+    }
+    
+    /* Sections */
+    section {
+      padding: var(--s-12) 0;
+    }
+    
+    @media (min-width: 768px) {
+      section { padding: 70px 0; }
+    }
+    
+    @media (min-width: 1200px) {
+      section { padding: 96px 0; }
+    }
+    
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--neutral-6);
+      margin-bottom: var(--s-4);
+    }
+    
+    /* Hero */
+    .hero {
+      background: var(--neutral-0);
+      padding: 96px 0;
+      border-radius: var(--radius-xl);
+      margin: var(--s-8);
+    }
+    
+    @media (min-width: 768px) {
+      .hero { padding: 120px 0; margin: var(--s-12); }
+    }
+    
+    .hero-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--s-8);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--s-8);
+      flex-wrap: wrap;
+    }
+    
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      flex: 1;
+    }
+    
+    .hero-subtitle {
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 400px;
+      text-align: right;
+      color: var(--neutral-6);
+    }
+    
+    /* Marquee */
+    .marquee {
+      background: var(--neutral-8);
+      color: var(--neutral-0);
+      padding: var(--s-6) 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-radius: var(--radius-md);
+      margin: 0 var(--s-8);
+    }
+    
+    .marquee-track {
+      display: inline-flex;
+      animation: scroll 22s linear infinite;
+    }
+    
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-6);
+      padding: 0 var(--s-8);
+      font-style: italic;
+      font-size: 16px;
+    }
+    
+    .marquee-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    
+    /* Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-2);
+      padding: var(--s-2) var(--s-4);
+      background: var(--color-link);
+      color: var(--neutral-0);
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--s-6);
+    }
+    
+    .badge-dot {
+      width: 12px;
+      height: 12px;
+      background: var(--neutral-0);
+      border-radius: 50%;
+    }
+    
+    /* Button */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-3);
+      padding: var(--s-4) var(--s-8);
+      background: var(--neutral-8);
+      color: var(--neutral-0);
+      border-radius: var(--radius-full);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all var(--kit-motion-slow) var(--kit-motion-ease);
+    }
+    
+    .btn:hover {
+      background: var(--color-link);
+      transform: translateY(-3px);
+      box-shadow: var(--kit-elevation-2);
+    }
+    
+    .btn-circle {
+      width: 20px;
+      height: 20px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      position: relative;
+    }
+    
+    .btn-circle::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+    
+    /* Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--s-4);
+      margin: var(--s-8) 0;
+      padding: 0 var(--s-8);
+    }
+    
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--s-4);
+      margin: var(--s-8) 0;
+      padding: 0 var(--s-8);
+    }
+    
+    /* Card */
+    .card {
+      background: var(--neutral-0);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--neutral-2);
+      transition: all var(--kit-motion-slow) var(--kit-motion-ease);
+    }
+    
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--kit-elevation-2);
+      border-color: transparent;
+    }
+    
+    .card-thumb {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card-icon {
+      font-size: 64px;
+      z-index: 1;
+      position: relative;
+    }
+    
+    .card-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.2;
+    }
+    
+    .card-body {
+      padding: var(--s-6);
+    }
+    
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    
+    /* Patterns */
+    .pattern-check {
+      background-image: 
+        linear-gradient(45deg, rgba(0,0,0,0.1) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(0,0,0,0.1) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(0,0,0,0.1) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.1) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+    
+    .pattern-stripe {
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(0,0,0,0.08),
+        rgba(0,0,0,0.08) 2px,
+        transparent 2px,
+        transparent 10px
+      );
+    }
+    
+    .pattern-spiral {
+      background: repeating-conic-gradient(
+        rgba(0,0,0,0.06) 0% 25%,
+        transparent 0% 50%
+      ) 0 0 / 28px 28px;
+    }
+    
+    .pattern-wavy {
+      background: repeating-radial-gradient(
+        circle at 50% 50%,
+        rgba(0,0,0,0.06) 0,
+        rgba(0,0,0,0.06) 2px,
+        transparent 2px,
+        transparent 14px
+      );
+    }
+    
+    /* Location Card */
+    .location-card {
+      background: var(--neutral-0);
+      padding: var(--s-8);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--neutral-2);
+      transition: all var(--kit-motion-slow) var(--kit-motion-ease);
+    }
+    
+    .location-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--kit-elevation-2);
+    }
+    
+    .location-time {
+      font-size: 36px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--s-2);
+    }
+    
+    .location-city {
+      font-weight: 600;
+      margin-bottom: var(--s-1);
+    }
+    
+    .location-comment {
+      font-size: 14px;
+      color: var(--neutral-6);
+      font-style: italic;
+    }
+    
+    /* Quote */
+    .quote {
+      background: var(--neutral-0);
+      padding: var(--s-12);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--neutral-2);
+      position: relative;
+      margin: 0 var(--s-8);
+    }
+    
+    .quote::before {
+      content: '"';
+      font-size: 96px;
+      opacity: 0.08;
+      font-weight: 800;
+      line-height: 1;
+      position: absolute;
+      top: var(--s-6);
+      left: var(--s-8);
+    }
+    
+    .quote-text {
+      font-size: 20px;
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .quote-author {
+      margin-top: var(--s-6);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--neutral-6);
+    }
+    
+    /* Stat */
+    .stat {
+      background: var(--neutral-0);
+      padding: var(--s-8);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--neutral-2);
+      text-align: center;
+      transition: all var(--kit-motion-slow) var(--kit-motion-ease);
+    }
+    
+    .stat:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--kit-elevation-2);
+    }
+    
+    .stat-number {
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--color-link), #7b2d8e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .stat-label {
+      font-size: 14px;
+      color: var(--neutral-6);
+      margin-top: var(--s-2);
+    }
+    
+    /* Service Row */
+    .service-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--s-4);
+      margin-bottom: var(--s-4);
+      padding: 0 var(--s-8);
+    }
+    
+    .service-pattern {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .service-content {
+      background: var(--neutral-0);
+      padding: var(--s-10);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--neutral-2);
+    }
+    
+    .service-tags {
+      background: var(--neutral-0);
+      padding: var(--s-8);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--neutral-2);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .service-tag {
+      padding: var(--s-3) 0;
+      border-bottom: 1px solid var(--neutral-2);
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    .service-tag:last-child { border-bottom: none; }
+    
+    /* Mega Breakbar */
+    .mega-breakbar {
+      background: var(--neutral-8);
+      padding: var(--s-8) 0;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      margin: 0 var(--s-8);
+    }
+    
+    .mega-breakbar .marquee-track {
+      animation-duration: 18s;
+    }
+    
+    .mega-breakbar-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-8);
+      padding: 0 var(--s-8);
+      font-size: clamp(24px, 4vw, 40px);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--neutral-0);
+      letter-spacing: 0.01em;
+    }
+    
+    .mega-breakbar-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    
+    /* Footer */
+    footer {
+      padding: var(--s-10) 0;
+      text-align: center;
+      border-top: 1px solid var(--neutral-2);
+      margin-top: var(--s-12);
+    }
+    
+    footer p {
+      font-size: 12px;
+      color: var(--neutral-5);
+      line-height: 1.8;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero { padding: var(--s-12) 0; margin: var(--s-4); }
+      .hero-content { flex-direction: column; padding: 0 var(--s-6); }
+      .hero-subtitle { text-align: left; }
+      .service-row { grid-template-columns: 1fr; padding: 0 var(--s-4); }
+      nav { display: none; }
+      .grid-3, .grid-4 { padding: 0 var(--s-4); }
+      .marquee, .mega-breakbar, .quote { margin: 0 var(--s-4); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo">jokula<span>×</span>wugweb</div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#articles">Articles</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn-nav">Get in touch</a>
+    </div>
+  </header>
+  
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Catchy title goes here*</h1>
+        <p class="hero-subtitle">We craft brands, interfaces, and experiences that people love</p>
+      </div>
+    </section>
+    
+    <!-- MARQUEE -->
+    <div class="marquee">
+      <div class="marquee-track">
+        <span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span>
+        <span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span>
+        <span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span>
+        <span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span>
+        <span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span>
+        <span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span>
+        <span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span>
+        <span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span>
+      </div>
+    </div>
+    
+    <!-- WHAT WE DO -->
+    <section>
+      <div class="wrap">
+        <div class="section-label">What we do</div>
+        <div class="badge"><span class="badge-dot"></span>What we do</div>
+        <p style="font-size: 24px; line-height: 1.6; max-width: 800px; margin-bottom: var(--s-12); color: var(--neutral-6);">
+          We create user-friendly solutions that work for your business and are guided by accessibility and performance.
+        </p>
+        <div style="font-size: 64px; display: flex; gap: var(--s-8); flex-wrap: wrap;">
+          <span>🍔</span><span>🍺</span><span>🕶️</span><span>📺</span><span>🖐️</span>
+        </div>
+      </div>
+    </section>
+    
+    <!-- EXPERIENCE IS EVERYTHING -->
+    <section>
+      <div class="grid-3">
+        <div style="background: var(--neutral-0); padding: var(--s-10); display: flex; align-items: flex-end; border-radius: var(--radius-lg); border: 1px solid var(--neutral-2);">
+          <h2 style="font-size: 36px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em;">Experience is everything</h2>
+        </div>
+        <div style="background: var(--color-red); min-height: 300px; border-radius: var(--radius-lg); position: relative; overflow: hidden;">
+          <div class="pattern-check" style="width: 100%; height: 100%;"></div>
+        </div>
+        <div style="background: var(--neutral-0); padding: var(--s-10); border-radius: var(--radius-lg); border: 1px solid var(--neutral-2);">
+          <p style="text-align: right; margin-bottom: var(--s-8); color: var(--neutral-6);">
+            <strong style="color: var(--neutral-8);">And everything is an experience.</strong><br><br>
+            That's why we focus on creating a good experience with a user interface that achieves maximum results.
+          </p>
+          <a href="#" class="btn"><span class="btn-circle"></span>Discover our process</a>
+        </div>
+      </div>
+    </section>
+    
+    <!-- OUR WORK -->
+    <section id="projects">
+      <div class="wrap">
+        <div class="badge"><span class="badge-dot"></span>Our work</div>
+        <p style="font-size: 24px; margin-bottom: var(--s-12); color: var(--neutral-6);">Some of our favorite projects</p>
+      </div>
+      
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-thumb" style="background: linear-gradient(135deg, hsl(210,80%,60%), hsl(280,60%,50%));">
+            <span style="color: white; font-weight: 600; font-size: 14px;">University of Iceland</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb" style="background: linear-gradient(135deg, hsl(340,70%,65%), hsl(320,65%,55%));">
+            <span style="color: white; font-weight: 600; font-size: 14px;">Volcano Express</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb" style="background: linear-gradient(135deg, hsl(200,80%,60%), hsl(180,70%,55%));">
+            <span style="color: white; font-weight: 600; font-size: 14px;">Fuglar</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb" style="background: linear-gradient(135deg, hsl(160,60%,55%), hsl(170,70%,50%));">
+            <span style="color: white; font-weight: 600; font-size: 14px;">Asembla</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-thumb" style="background: linear-gradient(135deg, hsl(340,70%,65%), hsl(35,90%,60%));">
+            <span style="color: white; font-weight: 600; font-size: 14px;">Walmart</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb" style="background: linear-gradient(135deg, hsl(280,60%,65%), hsl(320,50%,75%));">
+            <span style="color: white; font-weight: 600; font-size: 14px;">Björninn</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb" style="background: linear-gradient(135deg, hsl(35,90%,65%), hsl(280,60%,60%));">
+            <span style="color: white; font-weight: 600; font-size: 14px;">Pirate Party</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb" style="background: linear-gradient(135deg, hsl(210,80%,60%), hsl(280,60%,50%));">
+            <span style="color: white; font-weight: 600; font-size: 14px;">Token Express</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- MEGA BREAKBAR -->
+    <div class="mega-breakbar">
+      <div class="marquee-track">
+        <span class="mega-breakbar-item">SEE OUR WORK <span class="mega-breakbar-dot" style="background: var(--color-red);"></span></span>
+        <span class="mega-breakbar-item">SEE OUR WORK <span class="mega-breakbar-dot" style="background: #f4a261;"></span></span>
+        <span class="mega-breakbar-item">SEE OUR WORK <span class="mega-breakbar-dot" style="background: var(--color-green);"></span></span>
+        <span class="mega-breakbar-item">SEE OUR WORK <span class="mega-breakbar-dot" style="background: var(--color-link);"></span></span>
+        <span class="mega-breakbar-item">SEE OUR WORK <span class="mega-breakbar-dot" style="background: #e76f8b;"></span></span>
+        <span class="mega-breakbar-item">SEE OUR WORK <span class="mega-breakbar-dot" style="background: #7b2d8e;"></span></span>
+        <span class="mega-breakbar-item">SEE OUR WORK <span class="mega-breakbar-dot" style="background: var(--color-red);"></span></span>
+        <span class="mega-breakbar-item">SEE OUR WORK <span class="mega-breakbar-dot" style="background: #f4a261;"></span></span>
+        <span class="mega-breakbar-item">SEE OUR WORK <span class="mega-breakbar-dot" style="background: var(--color-green);"></span></span>
+        <span class="mega-breakbar-item">SEE OUR WORK <span class="mega-breakbar-dot" style="background: var(--color-link);"></span></span>
+        <span class="mega-breakbar-item">SEE OUR WORK <span class="mega-breakbar-dot" style="background: #e76f8b;"></span></span>
+        <span class="mega-breakbar-item">SEE OUR WORK <span class="mega-breakbar-dot" style="background: #7b2d8e;"></span></span>
+      </div>
+    </div>
+    
+    <!-- FROM OUR DESK -->
+    <section id="articles">
+      <div class="wrap">
+        <div class="badge"><span class="badge-dot"></span>From our desk</div>
+        <div style="font-size: 80px; margin: var(--s-8) 0;">🧠</div>
+        <p style="font-size: 24px; margin-bottom: var(--s-12); color: var(--neutral-6);">What'cha think?</p>
+      </div>
+      
+      <div class="grid-3">
+        <a href="#" class="card">
+          <div class="card-thumb" style="background: #e8e8e8;">
+            <div class="card-pattern pattern-check"></div>
+            <span class="card-icon">🧊</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Does online accessibility matter?</div>
+          </div>
+        </a>
+        <a href="#" class="card">
+          <div class="card-thumb" style="background: var(--color-red);">
+            <div class="card-pattern pattern-stripe"></div>
+            <span class="card-icon">💀</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Is User Experience a Matter of Life and Death?</div>
+          </div>
+        </a>
+        <a href="#" class="card">
+          <div class="card-thumb" style="background: var(--color-green);">
+            <div class="card-pattern pattern-spiral"></div>
+            <span class="card-icon">🚦</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Why you shouldn't skip 'Skip navigation'</div>
+          </div>
+        </a>
+      </div>
+      
+      <div class="wrap" style="margin-top: var(--s-8);">
+        <a href="#" class="btn"><span class="btn-circle"></span>See all articles</a>
+      </div>
+    </section>
+    
+    <!-- LOCATION CARDS -->
+    <section>
+      <div class="grid-4">
+        <div class="location-card">
+          <div class="location-time">17:53:49</div>
+          <div class="location-city">Denver, CO, U.S.A.</div>
+          <div class="location-comment">Coffee brewed, ideas stewing, let's do this!</div>
+        </div>
+        <div class="location-card">
+          <div class="location-time">01:53:49</div>
+          <div class="location-city">Stockholm, Sweden</div>
+          <div class="location-comment">Coffee, kanelbullar, and code. Lagom perfection.</div>
+        </div>
+        <div class="location-card">
+          <div class="location-time">00:53:49</div>
+          <div class="location-city">Reykjavík, Iceland</div>
+          <div class="location-comment">Dark and quiet, let the ideas rest too.</div>
+        </div>
+        <div class="location-card">
+          <div class="location-time">01:53:49</div>
+          <div class="location-city">Granada, Spain</div>
+          <div class="location-comment">Early bird gets the tortilla española!</div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- QUOTE -->
+    <section>
+      <div class="quote">
+        <p class="quote-text">Jökulá played a pivotal role in developing a new web design system for the University of Iceland… They delivered innovative and elegant solutions that significantly enhanced the user experience.</p>
+        <p class="quote-author">The University of Iceland Web Team</p>
+      </div>
+    </section>
+    
+    <!-- STATS -->
+    <section>
+      <div class="grid-3">
+        <div class="stat">
+          <div class="stat-number">83</div>
+          <div class="stat-label">Figma pages created… and counting</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">3k</div>
+          <div class="stat-label">Figma elements created</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">1041</div>
+          <div class="stat-label">Comments resolved</div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="wrap">
+        <div class="badge"><span class="badge-dot"></span>Analysis</div>
+      </div>
+      <div class="service-row">
+        <div class="service-pattern" style="background: #e76f8b;">
+          <div class="pattern-wavy" style="position: absolute; inset: 0; opacity: 0.25;"></div>
+          <span style="position: relative; z-index: 1;">🧠 🧠 🧠 🧠 🧠</span>
+        </div>
+        <div class="service-content">
+          <p style="color: var(--neutral-6);">Our experts study projects to analyze challenges, opportunities, target audiences and user stories. The process includes interviews with stakeholders and thorough user testing.</p>
+        </div>
+        <div class="service-tags">
+          <div class="service-tag">Workshops</div>
+          <div class="service-tag">Design sprints</div>
+          <div class="service-tag">Digital strategy</div>
+          <div class="service-tag">Analysis</div>
+        </div>
+      </div>
+      
+      <div class="wrap" style="margin-top: var(--s-12);">
+        <div class="badge"><span class="badge-dot"></span>User experience</div>
+      </div>
+      <div class="service-row">
+        <div class="service-pattern" style="background: #f4a261;">
+          <div class="pattern-stripe" style="position: absolute; inset: 0; opacity: 0.25;"></div>
+          <span style="position: relative; z-index: 1;">♟️ ♟️ ♟️ ♟️ ♟️ ♟️ ♟️ ♟️</span>
+        </div>
+        <div class="service-content">
+          <p style="color: var(--neutral-6);">The user's experience shapes their long-term opinion of the company. We help you create the right experience with a good user interface.</p>
+        </div>
+        <div class="service-tags">
+          <div class="service-tag">User testing</div>
+          <div class="service-tag">User flow</div>
+          <div class="service-tag">Wireframe</div>
+          <div class="service-tag">Information architecture</div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="grid-3">
+        <div style="background: var(--neutral-0); padding: var(--s-10); border-radius: var(--radius-lg); border: 1px solid var(--neutral-2);">
+          <h2 style="font-size: 36px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em;">Together, we can achieve great things.</h2>
+        </div>
+        <div style="background: var(--neutral-2); display: flex; align-items: center; justify-content: center; font-size: 64px; border-radius: var(--radius-lg);">✉️</div>
+        <div style="background: var(--neutral-0); padding: var(--s-10); display: flex; align-items: center; border-radius: var(--radius-lg); border: 1px solid var(--neutral-2);">
+          <p style="color: var(--neutral-6);">Let's have coffee.<br>It's on us!</p>
+        </div>
+      </div>
+      <div class="wrap" style="margin-top: var(--s-8); text-align: center;">
+        <a href="#" class="btn"><span class="btn-circle"></span>Contact us</a>
+      </div>
+    </section>
+  </main>
+  
+  <footer>
+    <div class="wrap">
+      <p>All Jokula patterns, reimagined with Wugweb design tokens</p>
+      <p>Inter Tight · Rounded corners · Service colors · Wugweb header</p>
+    </div>
+  </footer>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // Animate cards on scroll
+    gsap.utils.toArray('.card').forEach((card, i) => {
+      gsap.from(card, {
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 80%',
+        },
+        opacity: 0,
+        y: 40,
+        duration: 0.6,
+        delay: i * 0.05,
+        ease: 'power2.out'
+      });
+    });
+    
+    // Animate sections
+    gsap.utils.toArray('section').forEach(section => {
+      gsap.from(section, {
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 85%',
+        },
+        opacity: 0,
+        y: 60,
+        duration: 0.8,
+        ease: 'power2.out'
+      });
+    });
+    
+    // Animate hero
+    gsap.from('.hero h1', {
+      opacity: 0,
+      y: 50,
+      duration: 1,
+      ease: 'power3.out'
+    });
+    
+    gsap.from('.hero-subtitle', {
+      opacity: 0,
+      y: 30,
+      duration: 0.8,
+      delay: 0.2,
+      ease: 'power2.out'
+    });
+  </script>
+</body>
+</html>
