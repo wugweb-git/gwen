@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jokula Master Audit — 49-Page Patterns + Live Design System &amp; Sequences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    /* REAL Jokula.com production tokens (js-exceptional-site-bde31d.shared.9873a4ab0.css) */
+    --colors--surface: #ccd3da;
+    --colors--surface_alt: #dbe2e9;
+    --colors--surface_30: #ccd3da4d;
+    --colors--black: #131313;
+    --colors--white: #f8f8f8;
+    --colors--white_8: #f8f8f814;
+    --colors--red: #fa6151;
+    --colors--yellow: #eaff61;
+    --colors--green: #4ee893;
+    --colors--blue: #78abf7;
+    --colors--pink: #f8b4fc;
+    --colors--purple: #c0c6ff;
+    --gutter: 16px;
+    --border-radius: 8px;
+    --panel-padding: 24px;
+    --nav-height: 64px;
+    --font-ui: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --space-xxl: 180px;
+    --space-xxxl: 270px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: var(--font-ui);
+    background: var(--colors--surface);
+    color: var(--colors--black);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* STICKY TOP NAV */
+  .doc-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(19, 19, 19, 0.94);
+    backdrop-filter: blur(12px);
+    color: var(--colors--white);
+    height: var(--nav-height);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 var(--gutter);
+    border-bottom: 1px solid var(--colors--white_8);
+  }
+  .doc-nav__brand { font-weight: 800; letter-spacing: -0.03em; font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
+  .doc-nav__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--colors--yellow); display: inline-block; }
+  .doc-nav__links { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 4px 0; }
+  .doc-nav__links::-webkit-scrollbar { display: none; }
+  .doc-nav__links a {
+    font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+    padding: 6px 12px; border-radius: 999px;
+    background: var(--colors--white_8);
+    transition: background .2s, color .2s;
+  }
+  .doc-nav__links a:hover { background: var(--colors--yellow); color: var(--colors--black); }
+  .doc-nav__hub { background: var(--colors--white) !important; color: var(--colors--black) !important; }
+
+  .wrap { padding: var(--gutter); display: flex; flex-direction: column; gap: var(--gutter); max-width: 1920px; margin: 0 auto; }
+
+  /* JOKULA NATIVE PANEL */
+  .panel {
+    background: var(--colors--white);
+    border-radius: var(--border-radius);
+    padding: var(--panel-padding);
+    position: relative;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .panel.is-dark { background: var(--colors--black); color: var(--colors--white); }
+  .panel.is-surface-alt { background: var(--colors--surface_alt); }
+  .panel.is-red { background: var(--colors--red); color: var(--colors--black); }
+  .panel.is-yellow { background: var(--colors--yellow); color: var(--colors--black); }
+  .panel.is-green { background: var(--colors--green); color: var(--colors--black); }
+  .panel.is-blue { background: var(--colors--blue); color: var(--colors--black); }
+  .panel.is-pink { background: var(--colors--pink); color: var(--colors--black); }
+  .panel.is-purple { background: var(--colors--purple); color: var(--colors--black); }
+  .panel.space-between { justify-content: space-between; }
+
+  /* BREAKBAR / MARQUEE */
+  .breakbar {
+    border-radius: var(--border-radius);
+    background: var(--colors--black);
+    color: var(--colors--white);
+    padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .breakbar__group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .breakbar_divider { width: 8px; height: 8px; border-radius: 8px; background: var(--colors--red); flex-shrink: 0; }
+  .breakbar_divider.yellow { background: var(--colors--yellow); }
+  .breakbar_divider.green { background: var(--colors--green); }
+  .breakbar_divider.blue { background: var(--colors--blue); }
+  .breakbar_divider.pink { background: var(--colors--pink); }
+  .breakbar_divider.purple { background: var(--colors--purple); }
+
+  /* MARQUEE */
+  .marquee-shell { overflow: hidden; border-radius: var(--border-radius); background: var(--colors--black); color: var(--colors--white); padding: 14px 0; }
+  .marquee-track { display: flex; gap: 28px; width: max-content; animation: marquee 24s linear infinite; align-items: center; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-track:hover { animation-play-state: paused; }
+
+  /* BADGES */
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--colors--surface);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-size: 0.85rem; font-weight: 500; line-height: 1;
+    background: var(--colors--white); color: var(--colors--black);
+    width: fit-content;
+  }
+  .badge.is-dark { background: var(--colors--black); color: var(--colors--white); border-color: rgba(255,255,255,.2); }
+
+  /* GRIDS */
+  .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+  .grid-10 { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--gutter); }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+
+  .span-2 { grid-column: span 2; }
+  .span-3 { grid-column: span 3; }
+  .span-4 { grid-column: span 4; }
+  .span-5 { grid-column: span 5; }
+  .span-6 { grid-column: span 6; }
+  .span-7 { grid-column: span 7; }
+  .span-8 { grid-column: span 8; }
+  .span-9 { grid-column: span 9; }
+  .span-10 { grid-column: span 10; }
+  .span-12 { grid-column: span 12; }
+  .row-2 { grid-row: span 2; }
+
+  /* TYPOGRAPHY */
+  .eyebrow { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; margin-bottom: 10px; }
+  h1 { font-size: clamp(2.25rem, 6vw, 5.2rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.0; }
+  h2 { font-size: clamp(1.5rem, 3.2vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+  h3 { font-size: clamp(1.1rem, 1.8vw, 1.45rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+  .lead { font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.5; max-width: 68ch; opacity: 0.85; }
+  code { font-family: var(--font-mono); font-size: 0.82em; background: rgba(19,19,19,.08); padding: 2px 6px; border-radius: 4px; }
+  .is-dark code { background: rgba(255,255,255,.12); }
+
+  /* SWATCHES */
+  .swatch { border-radius: var(--border-radius); padding: 16px; min-height: 112px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(19,19,19,.08); }
+  .swatch__name { font-weight: 700; font-size: 0.9rem; }
+  .swatch__meta { font-family: var(--font-mono); font-size: 0.74rem; opacity: 0.85; }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; border-radius: var(--border-radius); border: 1px solid rgba(19,19,19,.1); }
+  table { width: 100%; border-collapse: collapse; min-width: 680px; background: var(--colors--white); }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(19,19,19,.08); font-size: 0.88rem; vertical-align: top; }
+  th { background: var(--colors--surface_alt); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+  tr:last-child td { border-bottom: none; }
+
+  /* BENTO DEMO CELLS */
+  .bento-cell {
+    border-radius: var(--border-radius);
+    padding: 18px;
+    min-height: 120px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    font-size: 0.85rem;
+    border: 1px solid rgba(19,19,19,.06);
+  }
+  .bento-cell strong { font-size: 1.05rem; letter-spacing: -0.02em; }
+  .bento-cell.tall { min-height: 256px; }
+  .btn-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 999px;
+    background: var(--colors--black); color: var(--colors--white);
+    font-size: 0.88rem; font-weight: 600;
+    transition: transform .2s, background .2s, color .2s;
+    width: fit-content;
+  }
+  .btn-pill:hover { transform: translateY(-2px); background: var(--colors--blue); color: var(--colors--black); }
+  .btn-pill.is-light { background: var(--colors--white); color: var(--colors--black); }
+
+  /* STAT TILE */
+  .stat-num { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+
+  /* RESPONSIVE BREAKPOINTS MATCHING JOKULA.COM (991px, 767px, 479px) */
+  @media screen and (max-width: 991px) {
+    .grid-10 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .span-3, .span-4, .span-5, .span-6, .span-7, .span-8, .span-9 { grid-column: span 6; }
+    .span-2 { grid-column: span 4; }
+    .bento-cell.tall { min-height: 180px; }
+  }
+  @media screen and (max-width: 767px) {
+    :root { --gutter: 12px; --panel-padding: 18px; }
+    .grid-12, .grid-10, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .span-2, .span-3, .span-4, .span-5, .span-6, .span-7, .span-8, .span-9, .span-10, .span-12 { grid-column: span 1 !important; }
+    .row-2 { grid-row: span 1 !important; }
+    .bento-cell.tall { min-height: 140px; }
+    .doc-nav__links { max-width: 62vw; }
+  }
+  @media screen and (max-width: 479px) {
+    :root { --gutter: 10px; --panel-padding: 16px; }
+    .breakbar { padding: 10px 14px; font-size: 0.7rem; }
+    h1 { font-size: 2.15rem; }
+  }
+
+
+  :root {
+    --surface: #ccd3da;
+    --surface-alt: #dbe2e9;
+    --black: #131313;
+    --white: #f8f8f8;
+    --red: #fa6151;
+    --yellow: #eaff61;
+    --green: #4ee893;
+    --blue: #78abf7;
+    --pink: #f8b4fc;
+    --purple: #c0c6ff;
+    --gutter: 16px;
+    --radius: 8px;
+    --pad: 24px;
+    --font: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--surface); color: var(--black); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(19,19,19,.95); backdrop-filter: blur(12px);
+    color: var(--white); padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .topbar__title { font-weight: 800; font-size: .95rem; white-space: nowrap; }
+  .topbar__nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .topbar__nav::-webkit-scrollbar { display: none; }
+  .topbar__nav a { text-decoration: none; font-size: .76rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); white-space: nowrap; }
+  .topbar__nav a:hover { background: var(--yellow); color: var(--black); }
+  .topbar__nav a.hub { background: var(--white); color: var(--black); }
+
+  .wrap { max-width: 1440px; margin: 0 auto; padding: var(--gutter); display: flex; flex-direction: column; gap: var(--gutter); }
+  .panel { background: var(--white); border-radius: var(--radius); padding: var(--pad); display: flex; flex-direction: column; gap: 18px; overflow: hidden; }
+  .panel.dark { background: var(--black); color: var(--white); }
+  .panel.alt { background: var(--surface-alt); }
+  .eyebrow { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; opacity: .68; }
+  h1 { font-size: clamp(2rem, 5vw, 4.4rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+  h2 { font-size: clamp(1.35rem, 2.8vw, 2.2rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.12; }
+  h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -.015em; }
+  code { font-family: var(--mono); font-size: .82em; background: rgba(19,19,19,.08); padding: 2px 6px; border-radius: 4px; }
+  .dark code { background: rgba(255,255,255,.12); }
+
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  .stat-card { border-radius: var(--radius); padding: 20px; background: var(--surface-alt); display: flex; flex-direction: column; gap: 4px; }
+  .stat-card strong { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+  .stat-card span { font-size: .86rem; opacity: .78; }
+
+  .chip { display: inline-flex; padding: 5px 12px; border-radius: 999px; font-size: .74rem; font-weight: 700; background: var(--surface-alt); color: var(--black); margin: 2px; }
+  .chip.yellow { background: var(--yellow); }
+  .chip.green { background: var(--green); }
+  .chip.blue { background: var(--blue); }
+  .chip.pink { background: var(--pink); }
+  .chip.purple { background: var(--purple); }
+  .chip.red { background: var(--red); }
+  .chip.dark { background: var(--black); color: var(--white); }
+
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid rgba(19,19,19,.1); }
+  table { width: 100%; border-collapse: collapse; min-width: 720px; background: var(--white); }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid rgba(19,19,19,.08); font-size: .86rem; vertical-align: top; }
+  th { background: var(--surface-alt); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+  tr:last-child td { border-bottom: none; }
+
+  .arch-card { border-radius: var(--radius); padding: 18px; border: 1px solid rgba(19,19,19,.08); background: var(--surface-alt); display: flex; flex-direction: column; gap: 10px; }
+  .seq { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .8rem; font-weight: 600; }
+  .seq span { padding: 5px 10px; border-radius: 6px; background: var(--white); border: 1px solid rgba(19,19,19,.1); }
+  .seq span.s-stats { background: var(--yellow); }
+  .seq span.s-hero { background: var(--black); color: var(--white); }
+  .seq span.s-next { background: var(--green); }
+
+  /* Desktop vs Mobile Wireframe Comparison */
+  .wire-box { border: 1px solid rgba(19,19,19,.15); border-radius: var(--radius); padding: 16px; background: var(--surface); }
+  .wire-grid-desk { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; margin-top: 10px; }
+  .wire-grid-mob { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; max-width: 280px; }
+  .wb { background: var(--white); border-radius: 6px; padding: 12px; font-size: .76rem; font-weight: 700; text-align: center; border: 1px solid rgba(19,19,19,.08); }
+  .wb.dark { background: var(--black); color: var(--white); }
+  .wb.yel { background: var(--yellow); }
+  .wb.blu { background: var(--blue); }
+  .wb.grn { background: var(--green); }
+  .wb.pnk { background: var(--pink); }
+
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fbtn { font-family: inherit; font-size: .8rem; font-weight: 700; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(19,19,19,.18); background: var(--white); cursor: pointer; }
+  .fbtn.active { background: var(--black); color: var(--white); border-color: var(--black); }
+
+  @media (max-width: 991px) {
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    :root { --gutter: 12px; --pad: 18px; }
+    .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .topbar__title { display: none; }
+  }
+
+.master-divider {
+  margin: 12px 0 4px; padding: 14px 20px; border-radius: 8px;
+  background: #131313; color: #f8f8f8;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  font-size: .82rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+}
+.master-divider span.pill-y { background: #eaff61; color: #131313; padding: 4px 10px; border-radius: 999px; font-size: .72rem; }
+.topbar { position: sticky; top: 0; z-index: 100; }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="topbar__title">Jokula Master Audit</span>
+  <div class="topbar__nav">
+    <a href="index.html" class="hub">← Hub</a>
+    <a href="#theme-docs">Theme Docs</a>
+    <a href="#grids">Grids</a>
+    <a href="#bento">Bento</a>
+    <a href="#sequences">Sequences</a>
+    <a href="#sections">14 Section Types</a>
+    <a href="#archetypes">7 Archetypes</a>
+    <a href="#modifiers">Modifiers</a>
+    <a href="#responsive">Desktop/Mobile</a>
+    <a href="#articles">11 Articles</a>
+    <a href="#scroll">Scroll &amp; UX</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="master-divider">
+    <span>Part 1 · Live Design System, Bento, Grids &amp; Sequences (from jokula-live-audit.html)</span>
+    <span class="pill-y">Merged Master</span>
+  </div>
+  <!-- HERO -->
+  <section class="panel is-dark space-between" style="min-height: 360px; gap: 36px;">
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; align-items:center;">
+      <span class="badge is-dark">Audited directly from jokula.com live HTML &amp; CSS</span>
+      <span style="font-size:.8rem; opacity:.7;">Font rendered: <strong>Inter Tight</strong> · Native font documented: <code>Bagossstandard</code></span>
+    </div>
+    <div>
+      <h1>Jokula.com — Native Design System &amp; Layout Audit</h1>
+      <p class="lead" style="margin-top:16px;">Complete extraction of Jokula's live CSS tokens, spacing scale, 12/10/4-column grid architecture, panel system, breakbars, marquees, bento compositions, section sequences, and responsive behavior across all 9 audited pages.</p>
+    </div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <a class="btn-pill is-light" href="#pages-audit">Inspect 9-Page Audit</a>
+      <a class="btn-pill" href="case-study-reference.html">Open Case Study Reference →</a>
+      <a class="btn-pill" href="wugweb-edition.html">Open Wugweb Edition →</a>
+    </div>
+  </section>
+
+  <!-- BREAKBAR -->
+  <div class="breakbar">
+    <div class="breakbar__group">
+      <span>Surface #ccd3da</span><span class="breakbar_divider"></span>
+      <span>Black #131313</span><span class="breakbar_divider yellow"></span>
+      <span>White #f8f8f8</span><span class="breakbar_divider green"></span>
+      <span>Gutter 16px</span><span class="breakbar_divider blue"></span>
+      <span>Radius 8px</span><span class="breakbar_divider pink"></span>
+      <span>Panel Padding 24px</span><span class="breakbar_divider purple"></span>
+    </div>
+    <span>27 Projects Indexed</span>
+  </div>
+
+  <!-- THEME DOCS -->
+  <section id="theme-docs" class="panel" style="gap: 24px;">
+    <div>
+      <div class="eyebrow">01 · Real Production Theme Documentation</div>
+      <h2>CSS Custom Properties (from live Webflow stylesheet)</h2>
+      <p class="lead" style="margin-top:8px;">Source: <code>js-exceptional-site-bde31d.shared.9873a4ab0.css</code>. Every surface, accent dot, radius, and spacing token below is verbatim from production.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="swatch" style="background:#ccd3da; color:#131313;"><span class="swatch__name">Surface (Canvas)</span><span class="swatch__meta">--colors--surface<br>#ccd3da</span></div>
+      <div class="swatch" style="background:#dbe2e9; color:#131313;"><span class="swatch__name">Surface Alt</span><span class="swatch__meta">--colors--surface_alt<br>#dbe2e9</span></div>
+      <div class="swatch" style="background:#131313; color:#f8f8f8;"><span class="swatch__name">Black (Ink / Breakbar)</span><span class="swatch__meta">--colors--black<br>#131313</span></div>
+      <div class="swatch" style="background:#f8f8f8; color:#131313;"><span class="swatch__name">White (Panel)</span><span class="swatch__meta">--colors--white<br>#f8f8f8</span></div>
+      <div class="swatch" style="background:#fa6151; color:#131313;"><span class="swatch__name">Red Accent</span><span class="swatch__meta">--colors--red<br>#fa6151</span></div>
+      <div class="swatch" style="background:#eaff61; color:#131313;"><span class="swatch__name">Yellow Accent</span><span class="swatch__meta">--colors--yellow<br>#eaff61</span></div>
+      <div class="swatch" style="background:#4ee893; color:#131313;"><span class="swatch__name">Green Accent</span><span class="swatch__meta">--colors--green<br>#4ee893</span></div>
+      <div class="swatch" style="background:#78abf7; color:#131313;"><span class="swatch__name">Blue Accent</span><span class="swatch__meta">--colors--blue<br>#78abf7</span></div>
+      <div class="swatch" style="background:#f8b4fc; color:#131313;"><span class="swatch__name">Pink Accent</span><span class="swatch__meta">--colors--pink<br>#f8b4fc</span></div>
+      <div class="swatch" style="background:#c0c6ff; color:#131313;"><span class="swatch__name">Purple Accent</span><span class="swatch__meta">--colors--purple<br>#c0c6ff</span></div>
+      <div class="swatch" style="background:#ccd3da4d; color:#131313;"><span class="swatch__name">Surface 30%</span><span class="swatch__meta">--colors--surface_30<br>#ccd3da4d</span></div>
+      <div class="swatch" style="background:#131313; color:#f8f8f8;"><span class="swatch__name">White 8% (Overlay)</span><span class="swatch__meta">--colors--white_8<br>#f8f8f814</span></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Token / Class</th><th>Production Value</th><th>Purpose / Use Case</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>--gutter</code></td><td><code>16px</code></td><td>Uniform gap between panels, grid columns, and viewport edges — creates the floating bento card aesthetic.</td></tr>
+          <tr><td><code>--border-radius</code></td><td><code>8px</code></td><td>Applied globally to <code>.panel</code>, <code>.breakbar</code>, media frames, and divider dots.</td></tr>
+          <tr><td><code>--panel-padding</code></td><td><code>24px</code></td><td>Internal breathing room inside every rounded surface card.</td></tr>
+          <tr><td><code>.space-xxl</code></td><td><code>gap: 180px</code></td><td>Vertical rhythm inside tall editorial/statement panels before bottom-aligned copy.</td></tr>
+          <tr><td><code>.space-xxxl</code> / <code>.space-home-services</code></td><td><code>gap: 270px</code></td><td>Signature homepage vertical stretch creating dramatic whitespace between title and statement.</td></tr>
+          <tr><td><code>font-family</code> (original)</td><td><code>Bagossstandard, sans-serif</code></td><td>Jokula's native grotesque font. Rendered here with <strong>Inter Tight</strong> (weights 300–900) per audit requirement.</td></tr>
+          <tr><td><code>.badge</code></td><td><code>radius: 100px</code>, <code>border: 1px solid var(--colors--surface)</code></td><td>Pill-shaped category tags, services chips, and article labels (<code>padding: 8px 16px</code> on mobile).</td></tr>
+          <tr><td><code>.breakbar_divider</code></td><td><code>8px × 8px</code> colored dot</td><td>Color-coded separators inside black breakbars cycling red → yellow → green → blue → pink → purple.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 9-PAGE AUDIT -->
+  <section id="pages-audit" class="panel" style="gap: 20px;">
+    <div>
+      <div class="eyebrow">02 · Live Site Audit &amp; Use-Case Map</div>
+      <h2>All 9 Audited Jokula.com Pages</h2>
+      <p class="lead" style="margin-top:8px;">Every page shares the same modular DNA: a <code>#ccd3da</code> surface canvas filled with <code>8px</code>-radius floating panels separated by <code>16px</code> gutters and punctuated by black <code>.breakbar</code> / <code>.marquee</code> strips.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Page / Route</th><th>Size</th><th>Section Stack</th><th>Key Grid &amp; Panel Classes</th><th>Primary Use Case</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong><code>/</code></strong> Home</td><td>148.9 KB</td><td>11 sections</td><td><code>section_hero</code>, <code>panel</code>, <code>panel_content space-xxxl</code>, <code>grid-10</code>, <code>breakbar</code>, <code>marquee_wrapper</code>, <code>side panel</code></td><td>Agency flagship showcase, capabilities, marquee ticker, featured work (11 projects) &amp; team breakbars.</td></tr>
+          <tr><td><strong><code>/about-us</code></strong></td><td>91.4 KB</td><td>4 sections</td><td><code>section_min-hero</code>, <code>hero-img</code>, <code>hero-text</code>, <code>breakbar</code>, <code>marquee</code>, <code>panel_content</code></td><td>Story-led intro, team culture bento, manifesto blocks &amp; visual mosaic.</td></tr>
+          <tr><td><strong><code>/projects</code></strong></td><td>81.9 KB</td><td>3 sections</td><td><code>section_projects-header</code>, <code>panel</code>, <code>panel_content</code></td><td>Filterable portfolio index covering <strong>27 live project pages</strong>.</td></tr>
+          <tr><td><strong><code>/projects/hi-website</code></strong></td><td>83.3 KB</td><td>11 sections</td><td><code>section_project-hero</code>, 5× <code>section_statement grid-12</code>, <code>section_stats</code>, <code>section_next-project grid-12</code></td><td>Full end-to-end UX + UI + Design System case study with KPI stats band.</td></tr>
+          <tr><td><strong><code>/projects/a-bright-future-in-cleaning</code></strong> (Sólar)</td><td>70.7 KB</td><td>8 sections</td><td><code>section_project-hero</code>, 3× <code>section_statement grid-12</code>, <code>section_next-project grid-12</code></td><td>Brand &amp; visual identity showcase — storytelling led with large media panels.</td></tr>
+          <tr><td><strong><code>/services</code></strong></td><td>61.2 KB</td><td>4 sections</td><td><code>section_min-hero</code>, <code>hero-text</code>, <code>breakbar</code>, <code>marquee</code></td><td>Service capabilities &amp; discipline cards with bold color accent pills.</td></tr>
+          <tr><td><strong><code>/articles</code></strong></td><td>60.5 KB</td><td>4 sections</td><td><code>section_hero</code>, <code>breakbar</code>, <code>marquee</code>, <code>panel_content</code></td><td>Editorial / blog index featuring high-contrast card grid.</td></tr>
+          <tr><td><strong><code>/articles/is-user-experience-a-matter-of-life-and-death</code></strong></td><td>58.0 KB</td><td>3 sections</td><td><code>grid-12</code>, <code>breakbar</code>, <code>marquee</code>, <code>panel_content</code></td><td>Long-form editorial reading layout with asymmetric 12-col pull-quotes &amp; side notes.</td></tr>
+          <tr><td><strong><code>/contact</code></strong></td><td>46.9 KB</td><td>4 sections</td><td><code>section_contact grid-12</code>, <code>panel</code>, <code>panel_content</code></td><td>Split-screen inquiry panel, direct contact details, office location bento.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-shell" aria-label="Grid and pattern ticker">
+    <div class="marquee-track">
+      <span>12-Col Editorial Grid</span><span class="breakbar_divider yellow"></span>
+      <span>10-Col Asymmetric Grid</span><span class="breakbar_divider green"></span>
+      <span>4-Col Card Matrix</span><span class="breakbar_divider blue"></span>
+      <span>Split Hero Panel</span><span class="breakbar_divider pink"></span>
+      <span>Sticky Breakbar</span><span class="breakbar_divider purple"></span>
+      <span>Case Study Stats Band</span><span class="breakbar_divider"></span>
+      <span>12-Col Editorial Grid</span><span class="breakbar_divider yellow"></span>
+      <span>10-Col Asymmetric Grid</span><span class="breakbar_divider green"></span>
+      <span>4-Col Card Matrix</span><span class="breakbar_divider blue"></span>
+      <span>Split Hero Panel</span><span class="breakbar_divider pink"></span>
+      <span>Sticky Breakbar</span><span class="breakbar_divider purple"></span>
+      <span>Case Study Stats Band</span><span class="breakbar_divider"></span>
+    </div>
+  </div>
+
+  <!-- GRIDS -->
+  <section id="grids" class="panel" style="gap: 24px;">
+    <div>
+      <div class="eyebrow">03 · Grid Architecture</div>
+      <h2>Native CSS Grid Primitives (<code>.grid-12</code>, <code>.grid-10</code>, <code>.grid-4</code>, <code>.grid-404</code>)</h2>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom:10px;">A. 12-Column Statement Split (<code>.section_statement.grid-12</code>)</h3>
+      <div class="grid-12">
+        <div class="bento-cell span-5 is-surface-alt" style="background:var(--colors--surface_alt);">
+          <span class="eyebrow">5 cols · Sticky Heading</span>
+          <strong>Section Headline</strong>
+          <span>Use for case-study chapter titles &amp; long-form intros.</span>
+        </div>
+        <div class="bento-cell span-7" style="background:var(--colors--yellow);">
+          <span class="eyebrow">7 cols · Body / Proof</span>
+          <strong>Narrative &amp; Visual Proof Block</strong>
+          <span>Use for problem framing, research synthesis, and visual mockups.</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom:10px;">B. 10-Column Showcase Row (<code>.grid-10</code> → collapses to 4-col on tablet, 1-col on mobile)</h3>
+      <div class="grid-10">
+        <div class="bento-cell span-4" style="background:var(--colors--blue);"><strong>4 / 10</strong><span>Lead Card</span></div>
+        <div class="bento-cell span-3" style="background:var(--colors--green);"><strong>3 / 10</strong><span>Secondary</span></div>
+        <div class="bento-cell span-3" style="background:var(--colors--pink);"><strong>3 / 10</strong><span>Supporting</span></div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom:10px;">C. 4-Column Feature / Stats Grid (<code>.grid-4</code>)</h3>
+      <div class="grid-4">
+        <div class="bento-cell" style="background:var(--colors--surface_alt);"><span class="stat-num">27</span><span>Audited Projects</span></div>
+        <div class="bento-cell" style="background:var(--colors--surface_alt);"><span class="stat-num">9</span><span>Core Pages</span></div>
+        <div class="bento-cell" style="background:var(--colors--surface_alt);"><span class="stat-num">6</span><span>Breakpoints</span></div>
+        <div class="bento-cell" style="background:var(--colors--black); color:var(--colors--white);"><span class="stat-num">16px</span><span>Universal Gutter</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENTO POSSIBILITIES -->
+  <section id="bento" class="panel" style="gap: 24px;">
+    <div>
+      <div class="eyebrow">04 · Bento Compositions (Extracted from / &amp; /about-us)</div>
+      <h2>Reusable Bento &amp; Visual Showcase Layouts</h2>
+      <p class="lead" style="margin-top:8px;">High-leverage combinations ready for homepages, about pages, service hubs, and visual case studies.</p>
+    </div>
+
+    <div class="grid-12">
+      <div class="bento-cell span-6 row-2 tall" style="background:var(--colors--black); color:var(--colors--white);">
+        <span class="badge is-dark">Hero Feature · 6×2</span>
+        <div>
+          <h3>Primary Brand / Visual Story</h3>
+          <p style="opacity:.78; margin-top:8px;">Full-bleed image or looping product video panel. Ideal for homepage hero or flagship work.</p>
+        </div>
+      </div>
+      <div class="bento-cell span-3" style="background:var(--colors--purple);">
+        <span class="eyebrow">3×1 · Metric</span>
+        <strong class="stat-num">+42%</strong>
+        <span>Conversion lift example</span>
+      </div>
+      <div class="bento-cell span-3" style="background:var(--colors--green);">
+        <span class="eyebrow">3×1 · Discipline</span>
+        <strong>UX &amp; Design Systems</strong>
+        <span>Token-driven components</span>
+      </div>
+      <div class="bento-cell span-6" style="background:var(--colors--yellow);">
+        <span class="eyebrow">6×1 · Quote / Positioning</span>
+        <h3>"Clarity, accessibility, and craft — never bolted on at the end."</h3>
+      </div>
+
+      <div class="bento-cell span-4" style="background:var(--colors--red);">
+        <span class="eyebrow">4×1 · Culture / About</span>
+        <strong>Team Snapshot</strong>
+        <span>Portrait + role badge</span>
+      </div>
+      <div class="bento-cell span-4" style="background:var(--colors--surface_alt);">
+        <span class="eyebrow">4×1 · Editorial</span>
+        <strong>Latest Insight Card</strong>
+        <span>Date pill + bold headline</span>
+      </div>
+      <div class="bento-cell span-4" style="background:var(--colors--blue);">
+        <span class="eyebrow">4×1 · Action</span>
+        <strong>Start a Project →</strong>
+        <span>Direct CTA tile</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEQUENCES -->
+  <section id="sequences" class="panel" style="gap: 20px;">
+    <div>
+      <div class="eyebrow">05 · Recurring Section Sequences</div>
+      <h2>Proven Page-Level Rhythm Patterns</h2>
+    </div>
+    <div class="grid-3">
+      <div class="bento-cell" style="background:var(--colors--surface_alt); gap:10px;">
+        <span class="badge">Homepage / Flagship</span>
+        <p>1. Split Hero Panel → 2. Black Breakbar → 3. <code>space-xxxl</code> Intro → 4. Services Bento → 5. Work Marquee → 6. Case Study Cards → 7. Culture / Team Strip → 8. Footer Panel</p>
+      </div>
+      <div class="bento-cell" style="background:var(--colors--surface_alt); gap:10px;">
+        <span class="badge">About Us / Narrative</span>
+        <p>1. Minimal Hero (<code>section_min-hero</code>) → 2. Full-Width Visual → 3. 12-Col Manifesto → 4. Team Bento Grid → 5. Breakbar Values → 6. CTA Panel</p>
+      </div>
+      <div class="bento-cell" style="background:var(--colors--surface_alt); gap:10px;">
+        <span class="badge">Case Study / Proof</span>
+        <p>1. Project Hero + Badges → 2. 3–5× <code>section_statement.grid-12</code> → 3. Full-Bleed Visuals → 4. <code>section_stats</code> → 5. <code>section_next-project.grid-12</code></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESPONSIVE & SCROLL -->
+  <section id="responsive" class="panel is-dark" style="gap: 20px;">
+    <div>
+      <div class="eyebrow">06 · Responsive Breakpoints &amp; Scroll Behavior</div>
+      <h2>Live Media Queries &amp; Motion Rules</h2>
+    </div>
+    <div class="grid-3">
+      <div class="bento-cell" style="background:var(--colors--white_8); color:var(--colors--white); border-color:rgba(255,255,255,.12);">
+        <strong><code>min-width: 1920px</code> &amp; <code>1440px</code></strong>
+        <p style="opacity:.8;">Wide desktop expansion; maintains <code>16px</code> gutter and generous <code>space-xxl</code> / <code>space-xxxl</code> vertical rhythm.</p>
+      </div>
+      <div class="bento-cell" style="background:var(--colors--white_8); color:var(--colors--white); border-color:rgba(255,255,255,.12);">
+        <strong><code>max-width: 991px</code> (Tablet)</strong>
+        <p style="opacity:.8;"><code>.grid-10.is-tablet-4</code> drops to 4 columns; <code>.grid-4.is-tablet-2</code> drops to 2 columns; hero heights tighten.</p>
+      </div>
+      <div class="bento-cell" style="background:var(--colors--white_8); color:var(--colors--white); border-color:rgba(255,255,255,.12);">
+        <strong><code>max-width: 767px</code> &amp; <code>479px</code></strong>
+        <p style="opacity:.8;">All multi-column grids collapse to 1 column; <code>.badge</code> compacts to <code>8px 16px</code>; <code>min-height: calc(100dvh - var(--nav-height) - var(--gutter))</code> handles mobile browser chrome.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="panel" style="flex-direction:row; justify-content:space-between; flex-wrap:wrap; gap:12px; align-items:center;">
+    <span><strong>Jokula Native Design System &amp; Audit</strong> · Source: <code>jokula.com</code></span>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <a href="index.html">Hub Index</a>
+      <a href="wugweb-edition.html">Wugweb Edition</a>
+      <a href="case-study-reference.html">Case Study Ref</a>
+    </div>
+  </footer>
+
+  <div class="master-divider">
+    <span>Part 2 · Exhaustive 49-Page Sitemap Audit, Modifiers &amp; Archetypes (from jokula-49-page-pattern-audit.html)</span>
+    <span class="pill-y">49 / 49 Pages</span>
+  </div>
+  <!-- HERO -->
+  <section id="overview" class="panel dark" style="gap:24px;">
+    <span class="chip yellow">Live Sitemap Audit · 96 Total URLs · 49 Unique English Pages</span>
+    <h1>Jokula.com — Exhaustive 49-Page Pattern Extraction</h1>
+    <p style="max-width:72ch; opacity:.82;">Every single English page from <code>https://www.jokula.com/sitemap.xml</code> was downloaded and analyzed programmatically (0 failures) alongside the live production stylesheet <code>js-exceptional-site-bde31d.shared.9873a4ab0.css</code> (142 KB). Icelandic <code>/is/</code> URLs mirror the English templates.</p>
+    <div class="grid-4">
+      <div class="stat-card" style="background:rgba(255,255,255,.08); color:#fff;"><strong>49 / 49</strong><span>Unique English pages audited (HTTP 200)</span></div>
+      <div class="stat-card" style="background:rgba(255,255,255,.08); color:#fff;"><strong>29</strong><span>Live project case studies (7 archetypes)</span></div>
+      <div class="stat-card" style="background:rgba(255,255,255,.08); color:#fff;"><strong>11</strong><span>Published editorial articles</span></div>
+      <div class="stat-card" style="background:rgba(255,255,255,.08); color:#fff;"><strong>307</strong><span>Total responsive <code>@media</code> CSS rules</span></div>
+    </div>
+  </section>
+
+  <!-- 14 UNIQUE SECTION PATTERNS -->
+  <section id="sections" class="panel">
+    <div>
+      <div class="eyebrow">01 · Frequency Analysis Across All 49 Pages</div>
+      <h2>All 14 Unique <code>&lt;section&gt;</code> Patterns Found Site-Wide</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Count</th><th>Section Class</th><th>Where Used</th><th>Role / Use Case</th></tr></thead>
+        <tbody>
+          <tr><td><strong>98×</strong></td><td><code>section_statement grid-12</code></td><td>All 29 projects + case studies</td><td>Core storytelling split: sticky headline left + scrolling narrative &amp; proof media right.</td></tr>
+          <tr><td><strong>49×</strong></td><td><code>content</code></td><td>Every page</td><td>Outer page wrapper directly below sticky navbar.</td></tr>
+          <tr><td><strong>49×</strong></td><td><code>footer</code></td><td>Every page</td><td>Modular multi-panel footer (address, socials, links, CTA).</td></tr>
+          <tr><td><strong>46×</strong></td><td><code>main</code></td><td>Most pages</td><td>Semantic main content wrapper.</td></tr>
+          <tr><td><strong>29×</strong></td><td><code>section_project-hero</code></td><td>All 29 projects</td><td>Title, client/role badges, full-bleed hero media.</td></tr>
+          <tr><td><strong>29×</strong></td><td><code>section_next-project grid-12</code></td><td>All 29 projects</td><td>Bottom conversion strip linking to the next case study.</td></tr>
+          <tr><td><strong>28×</strong></td><td><code>section_stats</code></td><td>27 of 29 projects (avg 1, max 1)</td><td>Metrics, KPIs &amp; side-by-side outcome imagery (<code>stats_info</code> + <code>stats_images</code>).</td></tr>
+          <tr><td><strong>10×</strong></td><td><code>panel</code></td><td>Homepage &amp; showcase pages</td><td>Rounded floating card primitive (<code>border-radius: 8px</code>, <code>padding: 24px</code>).</td></tr>
+          <tr><td><strong>3×</strong></td><td><code>section_hero</code></td><td>Home, Articles index</td><td>Primary viewport-filling hero split.</td></tr>
+          <tr><td><strong>2×</strong></td><td><code>section_min-hero</code></td><td>About Us, Services</td><td>Compact minimal hero leading straight into visual/manifesto blocks.</td></tr>
+          <tr><td><strong>2×</strong></td><td><code>panel_content space-xxxl</code></td><td>Home</td><td>Dramatic 270px vertical whitespace between label and display statement.</td></tr>
+          <tr><td><strong>2×</strong></td><td><code>side panel</code></td><td>Home</td><td>Sticky right/left companion rail (<code>top: calc(var(--nav-height) - 8px)</code>).</td></tr>
+          <tr><td><strong>1×</strong></td><td><code>section_contact grid-12</code></td><td>Contact</td><td>12-column inquiry split &amp; office metadata.</td></tr>
+          <tr><td><strong>1×</strong></td><td><code>section_projects-header</code></td><td>Projects index</td><td>Portfolio index header above all 29 project cards.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7 CASE STUDY ARCHETYPES -->
+  <section id="archetypes" class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+      <div>
+        <div class="eyebrow">02 · Complete Cluster of All 29 Case Studies</div>
+        <h2>7 Exact Case Study Sequence Archetypes</h2>
+      </div>
+      <div class="filter-bar" id="archFilter">
+        <button class="fbtn active" data-f="all">All (7)</button>
+        <button class="fbtn" data-f="standard">Stats at Bottom</button>
+        <button class="fbtn" data-f="stats-first">Stats First</button>
+        <button class="fbtn" data-f="no-stats">No Stats (Pure Brand)</button>
+      </div>
+    </div>
+
+    <div class="grid-2" id="archGrid">
+      <div class="arch-card" data-kind="standard">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Archetype 1 · Classic 3-Act</h3><span class="chip yellow">12 projects (41%)</span></div>
+        <div class="seq"><span class="s-hero">project-hero</span><span>statement ×3</span><span class="s-stats">stats</span><span class="s-next">next-project</span></div>
+        <p style="font-size:.84rem;">Pages: <code>advania-co2</code>, <code>bjorninn</code>, <code>elko</code>, <code>konfetti</code>, <code>nori</code>, <code>nova-app</code>, <code>olgerdin</code>, <code>streamlining-the-internet-signup-experience</code>, +4 more.</p>
+      </div>
+      <div class="arch-card" data-kind="standard">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Archetype 2 · Deep 4-Act</h3><span class="chip green">10 projects (34%)</span></div>
+        <div class="seq"><span class="s-hero">project-hero</span><span>statement ×4</span><span class="s-stats">stats</span><span class="s-next">next-project</span></div>
+        <p style="font-size:.84rem;">Pages: <code>asembla</code>, <code>fly-fishing-bar</code>, <code>frodleiksfusi</code>, <code>fuglar</code>, <code>gefum-saman</code>, <code>lsh</code>, <code>piratar</code>, <code>synia</code>, +2 more.</p>
+      </div>
+      <div class="arch-card" data-kind="standard">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Archetype 3 · Flagship 5-Act</h3><span class="chip blue">2 projects</span></div>
+        <div class="seq"><span class="s-hero">project-hero</span><span>statement ×5</span><span class="s-stats">stats</span><span class="s-next">next-project</span></div>
+        <p style="font-size:.84rem;">Pages: <code>hi-website</code>, <code>raektum-vitid</code>. Full end-to-end UX, accessibility &amp; design-system narrative.</p>
+      </div>
+      <div class="arch-card" data-kind="standard">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Archetype 4 · Compact 2-Act</h3><span class="chip purple">2 projects</span></div>
+        <div class="seq"><span class="s-hero">project-hero</span><span>statement ×2</span><span class="s-stats">stats</span><span class="s-next">next-project</span></div>
+        <p style="font-size:.84rem;">Pages: <code>orkan</code>, <code>tjonamal</code>. Tight punchy delivery story for faster reading.</p>
+      </div>
+      <div class="arch-card" data-kind="no-stats">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Archetype 5 · Pure Brand Story</h3><span class="chip pink">1 project</span></div>
+        <div class="seq"><span class="s-hero">project-hero</span><span>statement ×3</span><span class="s-next">next-project</span></div>
+        <p style="font-size:.84rem;">Page: <code>a-bright-future-in-cleaning</code> (Sólar). Visual identity led — intentionally omits KPI stats.</p>
+      </div>
+      <div class="arch-card" data-kind="stats-first">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Archetype 6 · Stats-First Extended</h3><span class="chip red">1 project</span></div>
+        <div class="seq"><span class="s-hero">project-hero</span><span class="s-stats">stats</span><span>statement ×4</span><span class="s-next">next-project</span></div>
+        <p style="font-size:.84rem;">Page: <code>svef</code>. Leads immediately with measurable proof before walking through process.</p>
+      </div>
+      <div class="arch-card" data-kind="stats-first">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Archetype 7 · Stats-First Minimal</h3><span class="chip red">1 project</span></div>
+        <div class="seq"><span class="s-hero">project-hero</span><span class="s-stats">stats</span><span>statement ×1</span><span class="s-next">next-project</span></div>
+        <p style="font-size:.84rem;">Page: <code>yrkir</code>. Ultra-lean hero → metrics → single statement → next project.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL & GRID MODIFIERS -->
+  <section id="modifiers" class="panel">
+    <div>
+      <div class="eyebrow">03 · Production CSS Pattern Modifiers</div>
+      <h2>Every <code>.panel.*</code>, <code>.grid-*.*</code> &amp; Utility Token</h2>
+    </div>
+    <div class="grid-3">
+      <div class="arch-card">
+        <h3>11 Panel Modifiers</h3>
+        <div>
+          <span class="chip">.panel.bottom-left</span>
+          <span class="chip">.panel.bottom-right</span>
+          <span class="chip">.panel.hide-desktop</span>
+          <span class="chip">.panel.is-full-height</span>
+          <span class="chip">.panel.is-growing</span>
+          <span class="chip">.panel.is-growing-2</span>
+          <span class="chip">.panel.is-hero-img</span>
+          <span class="chip">.panel.is-min-width-0</span>
+          <span class="chip">.panel.space-between</span>
+          <span class="chip">.panel.space-xxl</span>
+          <span class="chip">.panel.space-xxxl</span>
+        </div>
+      </div>
+      <div class="arch-card">
+        <h3>10 Grid Responsive Modifiers</h3>
+        <div>
+          <span class="chip blue">.grid-10.is-tablet-4</span>
+          <span class="chip blue">.grid-10.is-mobile-4</span>
+          <span class="chip green">.grid-12.is-hero-text</span>
+          <span class="chip green">.grid-12.is-project-hero</span>
+          <span class="chip green">.grid-12.is-tablet-4</span>
+          <span class="chip green">.grid-12.is-mobile-4</span>
+          <span class="chip yellow">.grid-4.is-hero-text</span>
+          <span class="chip yellow">.grid-4.is-tablet-2</span>
+          <span class="chip yellow">.grid-4.is-tablet-4</span>
+          <span class="chip yellow">.grid-4.is-mobile-4</span>
+        </div>
+      </div>
+      <div class="arch-card">
+        <h3>Breakbar &amp; Spacing Usage</h3>
+        <div>
+          <span class="chip dark">.breakbar (88×)</span>
+          <span class="chip dark">.breakbar_all-work (24×)</span>
+          <span class="chip dark">.breakbar_divider (24×)</span>
+          <span class="chip dark">.breakbar_staff-member (4×)</span>
+          <span class="chip pink">.space-xxl: 180px (53×)</span>
+          <span class="chip pink">.space-xxxl: 270px (4×)</span>
+          <span class="chip purple">.hide-mobile (16×)</span>
+          <span class="chip purple">.hide-desktop (6×)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESKTOP VS MOBILE -->
+  <section id="responsive" class="panel">
+    <div>
+      <div class="eyebrow">04 · Breakpoint Distribution (307 Real Media-Query Rules)</div>
+      <h2>Desktop vs. Tablet vs. Mobile Behavior</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Breakpoint</th><th>CSS Blocks</th><th>Rules</th><th>Key Layout Shifts</th></tr></thead>
+        <tbody>
+          <tr><td><code>min-width: 1920px</code></td><td>1</td><td>2</td><td>Ultrawide scaling refinements.</td></tr>
+          <tr><td><code>min-width: 1440px</code></td><td>2</td><td>25</td><td>Large desktop display padding, typography &amp; hero proportions.</td></tr>
+          <tr><td><code>max-width: 991px</code> *(Tablet)*</td><td>4</td><td><strong>163</strong></td><td>Largest shift: <code>.grid-10</code> → 4 cols, <code>.grid-4</code> → 2 cols, hero heights compress, sticky rails relax.</td></tr>
+          <tr><td><code>max-width: 767px</code> *(Mobile L)*</td><td>4</td><td>64</td><td>Grids stack to single column; <code>.hide-mobile</code> activates; badges shrink to <code>8px 16px</code>.</td></tr>
+          <tr><td><code>max-width: 479px</code> *(Mobile P)*</td><td>5</td><td>53</td><td>Fine-grained phone typography, tight margins &amp; single-column media cards.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="wire-box">
+        <strong>Desktop Wireframe (≥ 1024px · 12-Col Bento)</strong>
+        <div class="wire-grid-desk">
+          <div class="wb dark" style="grid-column:span 7;">Hero Text (7 col)</div>
+          <div class="wb blu" style="grid-column:span 5;">Hero Visual (5 col)</div>
+          <div class="wb yel" style="grid-column:span 12;">Black Breakbar / Marquee (12 col)</div>
+          <div class="wb grn" style="grid-column:span 4;">Sticky Statement Header</div>
+          <div class="wb" style="grid-column:span 8;">Scrolling Narrative + Proof Grid (8 col)</div>
+        </div>
+      </div>
+      <div class="wire-box">
+        <strong>Mobile Wireframe (≤ 767px · Stacked)</strong>
+        <div class="wire-grid-mob">
+          <div class="wb dark">Hero Text (100%)</div>
+          <div class="wb blu">Hero Visual (100%)</div>
+          <div class="wb yel">Breakbar (wrapped)</div>
+          <div class="wb grn">Statement Header (un-stuck)</div>
+          <div class="wb">Narrative + Proof (1 col)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 ARTICLES -->
+  <section id="articles" class="panel">
+    <div>
+      <div class="eyebrow">05 · Editorial Patterns (All 11 Articles)</div>
+      <h2>Content Length &amp; Media Density Breakdown</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Article Slug</th><th>HTML Size</th><th>H2 Headings</th><th>Images</th></tr></thead>
+        <tbody>
+          <tr><td><code>the-10-accessibility-heuristics</code></td><td>63 KB</td><td>11</td><td><strong>19</strong></td></tr>
+          <tr><td><code>why-you-shouldnt-skip-skip-navigation</code></td><td>59 KB</td><td>4</td><td>11</td></tr>
+          <tr><td><code>behind-the-scenes-of-vordur-design-system</code></td><td>58 KB</td><td>6</td><td>14</td></tr>
+          <tr><td><code>does-online-accessibility-matter</code></td><td>58 KB</td><td>4</td><td>11</td></tr>
+          <tr><td><code>in-defense-of-whitespace</code></td><td>57 KB</td><td>3</td><td>10</td></tr>
+          <tr><td><code>what-is-ux-and-what-does-it-mean</code></td><td>57 KB</td><td>4</td><td>11</td></tr>
+          <tr><td><code>words-used-by-only-web-designers</code></td><td>56 KB</td><td><strong>14</strong></td><td>10</td></tr>
+          <tr><td><code>is-user-experience-a-matter-of-life-and-death</code></td><td>56 KB</td><td>5</td><td>11</td></tr>
+          <tr><td><code>what-does-our-eye-scanner-do</code></td><td>56 KB</td><td>5</td><td>11</td></tr>
+          <tr><td><code>chatbots-in-wrong-jobs</code></td><td>56 KB</td><td>3</td><td>11</td></tr>
+          <tr><td><code>are-we-forgetting-reality</code></td><td>55 KB</td><td>4</td><td>10</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SCROLL & MOTION -->
+  <section id="scroll" class="panel dark">
+    <div class="eyebrow">06 · Scroll, Sticky &amp; Motion Mechanics</div>
+    <h2>Why Jokula Feels Crisp Without Heavy JS</h2>
+    <div class="grid-3">
+      <div class="stat-card" style="background:rgba(255,255,255,.08); color:#fff;"><strong>6</strong><span>Sticky selectors (<code>.navbar</code>, <code>.side.panel</code>, <code>.statement-header</code>, <code>.section_article_metainfo</code>, <code>.div-block-12</code>)</span></div>
+      <div class="stat-card" style="background:rgba(255,255,255,.08); color:#fff;"><strong>10</strong><span><code>overflow: clip</code> rules — preserves sticky context inside rounded panels</span></div>
+      <div class="stat-card" style="background:rgba(255,255,255,.08); color:#fff;"><strong>11</strong><span><code>100dvh</code>/<code>100svh</code> rules — fixes mobile browser address-bar jump</span></div>
+    </div>
+    <p style="opacity:.8; font-size:.9rem;">Zero Lenis / GSAP / ScrollTrigger overhead — powered purely by native Webflow IX2 (<code>data-w-id=4</code> per page), jQuery 3.5.1, Finsweet Accordion (<code>/about-us</code>), CSS marquee tickers, and custom <code>[jo-figma-effect]</code> underline transitions.</p>
+  </section>
+</main>
+
+<script>
+
+  document.getElementById('archFilter').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-f]');
+    if (!btn) return;
+    document.querySelectorAll('#archFilter .fbtn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.f;
+    document.querySelectorAll('#archGrid .arch-card').forEach(card => {
+      card.style.display = (f === 'all' || card.dataset.kind === f) ? 'flex' : 'none';
+    });
+  });
+
+</script>
+</body>
+</html>
