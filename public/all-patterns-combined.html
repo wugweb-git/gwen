@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Patterns Combined — Jokula Native &amp; Wugweb Style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif; background: #131313; color: #f8f8f8; overflow: hidden; }
+  .bar {
+    height: 58px; display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 0 16px; background: #131313; border-bottom: 1px solid rgba(255,255,255,.12);
+  }
+  .brand { font-weight: 800; font-size: .95rem; letter-spacing: -0.02em; white-space: nowrap; }
+  .tabs { display: flex; gap: 6px; }
+  button.tab {
+    font-family: inherit; font-size: .82rem; font-weight: 600;
+    padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18);
+    background: transparent; color: #f8f8f8; cursor: pointer; white-space: nowrap;
+    transition: background .15s, color .15s;
+  }
+  button.tab.active { background: #eaff61; color: #131313; border-color: #eaff61; }
+  button.tab.active.ww { background: #78abf7; color: #131313; border-color: #78abf7; }
+  a.hub { font-size: .8rem; font-weight: 600; color: #f8f8f8; text-decoration: none; opacity: .8; white-space: nowrap; }
+  a.hub:hover { opacity: 1; text-decoration: underline; }
+  .frames { height: calc(100% - 58px); display: flex; }
+  iframe { width: 100%; height: 100%; border: 0; background: #fff; display: none; }
+  iframe.active { display: block; }
+  .frames.split iframe { display: block; width: 50%; border-right: 1px solid rgba(255,255,255,.15); }
+  @media (max-width: 767px) {
+    .frames.split { flex-direction: column; }
+    .frames.split iframe { width: 100%; height: 50%; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.15); }
+    .brand { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <span class="brand">All Patterns — Combined</span>
+    <div class="tabs">
+      <button class="tab active" id="btn-j" onclick="setMode('jokula')">Jokula Native</button>
+      <button class="tab ww" id="btn-w" onclick="setMode('wugweb')">Wugweb Style</button>
+      <button class="tab" id="btn-s" onclick="setMode('split')">Side-by-Side</button>
+    </div>
+    <a class="hub" href="index.html">← Hub</a>
+  </div>
+  <div class="frames" id="frames">
+    <iframe id="frame-j" class="active" title="Jokula Native All Patterns" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Jokula.com — All Patterns&lt;/title&gt;
+&lt;style&gt;
+@import url(&#x27;https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&amp;display=swap&#x27;);
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--surface:#ccd3da;--dark:#1a1a1a;--white:#fff;
+--red:#e63946;--yellow:#f4a261;--green:#2a9d8f;--blue:#457b9d;--pink:#e76f8b;--purple:#7b2d8e;
+--font:&#x27;Inter Tight&#x27;,sans-serif;
+}
+body{font-family:var(--font);background:var(--surface);color:var(--dark);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* === GRIDS === */
+.g10{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.g12{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+
+/* === PANELS === */
+.p{background:var(--white);overflow:hidden;position:relative}
+.pc{padding:28px}
+.pc-xl{padding:56px}
+.pc-xxl{padding:72px}
+.pc-bl{display:flex;align-items:flex-end;height:100%}
+.pc-tr{display:flex;justify-content:flex-end;align-items:flex-start}
+.pc-center{display:flex;align-items:center;justify-content:center;height:100%}
+.pc-sb{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+
+/* === TYPOGRAPHY === */
+.h-xl{font-size:clamp(2.8rem,7vw,5.5rem);font-weight:800;line-height:1;letter-spacing:-.03em}
+.h-lg{font-size:clamp(1.8rem,4.5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.h-md{font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:600;line-height:1.2}
+.h-sm{font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;opacity:.6}
+.b-xl{font-size:clamp(1.1rem,2vw,1.4rem);line-height:1.5}
+.b-lg{font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.5}
+.b-sm{font-size:.8rem;line-height:1.5;opacity:.65}
+.right{text-align:right}
+.tr{text-align:right}
+
+/* === BADGE === */
+.badge{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;background:var(--dark);color:var(--white);border-radius:100px;font-size:.78rem;font-weight:600;margin-bottom:16px}
+.badge-dot{width:13px;height:13px;background:var(--white);border-radius:50%}
+
+/* === BUTTON === */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--dark);color:var(--white);border-radius:100px;font-size:.88rem;font-weight:600;transition:all .25s;cursor:pointer;border:none;text-decoration:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.btn-circle{width:18px;height:18px;border:2px solid currentColor;border-radius:50%;position:relative;flex-shrink:0}
+.btn-circle::after{content:&#x27;&#x27;;position:absolute;top:50%;left:50%;width:5px;height:5px;background:currentColor;border-radius:50%;transform:translate(-50%,-50%)}
+.btn-light{background:var(--white);color:var(--dark);border:1px solid rgba(0,0,0,.1)}
+
+/* === BREAKBAR === */
+.bb{background:var(--dark);color:var(--white);padding:18px 0;overflow:hidden;white-space:nowrap}
+.bb-track{display:inline-flex;animation:bb-scroll 20s linear infinite}
+.bb-item{display:inline-flex;align-items:center;gap:18px;padding:0 28px;font-style:italic;font-size:1rem}
+.bb-mega{padding:28px 0}
+.bb-mega .bb-track{animation-duration:16s}
+.bb-mega-item{display:inline-flex;align-items:center;gap:28px;padding:0 28px;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:800;text-transform:uppercase;color:var(--white);letter-spacing:.01em}
+.bb-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+@keyframes bb-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* === CARD === */
+.card{display:block;text-decoration:none;color:inherit;transition:transform .3s}
+.card:hover{transform:scale(1.02)}
+.card-thumb{aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card-thumb .card-icon{font-size:3.5rem;z-index:1;position:relative}
+.card-thumb .card-pat{position:absolute;inset:0;opacity:.25}
+.card-body{padding:16px 18px;background:var(--white)}
+.card-title{font-size:.88rem;font-weight:600;line-height:1.35}
+
+/* === PATTERNS === */
+.pat-check{background-image:linear-gradient(45deg,rgba(0,0,0,.12) 25%,transparent 25%),linear-gradient(-45deg,rgba(0,0,0,.12) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,rgba(0,0,0,.12) 75%),linear-gradient(-45deg,transparent 75%,rgba(0,0,0,.12) 75%);background-size:18px 18px;background-position:0 0,0 9px,9px -9px,-9px 0}
+.pat-stripe{background:repeating-linear-gradient(45deg,rgba(0,0,0,.1),rgba(0,0,0,.1) 2px,transparent 2px,transparent 9px)}
+.pat-spiral{background:repeating-conic-gradient(rgba(0,0,0,.07) 0% 25%,transparent 0% 50%) 0 0/26px 26px}
+.pat-wavy{background:repeating-radial-gradient(circle at 50% 50%,rgba(0,0,0,.07) 0,rgba(0,0,0,.07) 2px,transparent 2px,transparent 13px)}
+.pat-herring{background:linear-gradient(135deg,rgba(0,0,0,.08) 25%,transparent 25%) -10px 0/18px 18px,linear-gradient(225deg,rgba(0,0,0,.08) 25%,transparent 25%) -10px 0/18px 18px}
+.pat-swirl{background:repeating-conic-gradient(rgba(0,0,0,.06) 0deg 10deg,transparent 10deg 20deg)}
+
+/* === LOCATION CARD === */
+.loc{padding:28px;background:var(--white);border:1px solid rgba(0,0,0,.06)}
+.loc-time{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums}
+.loc-city{font-weight:600;margin-top:4px}
+.loc-comment{font-size:.8rem;opacity:.55;font-style:italic;margin-top:4px}
+
+/* === QUOTE === */
+.quote{padding:48px;background:var(--white)}
+.quote-mark{font-size:4.5rem;line-height:1;opacity:.12;font-weight:800}
+.quote-text{font-size:1.2rem;line-height:1.6;margin:12px 0 16px}
+.quote-author{font-weight:600;font-size:.85rem;opacity:.6}
+
+/* === STAT === */
+.stat{padding:28px;background:var(--white);border:1px solid rgba(0,0,0,.06);text-align:center}
+.stat-num{font-size:2.8rem;font-weight:800;line-height:1}
+.stat-label{font-size:.8rem;opacity:.55;margin-top:6px}
+
+/* === SERVICE ROW === */
+.svc-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-bottom:3px}
+.svc-pat{display:flex;align-items:center;justify-content:center;font-size:2rem;min-height:280px;position:relative;overflow:hidden}
+.svc-pat .pat-overlay{position:absolute;inset:0;opacity:.25}
+.svc-content{padding:36px;background:var(--white)}
+.svc-tags{padding:28px;background:var(--white);display:flex;flex-direction:column;gap:0}
+.svc-tag{font-size:.85rem;font-weight:600;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+.svc-tag:last-child{border-bottom:none}
+
+/* === STAFF === */
+.staff{width:44px;height:44px;border-radius:50%;border:3px solid;flex-shrink:0}
+.staff-pink{border-color:var(--pink);background:rgba(231,111,139,.15)}
+.staff-yellow{border-color:var(--yellow);background:rgba(244,162,97,.15)}
+.staff-blue{border-color:var(--blue);background:rgba(69,123,157,.15)}
+.staff-green{border-color:var(--green);background:rgba(42,157,143,.15)}
+.staff-red{border-color:var(--red);background:rgba(230,57,70,.15)}
+.staff-purple{border-color:var(--purple);background:rgba(123,45,142,.15)}
+
+/* === FORM === */
+.form-input{width:100%;padding:14px 18px;border:1.5px solid rgba(0,0,0,.12);border-radius:4px;font-family:var(--font);font-size:.92rem;margin-bottom:10px;background:var(--white);transition:border-color .2s}
+.form-input:focus{outline:none;border-color:var(--dark)}
+
+/* === WORK IMAGE === */
+.work-img{width:100%;display:block;background:#ddd}
+
+/* === SPACERS === */
+.sp{height:16px}.sp-lg{height:32px}.sp-xl{height:48px}
+
+/* === RESPONSIVE === */
+@media(max-width:900px){
+.g10,.g12,.g2,.g3,.g4,.g5,.svc-row{grid-template-columns:1fr}
+.pc-xl{padding:32px}.pc-xxl{padding:40px}
+}
+@media(min-width:901px) and (max-width:1100px){
+.g4{grid-template-columns:repeat(2,1fr)}
+.g5{grid-template-columns:repeat(3,1fr)}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;!-- ═══════════════════════════════════════════════
+     HOMEPAGE
+     ═══════════════════════════════════════════════ --&gt;
+
+&lt;!-- HERO --&gt;
+&lt;div class=&quot;p&quot;&gt;
+  &lt;div class=&quot;pc-xl pc-sb&quot;&gt;
+    &lt;h1 class=&quot;h-xl&quot;&gt;Catchy title goes here*&lt;/h1&gt;
+    &lt;p class=&quot;b-lg right&quot;&gt;We craft brands, interfaces, and&lt;br&gt;experiences that people love&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;bb&quot;&gt;
+  &lt;div class=&quot;bb-track&quot;&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Probably the hardest part about design...&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Probably the hardest part about design...&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Probably the hardest part about design...&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Probably the hardest part about design...&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Probably the hardest part about design...&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Probably the hardest part about design...&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Probably the hardest part about design...&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Probably the hardest part about design...&lt;/em&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- WHAT WE DO --&gt;
+&lt;div class=&quot;p&quot;&gt;
+  &lt;div class=&quot;pc-xl&quot;&gt;
+    &lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;What we do&lt;/div&gt;
+    &lt;p class=&quot;b-xl&quot; style=&quot;max-width:700px&quot;&gt;We create user-friendly solutions that work for your business and are guided by accessibility and performance.&lt;/p&gt;
+    &lt;div class=&quot;sp-xl&quot;&gt;&lt;/div&gt;
+    &lt;div style=&quot;display:flex;gap:20px;flex-wrap:wrap;font-size:2.8rem&quot;&gt;
+      &lt;span&gt;🍔&lt;/span&gt;&lt;span&gt;🍺&lt;/span&gt;&lt;span&gt;🕶️&lt;/span&gt;&lt;span&gt;📺&lt;/span&gt;&lt;span&gt;🖐️&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;g3&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc pc-bl&quot;&gt;&lt;p class=&quot;h-lg&quot;&gt;Experience is everything&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;background:var(--red);min-height:240px&quot;&gt;&lt;div class=&quot;pat-check&quot; style=&quot;width:100%;height:100%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot;&gt;
+    &lt;div class=&quot;pc&quot;&gt;
+      &lt;div class=&quot;sp-xl&quot;&gt;&lt;/div&gt;
+      &lt;p class=&quot;right&quot;&gt;&lt;strong&gt;And everything is an experience.&lt;/strong&gt;&lt;br&gt;&lt;br&gt;That&#x27;s why we focus on creating a good experience with a user interface that achieves maximum results.&lt;/p&gt;
+      &lt;div class=&quot;sp-lg&quot;&gt;&lt;/div&gt;
+      &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;Discover our process&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- BREAKBAR --&gt;
+&lt;div class=&quot;bb&quot;&gt;
+  &lt;div class=&quot;bb-track&quot;&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- OUR WORK --&gt;
+&lt;div class=&quot;p&quot;&gt;
+  &lt;div class=&quot;pc-xxl&quot;&gt;
+    &lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Our work&lt;/div&gt;
+    &lt;p class=&quot;b-xl&quot;&gt;Some of our favorite projects&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- PROJECT MASONRY --&gt;
+&lt;div class=&quot;g4&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/3;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.9rem&quot;&gt;University of Iceland&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:3/4;background:linear-gradient(135deg,#f093fb,#f5576c);display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.9rem&quot;&gt;Volcano Express&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,#4facfe,#00f2fe);display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.9rem&quot;&gt;Fuglar&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/5;background:linear-gradient(135deg,#43e97b,#38f9d7);display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.9rem&quot;&gt;Asembla&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;g5&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,#fa709a,#fee140);display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.85rem&quot;&gt;Walmart&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:3/4;background:linear-gradient(135deg,#a18cd1,#fbc2eb);display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.85rem&quot;&gt;Björninn&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/3;background:linear-gradient(135deg,#fccb90,#d57eeb);display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.85rem&quot;&gt;Pirate Party&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.85rem&quot;&gt;Token Express&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/3;background:linear-gradient(135deg,#89f7fe,#66a6ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.85rem&quot;&gt;Gefum Saman&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;g3&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/3;background:linear-gradient(135deg,#ffecd2,#fcb69f);display:flex;align-items:center;justify-content:center;color:var(--dark);font-weight:600;font-size:.9rem&quot;&gt;National Hospital&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:3/4;background:linear-gradient(135deg,#a1c4fd,#c2e9fb);display:flex;align-items:center;justify-content:center;color:var(--dark);font-weight:600;font-size:.9rem&quot;&gt;Advania&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,#d4fc79,#96e6a1);display:flex;align-items:center;justify-content:center;color:var(--dark);font-weight:600;font-size:.9rem&quot;&gt;+ more&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ABOUT US / FIGMA --&gt;
+&lt;div class=&quot;p&quot; style=&quot;background:#2c2c2c;color:white&quot;&gt;
+  &lt;div style=&quot;padding:16px 28px;display:flex;gap:8px;border-bottom:1px solid rgba(255,255,255,.1);flex-wrap:wrap&quot;&gt;
+    &lt;span style=&quot;padding:6px 14px;background:rgba(255,255,255,.08);border-radius:4px;font-size:.78rem;cursor:pointer&quot;&gt;⬜ Move&lt;/span&gt;
+    &lt;span style=&quot;padding:6px 14px;background:rgba(255,255,255,.2);border-radius:4px;font-size:.78rem;cursor:pointer&quot;&gt;✋ Hand&lt;/span&gt;
+    &lt;span style=&quot;padding:6px 14px;background:rgba(255,255,255,.08);border-radius:4px;font-size:.78rem;cursor:pointer&quot;&gt;T Text&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div style=&quot;padding:12px 28px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.1)&quot;&gt;
+    &lt;div class=&quot;staff staff-pink&quot; style=&quot;width:32px;height:32px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-yellow&quot; style=&quot;width:32px;height:32px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-blue&quot; style=&quot;width:32px;height:32px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-green&quot; style=&quot;width:32px;height:32px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-pink&quot; style=&quot;width:32px;height:32px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-purple&quot; style=&quot;width:32px;height:32px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-red&quot; style=&quot;width:32px;height:32px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-purple&quot; style=&quot;width:32px;height:32px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-red&quot; style=&quot;width:32px;height:32px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-blue&quot; style=&quot;width:32px;height:32px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-red&quot; style=&quot;width:32px;height:32px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-purple&quot; style=&quot;width:32px;height:32px&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div style=&quot;padding:48px 28px;min-height:280px;position:relative;background:rgba(255,255,255,.03)&quot;&gt;
+    &lt;div style=&quot;position:absolute;top:24px;left:40px;font-size:.7rem;color:var(--pink)&quot;&gt;🔴 Ásdís&lt;/div&gt;
+    &lt;div style=&quot;position:absolute;top:60px;left:220px;font-size:.7rem;color:var(--yellow)&quot;&gt;🟡 Fanney&lt;/div&gt;
+    &lt;div style=&quot;position:absolute;top:110px;left:120px;font-size:.7rem;color:var(--blue)&quot;&gt;🔵 Sunna&lt;/div&gt;
+    &lt;div style=&quot;position:absolute;top:40px;right:140px;font-size:.7rem;color:var(--green)&quot;&gt;🟢 Magnea&lt;/div&gt;
+    &lt;div style=&quot;position:absolute;bottom:60px;right:80px;font-size:.7rem;color:var(--red)&quot;&gt;🔴 Carla&lt;/div&gt;
+    &lt;div style=&quot;position:absolute;bottom:40px;left:60px;font-size:.7rem;color:var(--purple)&quot;&gt;🟣 Elva&lt;/div&gt;
+    &lt;div class=&quot;badge&quot; style=&quot;background:rgba(255,255,255,.1)&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Who we are&lt;/div&gt;
+    &lt;p class=&quot;b-xl&quot; style=&quot;max-width:500px;margin-top:12px;color:white&quot;&gt;We are a team of designers, developers and strategists building digital products that make a difference.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- LOCATION MARQUEE --&gt;
+&lt;div class=&quot;g4&quot;&gt;
+  &lt;div class=&quot;loc&quot;&gt;&lt;div class=&quot;loc-time&quot;&gt;17:53:49&lt;/div&gt;&lt;div class=&quot;loc-city&quot;&gt;Denver, CO, U.S.A.&lt;/div&gt;&lt;div class=&quot;loc-comment&quot;&gt;Coffee brewed, ideas stewing, let&#x27;s do this!&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;loc&quot;&gt;&lt;div class=&quot;loc-time&quot;&gt;01:53:49&lt;/div&gt;&lt;div class=&quot;loc-city&quot;&gt;Stockholm, Sweden&lt;/div&gt;&lt;div class=&quot;loc-comment&quot;&gt;Coffee, kanelbullar, and code. Lagom perfection.&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;loc&quot;&gt;&lt;div class=&quot;loc-time&quot;&gt;00:53:49&lt;/div&gt;&lt;div class=&quot;loc-city&quot;&gt;Reykjavík, Iceland&lt;/div&gt;&lt;div class=&quot;loc-comment&quot;&gt;Dark and quiet, let the ideas rest too.&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;loc&quot;&gt;&lt;div class=&quot;loc-time&quot;&gt;01:53:49&lt;/div&gt;&lt;div class=&quot;loc-city&quot;&gt;Granada, Spain&lt;/div&gt;&lt;div class=&quot;loc-comment&quot;&gt;Early bird gets the tortilla española!&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- CLIENTS --&gt;
+&lt;div class=&quot;p&quot;&gt;
+  &lt;div class=&quot;pc-xxl&quot;&gt;
+    &lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Our friends&lt;/div&gt;
+    &lt;p class=&quot;h-lg&quot;&gt;Join our list of happy clients&lt;/p&gt;
+    &lt;div class=&quot;sp-xl&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;g4&quot;&gt;
+      &lt;div style=&quot;padding:24px;background:#f5f5f5;text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 01&lt;/div&gt;
+      &lt;div style=&quot;padding:24px;background:#f5f5f5;text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 02&lt;/div&gt;
+      &lt;div style=&quot;padding:24px;background:#f5f5f5;text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 03&lt;/div&gt;
+      &lt;div style=&quot;padding:24px;background:#f5f5f5;text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 04&lt;/div&gt;
+      &lt;div style=&quot;padding:24px;background:#f5f5f5;text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 05&lt;/div&gt;
+      &lt;div style=&quot;padding:24px;background:#f5f5f5;text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 06&lt;/div&gt;
+      &lt;div style=&quot;padding:24px;background:#f5f5f5;text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 07&lt;/div&gt;
+      &lt;div style=&quot;padding:24px;background:#f5f5f5;text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 08&lt;/div&gt;
+      &lt;div style=&quot;padding:24px;background:#f5f5f5;text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 09&lt;/div&gt;
+      &lt;div style=&quot;padding:24px;background:#f5f5f5;text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 10&lt;/div&gt;
+      &lt;div style=&quot;padding:24px;background:#f5f5f5;text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 11&lt;/div&gt;
+      &lt;div style=&quot;padding:24px;background:#f5f5f5;text-align:center;font-weight:600;opacity:.4;font-size:.85rem;border:2px dashed rgba(0,0,0,.15)&quot;&gt;Drop logo&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- MEGA BREAKBAR --&gt;
+&lt;div class=&quot;bb bb-mega&quot;&gt;
+  &lt;div class=&quot;bb-track&quot;&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--red)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--yellow)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--green)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--blue)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--pink)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--purple)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--red)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--yellow)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--green)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--blue)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--pink)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--purple)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- FROM OUR DESK --&gt;
+&lt;div class=&quot;p&quot;&gt;
+  &lt;div class=&quot;pc-xxl&quot;&gt;
+    &lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;From our desk&lt;/div&gt;
+    &lt;div style=&quot;font-size:4rem;margin:20px 0&quot;&gt;🧠&lt;/div&gt;
+    &lt;p class=&quot;b-xl&quot;&gt;What&#x27;cha think?&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;
+    &lt;div class=&quot;card-thumb&quot; style=&quot;background:#e8e8e8&quot;&gt;&lt;div class=&quot;card-pat pat-check&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;🧊&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Does online accessibility matter?&lt;/div&gt;&lt;/div&gt;
+  &lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;
+    &lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--red)&quot;&gt;&lt;div class=&quot;card-pat pat-stripe&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;💀&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Is User Experience a Matter of Life and Death?&lt;/div&gt;&lt;/div&gt;
+  &lt;/a&gt;
+&lt;/div&gt;
+&lt;div style=&quot;padding:20px 0&quot;&gt;
+  &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;See all articles&lt;/a&gt;
+&lt;/div&gt;
+
+
+&lt;!-- ═══════════════════════════════════════════════
+     PROJECTS INDEX
+     ═══════════════════════════════════════════════ --&gt;
+
+&lt;div style=&quot;height:80px&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;p&quot;&gt;
+  &lt;div class=&quot;pc-xl&quot;&gt;
+    &lt;p class=&quot;b-xl&quot;&gt;We create disruptive brandings, problem-solving websites, and some sleek apps for the world&#x27;s biggest brands.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- MASONRY 2-col --&gt;
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;div style=&quot;display:flex;flex-direction:column;gap:3px&quot;&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/3;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;Tjónamál&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:3/4;background:linear-gradient(135deg,#f093fb,#f5576c);display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;Volcano Express&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,#4facfe,#00f2fe);display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;Asembla&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/5;background:linear-gradient(135deg,#43e97b,#38f9d7);display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;National Hospital&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:3/4;background:linear-gradient(135deg,#fa709a,#fee140);display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;Gefum Saman&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,#a18cd1,#fbc2eb);display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;Orkan&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/3;background:linear-gradient(135deg,#fccb90,#d57eeb);display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;Ölgerðin&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:3/4;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;Advania&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div style=&quot;display:flex;flex-direction:column;gap:3px&quot;&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,#89f7fe,#66a6ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;HÍ Website&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/3;background:linear-gradient(135deg,#fddb92,#d1fdff);display:flex;align-items:center;justify-content:center;color:var(--dark);font-weight:600&quot;&gt;Viska&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:3/4;background:linear-gradient(135deg,#c471f5,#fa71cd);display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;SVEF&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,#48c6ef,#6f86d6);display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;Björninn&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/5;background:linear-gradient(135deg,#feada6,#f5efef);display:flex;align-items:center;justify-content:center;color:var(--dark);font-weight:600&quot;&gt;Fuglar&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:3/4;background:linear-gradient(135deg,#a8edea,#fed6e3);display:flex;align-items:center;justify-content:center;color:var(--dark);font-weight:600&quot;&gt;Fróðleiksfúsi&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,#d299c2,#fef9d7);display:flex;align-items:center;justify-content:center;color:var(--dark);font-weight:600&quot;&gt;Fly Fishing Bar&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/3;background:linear-gradient(135deg,#f5f7fa,#c3cfe2);display:flex;align-items:center;justify-content:center;color:var(--dark);font-weight:600&quot;&gt;Nova&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;!-- ═══════════════════════════════════════════════
+     CASE STUDY — FULL (HÍ)
+     ═══════════════════════════════════════════════ --&gt;
+
+&lt;div style=&quot;height:80px&quot;&gt;&lt;/div&gt;
+
+&lt;!-- Hero Image --&gt;
+&lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(180deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);min-height:400px;display:flex;align-items:center;justify-content:center;color:white&quot;&gt;
+  &lt;p style=&quot;opacity:.3;font-size:.9rem&quot;&gt;[Hero image — 1873 × 99,529px scroll]&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Meta Grid --&gt;
+&lt;div class=&quot;g12&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 5&quot;&gt;&lt;div class=&quot;pc pc-bl&quot;&gt;&lt;h1 class=&quot;h-lg&quot;&gt;Accessible design for higher education&lt;/h1&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 3&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;p class=&quot;h-sm&quot;&gt;Our Roles&lt;/p&gt;&lt;div class=&quot;sp&quot;&gt;&lt;/div&gt;&lt;p class=&quot;b-sm&quot;&gt;UX/UI Design&lt;br&gt;Web Accessibility&lt;br&gt;Global design system&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;p class=&quot;h-sm&quot;&gt;Client&lt;/p&gt;&lt;div class=&quot;sp&quot;&gt;&lt;/div&gt;&lt;p class=&quot;b-sm&quot;&gt;University of Iceland (Háskóli Íslands)&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;p class=&quot;h-sm&quot;&gt;Description&lt;/p&gt;&lt;div class=&quot;sp&quot;&gt;&lt;/div&gt;&lt;p class=&quot;b-sm&quot;&gt;We partnered with the University of Iceland to redesign its digital presence—a future-proof site that&#x27;s more accessible, engaging, and true to the university&#x27;s values.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc pc-center&quot;&gt;&lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;visit live site&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Breakbar --&gt;
+&lt;div class=&quot;bb&quot;&gt;&lt;div class=&quot;bb-track&quot;&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Did you know that the University of Iceland has the largest website in Iceland?&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Did you know that the University of Iceland has the largest website in Iceland?&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Did you know that the University of Iceland has the largest website in Iceland?&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Did you know that the University of Iceland has the largest website in Iceland?&lt;/em&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;!-- Mission --&gt;
+&lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xxl&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;The mission&lt;/div&gt;&lt;p class=&quot;b-xl&quot;&gt;The University of Iceland needed a site that could handle complex content, serve diverse users, and meet modern accessibility standards. Our mission was to create a flexible, inclusive, and future-ready platform.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;g3&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:16/10;background:linear-gradient(135deg,#e0e0e0,#c0c0c0);display:flex;align-items:center;justify-content:center;color:white&quot;&gt;📸&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:16/10;background:linear-gradient(135deg,#d0d0d0,#b0b0b0);display:flex;align-items:center;justify-content:center;color:white&quot;&gt;📸&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:16/10;background:linear-gradient(135deg,#c0c0c0,#a0a0a0);display:flex;align-items:center;justify-content:center;color:white&quot;&gt;📸&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Statement 1 --&gt;
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xl&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;UX Design&lt;/div&gt;&lt;div class=&quot;sp-lg&quot;&gt;&lt;/div&gt;&lt;h2 class=&quot;h-md&quot;&gt;Built around users&lt;/h2&gt;&lt;p class=&quot;b-lg&quot; style=&quot;margin-top:12px&quot;&gt;We inherited wireframes from Mennsk and built on user research to shape a clean, user-focused interface. Modular design components let editors build pages that adapt to any content.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,#ddd,#bbb);display:flex;align-items:center;justify-content:center;min-height:300px;color:white&quot;&gt;📸&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Quote 1 --&gt;
+&lt;div class=&quot;quote&quot;&gt;&lt;div class=&quot;quote-mark&quot;&gt;&quot;&lt;/div&gt;&lt;p class=&quot;quote-text&quot;&gt;Jökulá played a pivotal role in developing a new web design system for the University of Iceland… They delivered innovative and elegant solutions that significantly enhanced the user experience.&lt;/p&gt;&lt;p class=&quot;quote-author&quot;&gt;The University of Iceland Web Team&lt;/p&gt;&lt;/div&gt;
+
+&lt;!-- Statement 2 --&gt;
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xl&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Visual Design&lt;/div&gt;&lt;div class=&quot;sp-lg&quot;&gt;&lt;/div&gt;&lt;h2 class=&quot;h-md&quot;&gt;Modern, confident, unique&lt;/h2&gt;&lt;p class=&quot;b-lg&quot; style=&quot;margin-top:12px&quot;&gt;Enter Deep Pink: a bold, friendly contrast to the traditional blue. Paired with a clean typeface, the result feels modern, confident, and uniquely theirs.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div style=&quot;display:flex;flex-direction:column;gap:3px&quot;&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,#ddd,#bbb);flex:1;display:flex;align-items:center;justify-content:center;color:white&quot;&gt;📸&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,#ccc,#aaa);flex:1;display:flex;align-items:center;justify-content:center;color:white&quot;&gt;📸&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Statement 3 --&gt;
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xl&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Development&lt;/div&gt;&lt;div class=&quot;sp-lg&quot;&gt;&lt;/div&gt;&lt;h2 class=&quot;h-md&quot;&gt;Built to Last&lt;/h2&gt;&lt;p class=&quot;b-lg&quot; style=&quot;margin-top:12px&quot;&gt;Every component was documented, tested, and built to be responsive and accessible. The design system became the single source of truth.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div style=&quot;display:flex;flex-direction:column;gap:3px&quot;&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,#ddd,#bbb);flex:1;display:flex;align-items:center;justify-content:center;color:white&quot;&gt;📸&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,#ccc,#aaa);flex:1;display:flex;align-items:center;justify-content:center;color:white&quot;&gt;📸&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,#bbb,#999);flex:1;display:flex;align-items:center;justify-content:center;color:white&quot;&gt;📸&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Statement 4 --&gt;
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xl&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Accessibility&lt;/div&gt;&lt;div class=&quot;sp-lg&quot;&gt;&lt;/div&gt;&lt;h2 class=&quot;h-md&quot;&gt;Inclusive by design&lt;/h2&gt;&lt;p class=&quot;b-lg&quot; style=&quot;margin-top:12px&quot;&gt;From adopting the Atkinson Hyperlegible typeface to implementing pause buttons on carousels. High color contrast, logical reading order, focus states.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div style=&quot;display:flex;flex-direction:column;gap:3px&quot;&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,#ddd,#bbb);flex:1;display:flex;align-items:center;justify-content:center;color:white&quot;&gt;📸&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,#ccc,#aaa);flex:1;display:flex;align-items:center;justify-content:center;color:white&quot;&gt;📸&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,#bbb,#999);flex:1;display:flex;align-items:center;justify-content:center;color:white&quot;&gt;📸&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Quote 2 --&gt;
+&lt;div class=&quot;quote&quot;&gt;&lt;div class=&quot;quote-mark&quot;&gt;&quot;&lt;/div&gt;&lt;p class=&quot;quote-text&quot;&gt;Communication throughout the project was seamless, and the work was completed efficiently and with a high level of professionalism. We wholeheartedly recommend Jökulá.&lt;/p&gt;&lt;p class=&quot;quote-author&quot;&gt;The University of Iceland Web Team&lt;/p&gt;&lt;/div&gt;
+
+&lt;!-- Statement 5: Conclusion --&gt;
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xl&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Conclusion&lt;/div&gt;&lt;div class=&quot;sp-lg&quot;&gt;&lt;/div&gt;&lt;p class=&quot;b-lg&quot;&gt;The new site is a bold, accessible platform that lives up to the University of Iceland&#x27;s reputation. The internal team has a system they can confidently build on.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,#ddd,#bbb);display:flex;align-items:center;justify-content:center;min-height:300px;color:white&quot;&gt;📸&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Stats --&gt;
+&lt;div class=&quot;g3&quot;&gt;
+  &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;stat-num&quot;&gt;83&lt;/div&gt;&lt;div class=&quot;stat-label&quot;&gt;Figma pages created… and counting&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;stat-num&quot;&gt;3k&lt;/div&gt;&lt;div class=&quot;stat-label&quot;&gt;Figma elements created&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;stat-num&quot;&gt;1041&lt;/div&gt;&lt;div class=&quot;stat-label&quot;&gt;Comments resolved&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Breakbar --&gt;
+&lt;div class=&quot;bb&quot;&gt;&lt;div class=&quot;bb-track&quot;&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Did you know UX designers were once called &quot;human factors engineers.&quot;&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Did you know UX designers were once called &quot;human factors engineers.&quot;&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Did you know UX designers were once called &quot;human factors engineers.&quot;&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Did you know UX designers were once called &quot;human factors engineers.&quot;&lt;/em&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;!-- Next Project --&gt;
+&lt;div class=&quot;g12&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 3&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;h2 class=&quot;h-lg&quot;&gt;Next project&lt;/h2&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 3&quot;&gt;&lt;div class=&quot;pc pc-center&quot;&gt;&lt;a href=&quot;#&quot; class=&quot;btn btn-light&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;see all projects&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 3;aspect-ratio:4/3;background:linear-gradient(135deg,#2d3436,#636e72);display:flex;align-items:center;justify-content:center;color:white&quot;&gt;📸&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 3;aspect-ratio:4/3;background:linear-gradient(135deg,#0c0c0c,#434343);display:flex;align-items:center;justify-content:center;color:white&quot;&gt;📸&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;g3&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;h3 class=&quot;h-md&quot;&gt;Engaging interactive learning&lt;/h3&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;p class=&quot;b-sm&quot;&gt;Branding&lt;br&gt;Design System&lt;br&gt;Game design&lt;br&gt;Illustration&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc pc-center&quot;&gt;&lt;a href=&quot;#&quot; class=&quot;btn btn-light&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;see case study&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;!-- ═══════════════════════════════════════════════
+     SERVICES PAGE
+     ═══════════════════════════════════════════════ --&gt;
+
+&lt;div style=&quot;height:80px&quot;&gt;&lt;/div&gt;
+
+&lt;!-- Min Hero --&gt;
+&lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(180deg,#2c3e50,#3498db);min-height:300px;display:flex;align-items:center;justify-content:center;color:white&quot;&gt;&lt;p style=&quot;opacity:.3&quot;&gt;[Tall scroll image]&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;g3&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;h1 class=&quot;h-lg&quot;&gt;We make interfaces feel great&lt;/h1&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc pc-bl&quot;&gt;&lt;p&gt;Obsessed with user experiences since 2015, companies large and small have turned to Jokula for transformative UX, UI, and branding.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc pc-center&quot;&gt;&lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;Contact us&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Breakbar --&gt;
+&lt;div class=&quot;bb&quot;&gt;&lt;div class=&quot;bb-track&quot;&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Open taps: probably too many&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Open taps: probably too many&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Open taps: probably too many&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Open taps: probably too many&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Open taps: probably too many&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Open taps: probably too many&lt;/em&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;!-- Service Rows --&gt;
+&lt;div class=&quot;svc-row&quot;&gt;
+  &lt;div class=&quot;svc-pat&quot; style=&quot;background:var(--pink)&quot;&gt;&lt;div class=&quot;pat-overlay pat-swirl&quot;&gt;&lt;/div&gt;&lt;span style=&quot;position:relative;z-index:1&quot;&gt;🧠 🧠 🧠 🧠 🧠&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;svc-content&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Analysis&lt;/div&gt;&lt;p&gt;Our experts study projects to analyze challenges, opportunities, target audiences and user stories. The process includes interviews with stakeholders and thorough user testing.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;svc-tags&quot;&gt;&lt;div class=&quot;svc-tag&quot;&gt;Workshops&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Design sprints&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Digital strategy&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Analysis&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;svc-row&quot;&gt;
+  &lt;div class=&quot;svc-pat&quot; style=&quot;background:var(--yellow)&quot;&gt;&lt;div class=&quot;pat-overlay pat-stripe&quot;&gt;&lt;/div&gt;&lt;span style=&quot;position:relative;z-index:1&quot;&gt;♟️ ♟️ ♟️ ♟️ ♟️ ♟️ ♟️ ♟️&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;svc-content&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;User experience&lt;/div&gt;&lt;p&gt;The user&#x27;s experience shapes their long-term opinion of the company. We help you create the right experience with a good user interface.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;svc-tags&quot;&gt;&lt;div class=&quot;svc-tag&quot;&gt;User testing&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;User flow&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Wireframe&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Information architecture&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;svc-row&quot;&gt;
+  &lt;div class=&quot;svc-pat&quot; style=&quot;background:var(--green)&quot;&gt;&lt;div class=&quot;pat-overlay pat-stripe&quot;&gt;&lt;/div&gt;&lt;span style=&quot;position:relative;z-index:1&quot;&gt;🖌️ 🖌️ 🖌️ 🖌️ 🖌️ 🖌️&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;svc-content&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Design&lt;/div&gt;&lt;p&gt;All that we create is designed for ease of access and effective communication. Everything we make will act as your brand ambassador.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;svc-tags&quot;&gt;&lt;div class=&quot;svc-tag&quot;&gt;Interface design&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Design branding&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Design system&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Creative direction&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;svc-row&quot;&gt;
+  &lt;div class=&quot;svc-pat&quot; style=&quot;background:var(--red)&quot;&gt;&lt;div class=&quot;pat-overlay pat-wavy&quot;&gt;&lt;/div&gt;&lt;span style=&quot;position:relative;z-index:1&quot;&gt;🖐️ 🖐️ 🖐️ 🖐️ 🖐️&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;svc-content&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Iteration&lt;/div&gt;&lt;p&gt;We like doing things for you and taking care of all of the jibber jabber that comes along. Our job isn&#x27;t done until it&#x27;s done.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;svc-tags&quot;&gt;&lt;div class=&quot;svc-tag&quot;&gt;User tests&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Optimization&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;UX audits&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Accessibility analysis&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Breakbar --&gt;
+&lt;div class=&quot;bb&quot;&gt;&lt;div class=&quot;bb-track&quot;&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;!-- CTA --&gt;
+&lt;div class=&quot;g4&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;h2 class=&quot;h-lg&quot;&gt;Together, we can achieve great things.&lt;/h2&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;background:#eee;display:flex;align-items:center;justify-content:center;font-size:3rem&quot;&gt;✉️&lt;/div&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc&quot; style=&quot;display:flex;align-items:center;height:100%&quot;&gt;&lt;p&gt;Let&#x27;s have coffee.&lt;br&gt;It&#x27;s on us!&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc pc-center&quot;&gt;&lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;Contact us&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;!-- ═══════════════════════════════════════════════
+     ARTICLES LISTING
+     ═══════════════════════════════════════════════ --&gt;
+
+&lt;div style=&quot;height:80px&quot;&gt;&lt;/div&gt;
+
+&lt;!-- Hero Article --&gt;
+&lt;div class=&quot;g12&quot; style=&quot;min-height:350px&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4;background:var(--red);display:flex;align-items:center;justify-content:center&quot;&gt;&lt;div class=&quot;pat-check&quot; style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center&quot;&gt;&lt;span style=&quot;font-size:4rem;position:relative;z-index:1&quot;&gt;💀&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 5&quot;&gt;&lt;div class=&quot;pc pc-bl&quot;&gt;&lt;h2 class=&quot;h-md&quot;&gt;Is User Experience a Matter of Life and Death?&lt;/h2&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 3&quot;&gt;&lt;div class=&quot;pc pc-center&quot;&gt;&lt;span style=&quot;padding:10px 20px;background:var(--white);border:1px solid rgba(0,0,0,.1);border-radius:100px;font-weight:600;font-size:.85rem&quot;&gt;Read It&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Breakbar --&gt;
+&lt;div class=&quot;bb&quot;&gt;&lt;div class=&quot;bb-track&quot;&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;&quot;Lorem ipsum&quot; placeholder text has been in use since the 1500s — it&#x27;s older than Iceland&#x27;s independence.&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;&quot;Lorem ipsum&quot; placeholder text has been in use since the 1500s — it&#x27;s older than Iceland&#x27;s independence.&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;&quot;Lorem ipsum&quot; placeholder text has been in use since the 1500s — it&#x27;s older than Iceland&#x27;s independence.&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;&quot;Lorem ipsum&quot; placeholder text has been in use since the 1500s — it&#x27;s older than Iceland&#x27;s independence.&lt;/em&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;!-- Article Cards Grid --&gt;
+&lt;div class=&quot;g4&quot;&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--green)&quot;&gt;&lt;div class=&quot;card-pat pat-herring&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;🚦&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Why you shouldn&#x27;t skip &#x27;Skip navigation&#x27;&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--yellow)&quot;&gt;&lt;div class=&quot;card-pat pat-spiral&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;👁️&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;What does our eye scanner do?&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:#e8e8e8&quot;&gt;&lt;div class=&quot;card-pat pat-check&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;🧊&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Does online accessibility matter?&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--green)&quot;&gt;&lt;div class=&quot;card-pat pat-herring&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;📱&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;In defense of whitespace&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+&lt;/div&gt;
+&lt;div class=&quot;g4&quot;&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--pink)&quot;&gt;&lt;div class=&quot;card-pat pat-check&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;🤖&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Chatbots in wrong jobs&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--yellow)&quot;&gt;&lt;div class=&quot;card-pat pat-check&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;🔟&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;The 10 Accessibility Heuristics&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--red)&quot;&gt;&lt;div class=&quot;card-pat pat-wavy&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;😮&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Words used by only web designers&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--yellow)&quot;&gt;&lt;div class=&quot;card-pat pat-stripe&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;📺&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Behind the scenes of Vörður design system&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+&lt;/div&gt;
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--green)&quot;&gt;&lt;div class=&quot;card-pat pat-swirl&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;🐱&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Are we forgetting reality?&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--blue)&quot;&gt;&lt;div class=&quot;card-pat pat-check&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;❓&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;What is UX and what does it mean?&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+&lt;/div&gt;
+
+
+&lt;!-- ═══════════════════════════════════════════════
+     ARTICLE SINGLE
+     ═══════════════════════════════════════════════ --&gt;
+
+&lt;div style=&quot;height:80px&quot;&gt;&lt;/div&gt;
+
+&lt;!-- Article Meta --&gt;
+&lt;div class=&quot;g12&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4;aspect-ratio:1;background:var(--red);display:flex;align-items:center;justify-content:center&quot;&gt;&lt;div class=&quot;pat-check&quot; style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center&quot;&gt;&lt;span style=&quot;font-size:4rem;position:relative;z-index:1&quot;&gt;💀&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4&quot;&gt;&lt;div class=&quot;pc pc-bl&quot;&gt;&lt;p class=&quot;h-sm&quot;&gt;Björgvin Pétur&lt;/p&gt;&lt;p class=&quot;b-sm&quot; style=&quot;margin-top:6px&quot;&gt;September 19, 2025&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4;display:flex;align-items:center;justify-content:center;background:#f0f0f0&quot;&gt;&lt;div style=&quot;width:80px;height:80px;border-radius:50%;background:var(--red);border:3px solid var(--red)&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Article Title --&gt;
+&lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xxl&quot;&gt;&lt;h1 class=&quot;h-lg&quot;&gt;Is User Experience a Matter of Life and Death?&lt;/h1&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;!-- Article Intro --&gt;
+&lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xl&quot;&gt;&lt;p class=&quot;b-lg&quot;&gt;When we talk about user experience (UX), most people think of websites, apps, or maybe that one annoying button on their phone they wish worked differently. But UX is much more than pretty screens and smooth clicks — it can be a literal matter of life and death.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;!-- Article Body --&gt;
+&lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xl&quot;&gt;
+  &lt;h2 class=&quot;h-md&quot;&gt;What Is UX, Really?&lt;/h2&gt;
+  &lt;p class=&quot;b-lg&quot; style=&quot;margin-top:12px&quot;&gt;UX covers all the touchpoints and interactions between a person and a company — its services, its products, and its communications.&lt;/p&gt;
+  &lt;div style=&quot;background:#f5f5f5;padding:20px;margin-top:20px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,.3);font-size:.85rem&quot;&gt;[Full-width article image]&lt;/div&gt;
+  &lt;h2 class=&quot;h-md&quot; style=&quot;margin-top:32px&quot;&gt;When UX Goes Wrong&lt;/h2&gt;
+  &lt;p class=&quot;b-lg&quot; style=&quot;margin-top:12px&quot;&gt;Poor UX is more than just frustrating — it can have real-world consequences. Take Three Mile Island, the site of the worst nuclear accident in U.S. history.&lt;/p&gt;
+  &lt;div style=&quot;background:#f0f0f0;padding:20px;margin-top:20px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,.3);font-size:.85rem&quot;&gt;[Full-width article image]&lt;/div&gt;
+  &lt;h2 class=&quot;h-md&quot; style=&quot;margin-top:32px&quot;&gt;UX Is Business-Critical&lt;/h2&gt;
+  &lt;p class=&quot;b-lg&quot; style=&quot;margin-top:12px&quot;&gt;Great design isn&#x27;t decoration — it&#x27;s survival. If your users can&#x27;t complete their tasks, they leave.&lt;/p&gt;
+  &lt;h2 class=&quot;h-md&quot; style=&quot;margin-top:32px&quot;&gt;Final Thoughts&lt;/h2&gt;
+  &lt;p class=&quot;b-lg&quot; style=&quot;margin-top:12px&quot;&gt;User experience isn&#x27;t a &quot;nice-to-have.&quot; It&#x27;s the core of how your product interacts with the world.&lt;/p&gt;
+&lt;/div&gt;&lt;/div&gt;
+
+&lt;!-- Article CTA --&gt;
+&lt;div class=&quot;g12&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4&quot;&gt;&lt;div class=&quot;pc pc-bl&quot;&gt;&lt;p class=&quot;b-lg&quot;&gt;Do you need help with UX?&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4&quot;&gt;&lt;div class=&quot;pc pc-center&quot;&gt;&lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;Contact us&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4&quot;&gt;&lt;div class=&quot;bb&quot; style=&quot;height:100%;display:flex;align-items:center&quot;&gt;&lt;div class=&quot;bb-track&quot;&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Word count: 500…ish?&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Word count: 500…ish?&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Word count: 500…ish?&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Word count: 500…ish?&lt;/em&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Related Articles --&gt;
+&lt;div class=&quot;g12&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;h2 class=&quot;h-lg&quot;&gt;Hungry for more?&lt;/h2&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4&quot;&gt;&lt;div class=&quot;pc pc-center&quot;&gt;&lt;a href=&quot;#&quot; class=&quot;btn btn-light&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;See all articles&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div style=&quot;grid-column:span 4&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;g3&quot;&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--green)&quot;&gt;&lt;div class=&quot;card-pat pat-herring&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;🚦&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Why you shouldn&#x27;t skip &#x27;Skip navigation&#x27;&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--yellow)&quot;&gt;&lt;div class=&quot;card-pat pat-spiral&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;👁️&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;What does our eye scanner do?&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:#e8e8e8&quot;&gt;&lt;div class=&quot;card-pat pat-check&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;🧊&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Does online accessibility matter?&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+&lt;/div&gt;
+
+
+&lt;!-- ═══════════════════════════════════════════════
+     CONTACT
+     ═══════════════════════════════════════════════ --&gt;
+
+&lt;div style=&quot;height:80px&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;
+    &lt;div class=&quot;pc-xxl&quot;&gt;
+      &lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Let&#x27;s connect!&lt;/div&gt;
+      &lt;div class=&quot;sp-xl&quot;&gt;&lt;/div&gt;
+      &lt;input type=&quot;text&quot; class=&quot;form-input&quot; placeholder=&quot;Your name&quot;&gt;
+      &lt;input type=&quot;email&quot; class=&quot;form-input&quot; placeholder=&quot;Your email&quot;&gt;
+      &lt;textarea class=&quot;form-input&quot; placeholder=&quot;Your message&quot; rows=&quot;4&quot; style=&quot;resize:vertical&quot;&gt;&lt;/textarea&gt;
+      &lt;div class=&quot;sp&quot;&gt;&lt;/div&gt;
+      &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;Send message&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;background:var(--purple);display:flex;align-items:center;justify-content:center;min-height:500px&quot;&gt;
+    &lt;div class=&quot;pat-wavy&quot; style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center&quot;&gt;&lt;span style=&quot;font-size:5rem;position:relative;z-index:1&quot;&gt;✉️&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;!-- ═══════════════════════════════════════════════
+     404
+     ═══════════════════════════════════════════════ --&gt;
+
+&lt;div style=&quot;height:80px&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;g2&quot; style=&quot;min-height:80vh&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;
+    &lt;div class=&quot;pc-xl&quot; style=&quot;display:flex;flex-direction:column;justify-content:center;height:100%&quot;&gt;
+      &lt;div style=&quot;font-size:5rem;margin-bottom:20px&quot;&gt;💀&lt;/div&gt;
+      &lt;p class=&quot;b-lg&quot;&gt;Oh no! It seems like you broke our website.&lt;/p&gt;
+      &lt;div class=&quot;sp-xl&quot;&gt;&lt;/div&gt;
+      &lt;h1 style=&quot;font-size:clamp(4rem,10vw,7rem);font-weight:800;line-height:1&quot;&gt;&lt;em style=&quot;font-style:italic;color:var(--red)&quot;&gt;Error&lt;/em&gt; 404&lt;/h1&gt;
+      &lt;div class=&quot;sp-lg&quot;&gt;&lt;/div&gt;
+      &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;Please take me back&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div style=&quot;display:flex;flex-direction:column;gap:3px&quot;&gt;
+    &lt;div class=&quot;p&quot; style=&quot;flex:1&quot;&gt;&lt;div class=&quot;pat-check&quot; style=&quot;background:var(--green);width:100%;height:100%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;flex:1&quot;&gt;&lt;div class=&quot;pat-check&quot; style=&quot;background:var(--red);width:100%;height:100%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;p class=&quot;b-sm&quot;&gt;You probably did nothing wrong.&lt;br&gt;It was this person&#x27;s fault →&lt;br&gt;&lt;a href=&quot;#&quot; style=&quot;color:var(--pink);font-weight:600&quot;&gt;Blame him.&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:var(--pink);display:flex;align-items:center;justify-content:center;min-height:120px&quot;&gt;&lt;div style=&quot;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.3)&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div style=&quot;height:80px&quot;&gt;&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+    <iframe id="frame-w" title="Wugweb Style All Patterns" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Jokula Patterns — Wugweb Style&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#fafaf9;--bg-alt:#f0efed;--surface:#fff;--text:#1a1a1a;--text-muted:#6b6b6b;--border:rgba(0,0,0,.08);
+--strategy:hsl(210,80%,50%);--engineering:hsl(160,60%,45%);--brand:hsl(280,60%,55%);
+--experience:hsl(340,70%,55%);--growth:hsl(35,90%,55%);--operations:hsl(200,50%,40%);
+--red:var(--experience);--yellow:var(--growth);--green:var(--engineering);--blue:var(--strategy);--pink:hsl(320,65%,60%);--purple:var(--brand);
+--f-display:&#x27;Inter Tight&#x27;,sans-serif;--f-body:&#x27;Inter Tight&#x27;,sans-serif;
+--r-sm:8px;--r-md:12px;--r-lg:20px;--r-xl:28px;--r-full:999px;
+--shadow-sm:0 1px 3px rgba(0,0,0,.04);--shadow-md:0 4px 12px rgba(0,0,0,.06);--shadow-lg:0 12px 40px rgba(0,0,0,.08);
+}
+body{font-family:var(--f-body);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+
+/* HEADER */
+.header{position:fixed;top:0;left:0;right:0;z-index:1000;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;background:rgba(250,250,249,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.logo{font-family:var(--f-display);font-size:1.3rem;font-weight:700;letter-spacing:-.02em}
+.logo span{color:var(--strategy)}
+.nav{display:flex;gap:28px;align-items:center}
+.nav a{font-size:.88rem;font-weight:500;color:var(--text-muted);transition:color .2s}
+.nav a:hover{color:var(--text)}
+.nav-cta{background:var(--text);color:white!important;padding:10px 22px;border-radius:var(--r-full);font-size:.82rem!important;font-weight:600;transition:all .2s}
+.nav-cta:hover{background:var(--strategy);transform:translateY(-1px)}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.g12{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+
+/* PANELS */
+.p{background:var(--surface);border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border);transition:all .3s}
+.p:hover{box-shadow:var(--shadow-md)}
+.pc{padding:32px}
+.pc-xl{padding:56px}
+.pc-xxl{padding:72px}
+.pc-bl{display:flex;align-items:flex-end;height:100%}
+.pc-center{display:flex;align-items:center;justify-content:center;height:100%}
+.pc-sb{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+
+/* TYPOGRAPHY */
+.h-xl{font-family:var(--f-display);font-size:clamp(2.8rem,7vw,5.5rem);font-weight:700;line-height:1.05;letter-spacing:-.03em}
+.h-lg{font-family:var(--f-display);font-size:clamp(1.8rem,4.5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.h-md{font-family:var(--f-display);font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:600;line-height:1.2}
+.h-sm{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)}
+.b-xl{font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.6;color:var(--text-muted)}
+.b-lg{font-size:clamp(1rem,1.5vw,1.1rem);line-height:1.6;color:var(--text-muted)}
+.b-sm{font-size:.82rem;line-height:1.5;color:var(--text-muted)}
+.right{text-align:right}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:var(--strategy);color:white;border-radius:var(--r-full);font-size:.75rem;font-weight:600;margin-bottom:18px;text-transform:uppercase;letter-spacing:.05em}
+.badge-dot{width:12px;height:12px;background:white;border-radius:50%}
+
+/* BUTTON */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--text);color:white;border-radius:var(--r-full);font-size:.88rem;font-weight:600;transition:all .25s;cursor:pointer;border:none;text-decoration:none}
+.btn:hover{background:var(--strategy);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.btn-circle{width:18px;height:18px;border:2px solid currentColor;border-radius:50%;position:relative;flex-shrink:0}
+.btn-circle::after{content:&#x27;&#x27;;position:absolute;top:50%;left:50%;width:5px;height:5px;background:currentColor;border-radius:50%;transform:translate(-50%,-50%)}
+.btn-light{background:var(--surface);color:var(--text);border:1.5px solid var(--border)}
+.btn-light:hover{border-color:var(--text);background:var(--text);color:white}
+
+/* BREAKBAR */
+.bb{background:var(--text);color:white;padding:20px 0;overflow:hidden;white-space:nowrap;border-radius:var(--r-md)}
+.bb-track{display:inline-flex;animation:bb-scroll 22s linear infinite}
+.bb-item{display:inline-flex;align-items:center;gap:20px;padding:0 32px;font-style:italic;font-size:1rem}
+.bb-mega{padding:32px 0;border-radius:var(--r-xl)}
+.bb-mega .bb-track{animation-duration:18s}
+.bb-mega-item{display:inline-flex;align-items:center;gap:32px;padding:0 32px;font-family:var(--f-display);font-size:clamp(1.4rem,3vw,2.2rem);font-weight:700;text-transform:uppercase;color:white;letter-spacing:.01em}
+.bb-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+@keyframes bb-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* CARD */
+.card{display:block;text-decoration:none;color:inherit;transition:all .3s;border-radius:var(--r-lg);overflow:hidden}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.card-thumb{aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card-thumb .card-icon{font-size:3.5rem;z-index:1;position:relative}
+.card-thumb .card-pat{position:absolute;inset:0;opacity:.2}
+.card-body{padding:20px;background:var(--surface)}
+.card-title{font-family:var(--f-display);font-size:.95rem;font-weight:600;line-height:1.35}
+
+/* PATTERNS */
+.pat-check{background-image:linear-gradient(45deg,rgba(0,0,0,.1) 25%,transparent 25%),linear-gradient(-45deg,rgba(0,0,0,.1) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,rgba(0,0,0,.1) 75%),linear-gradient(-45deg,transparent 75%,rgba(0,0,0,.1) 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+.pat-stripe{background:repeating-linear-gradient(45deg,rgba(0,0,0,.08),rgba(0,0,0,.08) 2px,transparent 2px,transparent 10px)}
+.pat-spiral{background:repeating-conic-gradient(rgba(0,0,0,.06) 0% 25%,transparent 0% 50%) 0 0/28px 28px}
+.pat-wavy{background:repeating-radial-gradient(circle at 50% 50%,rgba(0,0,0,.06) 0,rgba(0,0,0,.06) 2px,transparent 2px,transparent 14px)}
+.pat-herring{background:linear-gradient(135deg,rgba(0,0,0,.07) 25%,transparent 25%) -10px 0/20px 20px,linear-gradient(225deg,rgba(0,0,0,.07) 25%,transparent 25%) -10px 0/20px 20px}
+.pat-swirl{background:repeating-conic-gradient(rgba(0,0,0,.05) 0deg 10deg,transparent 10deg 20deg)}
+
+/* LOCATION */
+.loc{padding:32px;background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--border);transition:all .3s}
+.loc:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.loc-time{font-family:var(--f-display);font-size:2.2rem;font-weight:700;font-variant-numeric:tabular-nums}
+.loc-city{font-weight:600;margin-top:6px}
+.loc-comment{font-size:.82rem;color:var(--text-muted);font-style:italic;margin-top:6px}
+
+/* QUOTE */
+.quote{padding:56px;background:var(--surface);border-radius:var(--r-xl);border:1px solid var(--border);position:relative}
+.quote::before{content:&#x27;&quot;&#x27;;font-family:var(--f-display);font-size:6rem;position:absolute;top:20px;left:32px;opacity:.08;line-height:1}
+.quote-text{font-size:1.25rem;line-height:1.6;position:relative;z-index:1}
+.quote-author{margin-top:20px;font-weight:600;font-size:.88rem;color:var(--text-muted)}
+
+/* STAT */
+.stat{padding:32px;background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--border);text-align:center;transition:all .3s}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.stat-num{font-family:var(--f-display);font-size:3rem;font-weight:700;line-height:1;background:linear-gradient(135deg,var(--strategy),var(--brand));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:.82rem;color:var(--text-muted);margin-top:8px}
+
+/* SERVICE */
+.svc-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.svc-pat{display:flex;align-items:center;justify-content:center;font-size:2rem;min-height:300px;border-radius:var(--r-lg);position:relative;overflow:hidden}
+.svc-pat .pat-overlay{position:absolute;inset:0;opacity:.2;border-radius:inherit}
+.svc-content{padding:40px;background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--border)}
+.svc-tags{padding:32px;background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--border);display:flex;flex-direction:column}
+.svc-tag{font-size:.88rem;font-weight:600;padding:12px 0;border-bottom:1px solid var(--border)}
+.svc-tag:last-child{border-bottom:none}
+
+/* STAFF */
+.staff{width:44px;height:44px;border-radius:50%;border:3px solid;flex-shrink:0;transition:transform .2s}
+.staff:hover{transform:scale(1.1)}
+.staff-pink{border-color:var(--pink);background:hsl(320,65%,90%)}
+.staff-yellow{border-color:var(--yellow);background:hsl(35,90%,90%)}
+.staff-blue{border-color:var(--blue);background:hsl(210,80%,90%)}
+.staff-green{border-color:var(--green);background:hsl(160,60%,90%)}
+.staff-red{border-color:var(--red);background:hsl(340,70%,90%)}
+.staff-purple{border-color:var(--purple);background:hsl(280,60%,90%)}
+
+/* FORM */
+.form-input{width:100%;padding:16px 20px;border:1.5px solid var(--border);border-radius:var(--r-md);font-family:var(--f-body);font-size:.95rem;margin-bottom:12px;background:var(--surface);transition:all .2s}
+.form-input:focus{outline:none;border-color:var(--strategy);box-shadow:0 0 0 3px hsl(210,80%,50%,.1)}
+
+/* SPACERS */
+.sp{height:16px}.sp-lg{height:32px}.sp-xl{height:48px}
+
+/* TONE */
+.tone{background:var(--bg-alt);border-radius:var(--r-xl);padding:48px}
+
+@media(max-width:900px){
+.g2,.g3,.g4,.g5,.g12,.svc-row{grid-template-columns:1fr}
+.nav{display:none}
+.pc-xl{padding:32px}.pc-xxl{padding:40px}
+.header{padding:14px 20px}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;!-- HEADER --&gt;
+&lt;header class=&quot;header&quot;&gt;
+  &lt;div class=&quot;logo&quot;&gt;jokula&lt;span&gt;×&lt;/span&gt;wugweb&lt;/div&gt;
+  &lt;nav class=&quot;nav&quot;&gt;
+    &lt;a href=&quot;#home&quot;&gt;Home&lt;/a&gt;
+    &lt;a href=&quot;#projects&quot;&gt;Projects&lt;/a&gt;
+    &lt;a href=&quot;#casestudy&quot;&gt;Case Study&lt;/a&gt;
+    &lt;a href=&quot;#services&quot;&gt;Services&lt;/a&gt;
+    &lt;a href=&quot;#articles&quot;&gt;Articles&lt;/a&gt;
+    &lt;a href=&quot;#contact&quot; class=&quot;nav-cta&quot;&gt;Get in touch&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;div style=&quot;height:80px&quot;&gt;&lt;/div&gt;
+
+&lt;!-- ═══════════════════════════════════════════════
+     HOMEPAGE
+     ═══════════════════════════════════════════════ --&gt;
+
+&lt;section id=&quot;home&quot;&gt;
+&lt;!-- HERO --&gt;
+&lt;div class=&quot;p&quot;&gt;
+  &lt;div class=&quot;pc-xl pc-sb&quot;&gt;
+    &lt;h1 class=&quot;h-xl&quot;&gt;Catchy title goes here*&lt;/h1&gt;
+    &lt;p class=&quot;b-lg right&quot;&gt;We craft brands, interfaces, and&lt;br&gt;experiences that people love&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;bb&quot;&gt;
+  &lt;div class=&quot;bb-track&quot;&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Probably the hardest part about design...&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Probably the hardest part about design...&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Probably the hardest part about design...&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Probably the hardest part about design...&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Probably the hardest part about design...&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Probably the hardest part about design...&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Probably the hardest part about design...&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Probably the hardest part about design...&lt;/em&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- WHAT WE DO --&gt;
+&lt;div class=&quot;p&quot;&gt;
+  &lt;div class=&quot;pc-xl&quot;&gt;
+    &lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;What we do&lt;/div&gt;
+    &lt;p class=&quot;b-xl&quot; style=&quot;max-width:700px&quot;&gt;We create user-friendly solutions that work for your business and are guided by accessibility and performance.&lt;/p&gt;
+    &lt;div class=&quot;sp-xl&quot;&gt;&lt;/div&gt;
+    &lt;div style=&quot;display:flex;gap:24px;flex-wrap:wrap;font-size:2.8rem&quot;&gt;
+      &lt;span&gt;🍔&lt;/span&gt;&lt;span&gt;🍺&lt;/span&gt;&lt;span&gt;🕶️&lt;/span&gt;&lt;span&gt;📺&lt;/span&gt;&lt;span&gt;🖐️&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;g3&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc pc-bl&quot;&gt;&lt;p class=&quot;h-lg&quot;&gt;Experience is everything&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;background:var(--red);min-height:260px;border-radius:var(--r-lg)&quot;&gt;&lt;div class=&quot;pat-check&quot; style=&quot;width:100%;height:100%;border-radius:inherit&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot;&gt;
+    &lt;div class=&quot;pc&quot;&gt;
+      &lt;div class=&quot;sp-xl&quot;&gt;&lt;/div&gt;
+      &lt;p class=&quot;right&quot;&gt;&lt;strong&gt;And everything is an experience.&lt;/strong&gt;&lt;br&gt;&lt;br&gt;That&#x27;s why we focus on creating a good experience with a user interface that achieves maximum results.&lt;/p&gt;
+      &lt;div class=&quot;sp-lg&quot;&gt;&lt;/div&gt;
+      &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;Discover our process&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- BREAKBAR --&gt;
+&lt;div class=&quot;bb&quot;&gt;
+  &lt;div class=&quot;bb-track&quot;&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- OUR WORK --&gt;
+&lt;div class=&quot;p&quot;&gt;
+  &lt;div class=&quot;pc-xxl&quot;&gt;
+    &lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Our work&lt;/div&gt;
+    &lt;p class=&quot;b-xl&quot;&gt;Some of our favorite projects&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;g4&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/3;background:linear-gradient(135deg,hsl(210,80%,60%),hsl(280,60%,50%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.9rem&quot;&gt;University of Iceland&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:3/4;background:linear-gradient(135deg,hsl(340,70%,65%),hsl(320,65%,55%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.9rem&quot;&gt;Volcano Express&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,hsl(200,80%,60%),hsl(180,70%,55%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.9rem&quot;&gt;Fuglar&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/5;background:linear-gradient(135deg,hsl(160,60%,55%),hsl(170,70%,50%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.9rem&quot;&gt;Asembla&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;g5&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,hsl(340,70%,65%),hsl(35,90%,60%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.85rem&quot;&gt;Walmart&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:3/4;background:linear-gradient(135deg,hsl(280,60%,65%),hsl(320,50%,75%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.85rem&quot;&gt;Björninn&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/3;background:linear-gradient(135deg,hsl(35,90%,65%),hsl(280,60%,60%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.85rem&quot;&gt;Pirate Party&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,hsl(210,80%,60%),hsl(280,60%,50%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.85rem&quot;&gt;Token Express&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/3;background:linear-gradient(135deg,hsl(200,80%,70%),hsl(210,70%,60%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.85rem&quot;&gt;Gefum Saman&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;g3&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/3;background:linear-gradient(135deg,hsl(35,80%,75%),hsl(30,70%,65%));display:flex;align-items:center;justify-content:center;color:var(--text);font-weight:600;font-size:.9rem&quot;&gt;National Hospital&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:3/4;background:linear-gradient(135deg,hsl(210,70%,75%),hsl(200,60%,70%));display:flex;align-items:center;justify-content:center;color:var(--text);font-weight:600;font-size:.9rem&quot;&gt;Advania&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,hsl(120,50%,70%),hsl(140,60%,65%));display:flex;align-items:center;justify-content:center;color:var(--text);font-weight:600;font-size:.9rem&quot;&gt;+ more&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- ABOUT US / FIGMA --&gt;
+&lt;div class=&quot;p&quot; style=&quot;background:#2c2c2c;color:white;border-radius:var(--r-xl);overflow:hidden&quot;&gt;
+  &lt;div style=&quot;padding:18px 32px;display:flex;gap:10px;border-bottom:1px solid rgba(255,255,255,.1);flex-wrap:wrap&quot;&gt;
+    &lt;span style=&quot;padding:8px 16px;background:rgba(255,255,255,.08);border-radius:var(--r-sm);font-size:.8rem;cursor:pointer;transition:all .2s&quot;&gt;⬜ Move&lt;/span&gt;
+    &lt;span style=&quot;padding:8px 16px;background:rgba(255,255,255,.2);border-radius:var(--r-sm);font-size:.8rem;cursor:pointer;transition:all .2s&quot;&gt;✋ Hand&lt;/span&gt;
+    &lt;span style=&quot;padding:8px 16px;background:rgba(255,255,255,.08);border-radius:var(--r-sm);font-size:.8rem;cursor:pointer;transition:all .2s&quot;&gt;T Text&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div style=&quot;padding:14px 32px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.1)&quot;&gt;
+    &lt;div class=&quot;staff staff-pink&quot; style=&quot;width:36px;height:36px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-yellow&quot; style=&quot;width:36px;height:36px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-blue&quot; style=&quot;width:36px;height:36px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-green&quot; style=&quot;width:36px;height:36px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-pink&quot; style=&quot;width:36px;height:36px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-purple&quot; style=&quot;width:36px;height:36px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-red&quot; style=&quot;width:36px;height:36px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-purple&quot; style=&quot;width:36px;height:36px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-red&quot; style=&quot;width:36px;height:36px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-blue&quot; style=&quot;width:36px;height:36px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-red&quot; style=&quot;width:36px;height:36px&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;staff staff-purple&quot; style=&quot;width:36px;height:36px&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div style=&quot;padding:56px 32px;min-height:300px;position:relative;background:rgba(255,255,255,.03)&quot;&gt;
+    &lt;div style=&quot;position:absolute;top:28px;left:48px;font-size:.72rem;color:var(--pink)&quot;&gt;🔴 Ásdís&lt;/div&gt;
+    &lt;div style=&quot;position:absolute;top:68px;left:240px;font-size:.72rem;color:var(--yellow)&quot;&gt;🟡 Fanney&lt;/div&gt;
+    &lt;div style=&quot;position:absolute;top:120px;left:140px;font-size:.72rem;color:var(--blue)&quot;&gt;🔵 Sunna&lt;/div&gt;
+    &lt;div style=&quot;position:absolute;top:48px;right:160px;font-size:.72rem;color:var(--green)&quot;&gt;🟢 Magnea&lt;/div&gt;
+    &lt;div style=&quot;position:absolute;bottom:68px;right:100px;font-size:.72rem;color:var(--red)&quot;&gt;🔴 Carla&lt;/div&gt;
+    &lt;div style=&quot;position:absolute;bottom:48px;left:72px;font-size:.72rem;color:var(--purple)&quot;&gt;🟣 Elva&lt;/div&gt;
+    &lt;div class=&quot;badge&quot; style=&quot;background:rgba(255,255,255,.1)&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Who we are&lt;/div&gt;
+    &lt;p class=&quot;b-xl&quot; style=&quot;max-width:500px;margin-top:14px;color:white&quot;&gt;We are a team of designers, developers and strategists building digital products that make a difference.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- LOCATION --&gt;
+&lt;div class=&quot;g4&quot;&gt;
+  &lt;div class=&quot;loc&quot;&gt;&lt;div class=&quot;loc-time&quot;&gt;17:53:49&lt;/div&gt;&lt;div class=&quot;loc-city&quot;&gt;Denver, CO, U.S.A.&lt;/div&gt;&lt;div class=&quot;loc-comment&quot;&gt;Coffee brewed, ideas stewing, let&#x27;s do this!&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;loc&quot;&gt;&lt;div class=&quot;loc-time&quot;&gt;01:53:49&lt;/div&gt;&lt;div class=&quot;loc-city&quot;&gt;Stockholm, Sweden&lt;/div&gt;&lt;div class=&quot;loc-comment&quot;&gt;Coffee, kanelbullar, and code. Lagom perfection.&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;loc&quot;&gt;&lt;div class=&quot;loc-time&quot;&gt;00:53:49&lt;/div&gt;&lt;div class=&quot;loc-city&quot;&gt;Reykjavík, Iceland&lt;/div&gt;&lt;div class=&quot;loc-comment&quot;&gt;Dark and quiet, let the ideas rest too.&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;loc&quot;&gt;&lt;div class=&quot;loc-time&quot;&gt;01:53:49&lt;/div&gt;&lt;div class=&quot;loc-city&quot;&gt;Granada, Spain&lt;/div&gt;&lt;div class=&quot;loc-comment&quot;&gt;Early bird gets the tortilla española!&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- CLIENTS --&gt;
+&lt;div class=&quot;p&quot;&gt;
+  &lt;div class=&quot;pc-xxl&quot;&gt;
+    &lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Our friends&lt;/div&gt;
+    &lt;p class=&quot;h-lg&quot;&gt;Join our list of happy clients&lt;/p&gt;
+    &lt;div class=&quot;sp-xl&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;g4&quot;&gt;
+      &lt;div style=&quot;padding:28px;background:var(--bg-alt);border-radius:var(--r-md);text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 01&lt;/div&gt;
+      &lt;div style=&quot;padding:28px;background:var(--bg-alt);border-radius:var(--r-md);text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 02&lt;/div&gt;
+      &lt;div style=&quot;padding:28px;background:var(--bg-alt);border-radius:var(--r-md);text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 03&lt;/div&gt;
+      &lt;div style=&quot;padding:28px;background:var(--bg-alt);border-radius:var(--r-md);text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 04&lt;/div&gt;
+      &lt;div style=&quot;padding:28px;background:var(--bg-alt);border-radius:var(--r-md);text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 05&lt;/div&gt;
+      &lt;div style=&quot;padding:28px;background:var(--bg-alt);border-radius:var(--r-md);text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 06&lt;/div&gt;
+      &lt;div style=&quot;padding:28px;background:var(--bg-alt);border-radius:var(--r-md);text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 07&lt;/div&gt;
+      &lt;div style=&quot;padding:28px;background:var(--bg-alt);border-radius:var(--r-md);text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 08&lt;/div&gt;
+      &lt;div style=&quot;padding:28px;background:var(--bg-alt);border-radius:var(--r-md);text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 09&lt;/div&gt;
+      &lt;div style=&quot;padding:28px;background:var(--bg-alt);border-radius:var(--r-md);text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 10&lt;/div&gt;
+      &lt;div style=&quot;padding:28px;background:var(--bg-alt);border-radius:var(--r-md);text-align:center;font-weight:600;opacity:.4;font-size:.85rem&quot;&gt;Client 11&lt;/div&gt;
+      &lt;div style=&quot;padding:28px;background:var(--bg-alt);border-radius:var(--r-md);text-align:center;font-weight:600;opacity:.4;font-size:.85rem;border:2px dashed var(--border)&quot;&gt;Drop logo&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- MEGA BREAKBAR --&gt;
+&lt;div class=&quot;bb bb-mega&quot;&gt;
+  &lt;div class=&quot;bb-track&quot;&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--red)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--yellow)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--green)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--blue)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--pink)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--purple)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--red)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--yellow)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--green)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--blue)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--pink)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;bb-mega-item&quot;&gt;SEE OUR WORK &lt;span class=&quot;bb-dot&quot; style=&quot;background:var(--purple)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- FROM OUR DESK --&gt;
+&lt;div class=&quot;p&quot;&gt;
+  &lt;div class=&quot;pc-xxl&quot;&gt;
+    &lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;From our desk&lt;/div&gt;
+    &lt;div style=&quot;font-size:4rem;margin:24px 0&quot;&gt;🧠&lt;/div&gt;
+    &lt;p class=&quot;b-xl&quot;&gt;What&#x27;cha think?&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;
+    &lt;div class=&quot;card-thumb&quot; style=&quot;background:#e8e8e8&quot;&gt;&lt;div class=&quot;card-pat pat-check&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;🧊&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Does online accessibility matter?&lt;/div&gt;&lt;/div&gt;
+  &lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;
+    &lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--red)&quot;&gt;&lt;div class=&quot;card-pat pat-stripe&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;💀&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Is User Experience a Matter of Life and Death?&lt;/div&gt;&lt;/div&gt;
+  &lt;/a&gt;
+&lt;/div&gt;
+&lt;div style=&quot;padding:24px 0&quot;&gt;
+  &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;See all articles&lt;/a&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ═══════════════════════════════════════════════
+     PROJECTS INDEX
+     ═══════════════════════════════════════════════ --&gt;
+
+&lt;section id=&quot;projects&quot; style=&quot;margin-top:80px&quot;&gt;
+&lt;div class=&quot;p&quot;&gt;
+  &lt;div class=&quot;pc-xl&quot;&gt;
+    &lt;p class=&quot;b-xl&quot;&gt;We create disruptive brandings, problem-solving websites, and some sleek apps for the world&#x27;s biggest brands.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;div style=&quot;display:flex;flex-direction:column;gap:12px&quot;&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/3;background:linear-gradient(135deg,hsl(210,80%,60%),hsl(280,60%,50%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;Tjónamál&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:3/4;background:linear-gradient(135deg,hsl(340,70%,65%),hsl(320,65%,55%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;Volcano Express&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,hsl(200,80%,60%),hsl(180,70%,55%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;Asembla&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/5;background:linear-gradient(135deg,hsl(160,60%,55%),hsl(170,70%,50%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;National Hospital&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:3/4;background:linear-gradient(135deg,hsl(340,70%,65%),hsl(35,90%,60%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;Gefum Saman&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,hsl(280,60%,65%),hsl(320,50%,75%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;Orkan&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/3;background:linear-gradient(135deg,hsl(35,90%,65%),hsl(280,60%,60%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;Ölgerðin&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:3/4;background:linear-gradient(135deg,hsl(210,80%,60%),hsl(280,60%,50%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;Advania&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div style=&quot;display:flex;flex-direction:column;gap:12px&quot;&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,hsl(200,80%,70%),hsl(210,70%,60%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;HÍ Website&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/3;background:linear-gradient(135deg,hsl(35,90%,75%),hsl(180,60%,80%));display:flex;align-items:center;justify-content:center;color:var(--text);font-weight:600&quot;&gt;Viska&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:3/4;background:linear-gradient(135deg,hsl(280,60%,60%),hsl(340,70%,65%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;SVEF&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,hsl(200,70%,60%),hsl(220,60%,55%));display:flex;align-items:center;justify-content:center;color:white;font-weight:600&quot;&gt;Björninn&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/5;background:linear-gradient(135deg,hsl(10,70%,75%),hsl(0,50%,85%));display:flex;align-items:center;justify-content:center;color:var(--text);font-weight:600&quot;&gt;Fuglar&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:3/4;background:linear-gradient(135deg,hsl(170,60%,75%),hsl(340,50%,80%));display:flex;align-items:center;justify-content:center;color:var(--text);font-weight:600&quot;&gt;Fróðleiksfúsi&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:1/1;background:linear-gradient(135deg,hsl(300,50%,70%),hsl(40,70%,80%));display:flex;align-items:center;justify-content:center;color:var(--text);font-weight:600&quot;&gt;Fly Fishing Bar&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:4/3;background:linear-gradient(135deg,hsl(210,30%,85%),hsl(200,40%,80%));display:flex;align-items:center;justify-content:center;color:var(--text);font-weight:600&quot;&gt;Nova&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ═══════════════════════════════════════════════
+     CASE STUDY — FULL (HÍ)
+     ═══════════════════════════════════════════════ --&gt;
+
+&lt;section id=&quot;casestudy&quot; style=&quot;margin-top:80px&quot;&gt;
+&lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(180deg,hsl(220,40%,20%) 0%,hsl(220,50%,15%) 50%,hsl(210,60%,25%) 100%);min-height:450px;display:flex;align-items:center;justify-content:center;color:white;border-radius:var(--r-xl)&quot;&gt;
+  &lt;p style=&quot;opacity:.3;font-size:.9rem&quot;&gt;[Hero image — 1873 × 99,529px scroll]&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;g12&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 5&quot;&gt;&lt;div class=&quot;pc pc-bl&quot;&gt;&lt;h1 class=&quot;h-lg&quot;&gt;Accessible design for higher education&lt;/h1&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 3&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;p class=&quot;h-sm&quot;&gt;Our Roles&lt;/p&gt;&lt;div class=&quot;sp&quot;&gt;&lt;/div&gt;&lt;p class=&quot;b-sm&quot;&gt;UX/UI Design&lt;br&gt;Web Accessibility&lt;br&gt;Global design system&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;p class=&quot;h-sm&quot;&gt;Client&lt;/p&gt;&lt;div class=&quot;sp&quot;&gt;&lt;/div&gt;&lt;p class=&quot;b-sm&quot;&gt;University of Iceland (Háskóli Íslands)&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;p class=&quot;h-sm&quot;&gt;Description&lt;/p&gt;&lt;div class=&quot;sp&quot;&gt;&lt;/div&gt;&lt;p class=&quot;b-sm&quot;&gt;We partnered with the University of Iceland to redesign its digital presence—a future-proof site that&#x27;s more accessible, engaging, and true to the university&#x27;s values.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc pc-center&quot;&gt;&lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;visit live site&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;bb&quot;&gt;&lt;div class=&quot;bb-track&quot;&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Did you know that the University of Iceland has the largest website in Iceland?&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Did you know that the University of Iceland has the largest website in Iceland?&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Did you know that the University of Iceland has the largest website in Iceland?&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Did you know that the University of Iceland has the largest website in Iceland?&lt;/em&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xxl&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;The mission&lt;/div&gt;&lt;p class=&quot;b-xl&quot;&gt;The University of Iceland needed a site that could handle complex content, serve diverse users, and meet modern accessibility standards. Our mission was to create a flexible, inclusive, and future-ready platform.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;g3&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:16/10;background:linear-gradient(135deg,hsl(210,30%,85%),hsl(200,40%,80%));display:flex;align-items:center;justify-content:center;color:var(--text-muted)&quot;&gt;📸&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:16/10;background:linear-gradient(135deg,hsl(200,30%,80%),hsl(190,40%,75%));display:flex;align-items:center;justify-content:center;color:var(--text-muted)&quot;&gt;📸&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;aspect-ratio:16/10;background:linear-gradient(135deg,hsl(190,30%,75%),hsl(180,40%,70%));display:flex;align-items:center;justify-content:center;color:var(--text-muted)&quot;&gt;📸&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xl&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;UX Design&lt;/div&gt;&lt;div class=&quot;sp-lg&quot;&gt;&lt;/div&gt;&lt;h2 class=&quot;h-md&quot;&gt;Built around users&lt;/h2&gt;&lt;p class=&quot;b-lg&quot; style=&quot;margin-top:14px&quot;&gt;We inherited wireframes from Mennsk and built on user research to shape a clean, user-focused interface. Modular design components let editors build pages that adapt to any content.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,hsl(210,30%,85%),hsl(200,40%,80%));display:flex;align-items:center;justify-content:center;min-height:320px;color:var(--text-muted)&quot;&gt;📸&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;quote&quot;&gt;&lt;p class=&quot;quote-text&quot;&gt;Jökulá played a pivotal role in developing a new web design system for the University of Iceland… They delivered innovative and elegant solutions that significantly enhanced the user experience.&lt;/p&gt;&lt;p class=&quot;quote-author&quot;&gt;The University of Iceland Web Team&lt;/p&gt;&lt;/div&gt;
+
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xl&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Visual Design&lt;/div&gt;&lt;div class=&quot;sp-lg&quot;&gt;&lt;/div&gt;&lt;h2 class=&quot;h-md&quot;&gt;Modern, confident, unique&lt;/h2&gt;&lt;p class=&quot;b-lg&quot; style=&quot;margin-top:14px&quot;&gt;Enter Deep Pink: a bold, friendly contrast to the traditional blue. Paired with a clean typeface, the result feels modern, confident, and uniquely theirs.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div style=&quot;display:flex;flex-direction:column;gap:12px&quot;&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,hsl(210,30%,85%),hsl(200,40%,80%));flex:1;display:flex;align-items:center;justify-content:center;color:var(--text-muted)&quot;&gt;📸&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,hsl(200,30%,80%),hsl(190,40%,75%));flex:1;display:flex;align-items:center;justify-content:center;color:var(--text-muted)&quot;&gt;📸&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xl&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Development&lt;/div&gt;&lt;div class=&quot;sp-lg&quot;&gt;&lt;/div&gt;&lt;h2 class=&quot;h-md&quot;&gt;Built to Last&lt;/h2&gt;&lt;p class=&quot;b-lg&quot; style=&quot;margin-top:14px&quot;&gt;Every component was documented, tested, and built to be responsive and accessible. The design system became the single source of truth.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div style=&quot;display:flex;flex-direction:column;gap:12px&quot;&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,hsl(210,30%,85%),hsl(200,40%,80%));flex:1;display:flex;align-items:center;justify-content:center;color:var(--text-muted)&quot;&gt;📸&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,hsl(200,30%,80%),hsl(190,40%,75%));flex:1;display:flex;align-items:center;justify-content:center;color:var(--text-muted)&quot;&gt;📸&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,hsl(190,30%,75%),hsl(180,40%,70%));flex:1;display:flex;align-items:center;justify-content:center;color:var(--text-muted)&quot;&gt;📸&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xl&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Accessibility&lt;/div&gt;&lt;div class=&quot;sp-lg&quot;&gt;&lt;/div&gt;&lt;h2 class=&quot;h-md&quot;&gt;Inclusive by design&lt;/h2&gt;&lt;p class=&quot;b-lg&quot; style=&quot;margin-top:14px&quot;&gt;From adopting the Atkinson Hyperlegible typeface to implementing pause buttons on carousels. High color contrast, logical reading order, focus states.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div style=&quot;display:flex;flex-direction:column;gap:12px&quot;&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,hsl(210,30%,85%),hsl(200,40%,80%));flex:1;display:flex;align-items:center;justify-content:center;color:var(--text-muted)&quot;&gt;📸&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,hsl(200,30%,80%),hsl(190,40%,75%));flex:1;display:flex;align-items:center;justify-content:center;color:var(--text-muted)&quot;&gt;📸&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,hsl(190,30%,75%),hsl(180,40%,70%));flex:1;display:flex;align-items:center;justify-content:center;color:var(--text-muted)&quot;&gt;📸&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;quote&quot;&gt;&lt;p class=&quot;quote-text&quot;&gt;Communication throughout the project was seamless, and the work was completed efficiently and with a high level of professionalism. We wholeheartedly recommend Jökulá.&lt;/p&gt;&lt;p class=&quot;quote-author&quot;&gt;The University of Iceland Web Team&lt;/p&gt;&lt;/div&gt;
+
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xl&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Conclusion&lt;/div&gt;&lt;div class=&quot;sp-lg&quot;&gt;&lt;/div&gt;&lt;p class=&quot;b-lg&quot;&gt;The new site is a bold, accessible platform that lives up to the University of Iceland&#x27;s reputation. The internal team has a system they can confidently build on.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(135deg,hsl(210,30%,85%),hsl(200,40%,80%));display:flex;align-items:center;justify-content:center;min-height:320px;color:var(--text-muted)&quot;&gt;📸&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;g3&quot;&gt;
+  &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;stat-num&quot;&gt;83&lt;/div&gt;&lt;div class=&quot;stat-label&quot;&gt;Figma pages created… and counting&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;stat-num&quot;&gt;3k&lt;/div&gt;&lt;div class=&quot;stat-label&quot;&gt;Figma elements created&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;stat&quot;&gt;&lt;div class=&quot;stat-num&quot;&gt;1041&lt;/div&gt;&lt;div class=&quot;stat-label&quot;&gt;Comments resolved&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;bb&quot;&gt;&lt;div class=&quot;bb-track&quot;&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Did you know UX designers were once called &quot;human factors engineers.&quot;&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Did you know UX designers were once called &quot;human factors engineers.&quot;&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Did you know UX designers were once called &quot;human factors engineers.&quot;&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Did you know UX designers were once called &quot;human factors engineers.&quot;&lt;/em&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;div class=&quot;g12&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 3&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;h2 class=&quot;h-lg&quot;&gt;Next project&lt;/h2&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 3&quot;&gt;&lt;div class=&quot;pc pc-center&quot;&gt;&lt;a href=&quot;#&quot; class=&quot;btn btn-light&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;see all projects&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 3;aspect-ratio:4/3;background:linear-gradient(135deg,hsl(220,30%,30%),hsl(210,40%,40%));display:flex;align-items:center;justify-content:center;color:white&quot;&gt;📸&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 3;aspect-ratio:4/3;background:linear-gradient(135deg,hsl(210,40%,20%),hsl(200,50%,30%));display:flex;align-items:center;justify-content:center;color:white&quot;&gt;📸&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;g3&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;h3 class=&quot;h-md&quot;&gt;Engaging interactive learning&lt;/h3&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;p class=&quot;b-sm&quot;&gt;Branding&lt;br&gt;Design System&lt;br&gt;Game design&lt;br&gt;Illustration&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc pc-center&quot;&gt;&lt;a href=&quot;#&quot; class=&quot;btn btn-light&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;see case study&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ═══════════════════════════════════════════════
+     SERVICES
+     ═══════════════════════════════════════════════ --&gt;
+
+&lt;section id=&quot;services&quot; style=&quot;margin-top:80px&quot;&gt;
+&lt;div class=&quot;p&quot; style=&quot;background:linear-gradient(180deg,hsl(210,50%,30%),hsl(200,60%,40%));min-height:320px;display:flex;align-items:center;justify-content:center;color:white;border-radius:var(--r-xl)&quot;&gt;&lt;p style=&quot;opacity:.3&quot;&gt;[Tall scroll image]&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;g3&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;h1 class=&quot;h-lg&quot;&gt;We make interfaces feel great&lt;/h1&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc pc-bl&quot;&gt;&lt;p&gt;Obsessed with user experiences since 2015, companies large and small have turned to Jokula for transformative UX, UI, and branding.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc pc-center&quot;&gt;&lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;Contact us&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;bb&quot;&gt;&lt;div class=&quot;bb-track&quot;&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Open taps: probably too many&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Open taps: probably too many&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Open taps: probably too many&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Open taps: probably too many&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Open taps: probably too many&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Open taps: probably too many&lt;/em&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;div class=&quot;svc-row&quot;&gt;
+  &lt;div class=&quot;svc-pat&quot; style=&quot;background:var(--pink)&quot;&gt;&lt;div class=&quot;pat-overlay pat-swirl&quot;&gt;&lt;/div&gt;&lt;span style=&quot;position:relative;z-index:1&quot;&gt;🧠 🧠 🧠 🧠 🧠&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;svc-content&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Analysis&lt;/div&gt;&lt;p&gt;Our experts study projects to analyze challenges, opportunities, target audiences and user stories. The process includes interviews with stakeholders and thorough user testing.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;svc-tags&quot;&gt;&lt;div class=&quot;svc-tag&quot;&gt;Workshops&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Design sprints&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Digital strategy&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Analysis&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;svc-row&quot;&gt;
+  &lt;div class=&quot;svc-pat&quot; style=&quot;background:var(--yellow)&quot;&gt;&lt;div class=&quot;pat-overlay pat-stripe&quot;&gt;&lt;/div&gt;&lt;span style=&quot;position:relative;z-index:1&quot;&gt;♟️ ♟️ ♟️ ♟️ ♟️ ♟️ ♟️ ♟️&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;svc-content&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;User experience&lt;/div&gt;&lt;p&gt;The user&#x27;s experience shapes their long-term opinion of the company. We help you create the right experience with a good user interface.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;svc-tags&quot;&gt;&lt;div class=&quot;svc-tag&quot;&gt;User testing&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;User flow&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Wireframe&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Information architecture&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;svc-row&quot;&gt;
+  &lt;div class=&quot;svc-pat&quot; style=&quot;background:var(--green)&quot;&gt;&lt;div class=&quot;pat-overlay pat-stripe&quot;&gt;&lt;/div&gt;&lt;span style=&quot;position:relative;z-index:1&quot;&gt;🖌️ 🖌️ 🖌️ 🖌️ 🖌️ 🖌️&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;svc-content&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Design&lt;/div&gt;&lt;p&gt;All that we create is designed for ease of access and effective communication. Everything we make will act as your brand ambassador.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;svc-tags&quot;&gt;&lt;div class=&quot;svc-tag&quot;&gt;Interface design&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Design branding&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Design system&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Creative direction&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;svc-row&quot;&gt;
+  &lt;div class=&quot;svc-pat&quot; style=&quot;background:var(--red)&quot;&gt;&lt;div class=&quot;pat-overlay pat-wavy&quot;&gt;&lt;/div&gt;&lt;span style=&quot;position:relative;z-index:1&quot;&gt;🖐️ 🖐️ 🖐️ 🖐️ 🖐️&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;svc-content&quot;&gt;&lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Iteration&lt;/div&gt;&lt;p&gt;We like doing things for you and taking care of all of the jibber jabber that comes along. Our job isn&#x27;t done until it&#x27;s done.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;svc-tags&quot;&gt;&lt;div class=&quot;svc-tag&quot;&gt;User tests&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Optimization&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;UX audits&lt;/div&gt;&lt;div class=&quot;svc-tag&quot;&gt;Accessibility analysis&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;bb&quot;&gt;&lt;div class=&quot;bb-track&quot;&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Breakbar Text, don&#x27;t style, except &lt;i&gt;italics&lt;/i&gt;&lt;/em&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;div class=&quot;g4&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;h2 class=&quot;h-lg&quot;&gt;Together, we can achieve great things.&lt;/h2&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;font-size:3rem&quot;&gt;✉️&lt;/div&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc&quot; style=&quot;display:flex;align-items:center;height:100%&quot;&gt;&lt;p&gt;Let&#x27;s have coffee.&lt;br&gt;It&#x27;s on us!&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc pc-center&quot;&gt;&lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;Contact us&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ═══════════════════════════════════════════════
+     ARTICLES
+     ═══════════════════════════════════════════════ --&gt;
+
+&lt;section id=&quot;articles&quot; style=&quot;margin-top:80px&quot;&gt;
+&lt;div class=&quot;g12&quot; style=&quot;min-height:380px&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4;background:var(--red);display:flex;align-items:center;justify-content:center;border-radius:var(--r-lg)&quot;&gt;&lt;div class=&quot;pat-check&quot; style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:inherit&quot;&gt;&lt;span style=&quot;font-size:4rem;position:relative;z-index:1&quot;&gt;💀&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 5&quot;&gt;&lt;div class=&quot;pc pc-bl&quot;&gt;&lt;h2 class=&quot;h-md&quot;&gt;Is User Experience a Matter of Life and Death?&lt;/h2&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 3&quot;&gt;&lt;div class=&quot;pc pc-center&quot;&gt;&lt;span style=&quot;padding:12px 24px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-full);font-weight:600;font-size:.88rem;transition:all .2s&quot;&gt;Read It&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;bb&quot;&gt;&lt;div class=&quot;bb-track&quot;&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;&quot;Lorem ipsum&quot; placeholder text has been in use since the 1500s — it&#x27;s older than Iceland&#x27;s independence.&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;&quot;Lorem ipsum&quot; placeholder text has been in use since the 1500s — it&#x27;s older than Iceland&#x27;s independence.&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;&quot;Lorem ipsum&quot; placeholder text has been in use since the 1500s — it&#x27;s older than Iceland&#x27;s independence.&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;&quot;Lorem ipsum&quot; placeholder text has been in use since the 1500s — it&#x27;s older than Iceland&#x27;s independence.&lt;/em&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;div class=&quot;g4&quot;&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--green)&quot;&gt;&lt;div class=&quot;card-pat pat-herring&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;🚦&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Why you shouldn&#x27;t skip &#x27;Skip navigation&#x27;&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--yellow)&quot;&gt;&lt;div class=&quot;card-pat pat-spiral&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;👁️&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;What does our eye scanner do?&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:#e8e8e8&quot;&gt;&lt;div class=&quot;card-pat pat-check&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;🧊&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Does online accessibility matter?&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--green)&quot;&gt;&lt;div class=&quot;card-pat pat-herring&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;📱&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;In defense of whitespace&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+&lt;/div&gt;
+&lt;div class=&quot;g4&quot;&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--pink)&quot;&gt;&lt;div class=&quot;card-pat pat-check&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;🤖&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Chatbots in wrong jobs&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--yellow)&quot;&gt;&lt;div class=&quot;card-pat pat-check&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;🔟&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;The 10 Accessibility Heuristics&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--red)&quot;&gt;&lt;div class=&quot;card-pat pat-wavy&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;😮&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Words used by only web designers&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--yellow)&quot;&gt;&lt;div class=&quot;card-pat pat-stripe&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;📺&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Behind the scenes of Vörður design system&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+&lt;/div&gt;
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--green)&quot;&gt;&lt;div class=&quot;card-pat pat-swirl&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;🐱&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Are we forgetting reality?&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--blue)&quot;&gt;&lt;div class=&quot;card-pat pat-check&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;❓&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;What is UX and what does it mean?&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ═══════════════════════════════════════════════
+     ARTICLE SINGLE
+     ═══════════════════════════════════════════════ --&gt;
+
+&lt;section style=&quot;margin-top:80px&quot;&gt;
+&lt;div class=&quot;g12&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4;aspect-ratio:1;background:var(--red);display:flex;align-items:center;justify-content:center;border-radius:var(--r-lg)&quot;&gt;&lt;div class=&quot;pat-check&quot; style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:inherit&quot;&gt;&lt;span style=&quot;font-size:4rem;position:relative;z-index:1&quot;&gt;💀&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4&quot;&gt;&lt;div class=&quot;pc pc-bl&quot;&gt;&lt;p class=&quot;h-sm&quot;&gt;Björgvin Pétur&lt;/p&gt;&lt;p class=&quot;b-sm&quot; style=&quot;margin-top:8px&quot;&gt;September 19, 2025&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4;display:flex;align-items:center;justify-content:center;background:var(--bg-alt);border-radius:var(--r-lg)&quot;&gt;&lt;div style=&quot;width:88px;height:88px;border-radius:50%;background:var(--red);border:3px solid var(--red)&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xxl&quot;&gt;&lt;h1 class=&quot;h-lg&quot;&gt;Is User Experience a Matter of Life and Death?&lt;/h1&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xl&quot;&gt;&lt;p class=&quot;b-lg&quot;&gt;When we talk about user experience (UX), most people think of websites, apps, or maybe that one annoying button on their phone they wish worked differently. But UX is much more than pretty screens and smooth clicks — it can be a literal matter of life and death.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc-xl&quot;&gt;
+  &lt;h2 class=&quot;h-md&quot;&gt;What Is UX, Really?&lt;/h2&gt;
+  &lt;p class=&quot;b-lg&quot; style=&quot;margin-top:14px&quot;&gt;UX covers all the touchpoints and interactions between a person and a company — its services, its products, and its communications.&lt;/p&gt;
+  &lt;div style=&quot;background:var(--bg-alt);padding:24px;margin-top:24px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:.88rem;border-radius:var(--r-md)&quot;&gt;[Full-width article image]&lt;/div&gt;
+  &lt;h2 class=&quot;h-md&quot; style=&quot;margin-top:36px&quot;&gt;When UX Goes Wrong&lt;/h2&gt;
+  &lt;p class=&quot;b-lg&quot; style=&quot;margin-top:14px&quot;&gt;Poor UX is more than just frustrating — it can have real-world consequences. Take Three Mile Island, the site of the worst nuclear accident in U.S. history.&lt;/p&gt;
+  &lt;div style=&quot;background:var(--bg-alt);padding:24px;margin-top:24px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:.88rem;border-radius:var(--r-md)&quot;&gt;[Full-width article image]&lt;/div&gt;
+  &lt;h2 class=&quot;h-md&quot; style=&quot;margin-top:36px&quot;&gt;UX Is Business-Critical&lt;/h2&gt;
+  &lt;p class=&quot;b-lg&quot; style=&quot;margin-top:14px&quot;&gt;Great design isn&#x27;t decoration — it&#x27;s survival. If your users can&#x27;t complete their tasks, they leave.&lt;/p&gt;
+  &lt;h2 class=&quot;h-md&quot; style=&quot;margin-top:36px&quot;&gt;Final Thoughts&lt;/h2&gt;
+  &lt;p class=&quot;b-lg&quot; style=&quot;margin-top:14px&quot;&gt;User experience isn&#x27;t a &quot;nice-to-have.&quot; It&#x27;s the core of how your product interacts with the world.&lt;/p&gt;
+&lt;/div&gt;&lt;/div&gt;
+
+&lt;div class=&quot;g12&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4&quot;&gt;&lt;div class=&quot;pc pc-bl&quot;&gt;&lt;p class=&quot;b-lg&quot;&gt;Do you need help with UX?&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4&quot;&gt;&lt;div class=&quot;pc pc-center&quot;&gt;&lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;Contact us&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4&quot;&gt;&lt;div class=&quot;bb&quot; style=&quot;height:100%;display:flex;align-items:center;border-radius:var(--r-lg)&quot;&gt;&lt;div class=&quot;bb-track&quot;&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Word count: 500…ish?&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Word count: 500…ish?&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Word count: 500…ish?&lt;/em&gt;&lt;/span&gt;&lt;span class=&quot;bb-item&quot;&gt;◆ &lt;em&gt;Word count: 500…ish?&lt;/em&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;g12&quot;&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;h2 class=&quot;h-lg&quot;&gt;Hungry for more?&lt;/h2&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;grid-column:span 4&quot;&gt;&lt;div class=&quot;pc pc-center&quot;&gt;&lt;a href=&quot;#&quot; class=&quot;btn btn-light&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;See all articles&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div style=&quot;grid-column:span 4&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;g3&quot;&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--green)&quot;&gt;&lt;div class=&quot;card-pat pat-herring&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;🚦&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Why you shouldn&#x27;t skip &#x27;Skip navigation&#x27;&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:var(--yellow)&quot;&gt;&lt;div class=&quot;card-pat pat-spiral&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;👁️&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;What does our eye scanner do?&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; class=&quot;card&quot;&gt;&lt;div class=&quot;card-thumb&quot; style=&quot;background:#e8e8e8&quot;&gt;&lt;div class=&quot;card-pat pat-check&quot;&gt;&lt;/div&gt;&lt;span class=&quot;card-icon&quot;&gt;🧊&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;div class=&quot;card-title&quot;&gt;Does online accessibility matter?&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ═══════════════════════════════════════════════
+     CONTACT
+     ═══════════════════════════════════════════════ --&gt;
+
+&lt;section id=&quot;contact&quot; style=&quot;margin-top:80px&quot;&gt;
+&lt;div class=&quot;g2&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;
+    &lt;div class=&quot;pc-xxl&quot;&gt;
+      &lt;div class=&quot;badge&quot;&gt;&lt;span class=&quot;badge-dot&quot;&gt;&lt;/span&gt;Let&#x27;s connect!&lt;/div&gt;
+      &lt;div class=&quot;sp-xl&quot;&gt;&lt;/div&gt;
+      &lt;input type=&quot;text&quot; class=&quot;form-input&quot; placeholder=&quot;Your name&quot;&gt;
+      &lt;input type=&quot;email&quot; class=&quot;form-input&quot; placeholder=&quot;Your email&quot;&gt;
+      &lt;textarea class=&quot;form-input&quot; placeholder=&quot;Your message&quot; rows=&quot;4&quot; style=&quot;resize:vertical&quot;&gt;&lt;/textarea&gt;
+      &lt;div class=&quot;sp&quot;&gt;&lt;/div&gt;
+      &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;Send message&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;p&quot; style=&quot;background:var(--purple);display:flex;align-items:center;justify-content:center;min-height:520px;border-radius:var(--r-xl)&quot;&gt;
+    &lt;div class=&quot;pat-wavy&quot; style=&quot;width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:inherit&quot;&gt;&lt;span style=&quot;font-size:5rem;position:relative;z-index:1&quot;&gt;✉️&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- ═══════════════════════════════════════════════
+     404
+     ═══════════════════════════════════════════════ --&gt;
+
+&lt;section style=&quot;margin-top:80px;margin-bottom:80px&quot;&gt;
+&lt;div class=&quot;g2&quot; style=&quot;min-height:80vh&quot;&gt;
+  &lt;div class=&quot;p&quot;&gt;
+    &lt;div class=&quot;pc-xl&quot; style=&quot;display:flex;flex-direction:column;justify-content:center;height:100%&quot;&gt;
+      &lt;div style=&quot;font-size:5rem;margin-bottom:24px&quot;&gt;💀&lt;/div&gt;
+      &lt;p class=&quot;b-lg&quot;&gt;Oh no! It seems like you broke our website.&lt;/p&gt;
+      &lt;div class=&quot;sp-xl&quot;&gt;&lt;/div&gt;
+      &lt;h1 style=&quot;font-family:var(--f-display);font-size:clamp(4rem,10vw,7rem);font-weight:700;line-height:1;letter-spacing:-.03em&quot;&gt;&lt;em style=&quot;font-style:italic;color:var(--red)&quot;&gt;Error&lt;/em&gt; 404&lt;/h1&gt;
+      &lt;div class=&quot;sp-lg&quot;&gt;&lt;/div&gt;
+      &lt;a href=&quot;#&quot; class=&quot;btn&quot;&gt;&lt;span class=&quot;btn-circle&quot;&gt;&lt;/span&gt;Please take me back&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div style=&quot;display:flex;flex-direction:column;gap:12px&quot;&gt;
+    &lt;div class=&quot;p&quot; style=&quot;flex:1;border-radius:var(--r-lg)&quot;&gt;&lt;div class=&quot;pat-check&quot; style=&quot;background:var(--green);width:100%;height:100%;border-radius:inherit&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;flex:1;border-radius:var(--r-lg)&quot;&gt;&lt;div class=&quot;pat-check&quot; style=&quot;background:var(--red);width:100%;height:100%;border-radius:inherit&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;p&quot;&gt;&lt;div class=&quot;pc&quot;&gt;&lt;p class=&quot;b-sm&quot;&gt;You probably did nothing wrong.&lt;br&gt;It was this person&#x27;s fault →&lt;br&gt;&lt;a href=&quot;#&quot; style=&quot;color:var(--pink);font-weight:600&quot;&gt;Blame him.&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;p&quot; style=&quot;background:var(--pink);display:flex;align-items:center;justify-content:center;min-height:130px;border-radius:var(--r-lg)&quot;&gt;&lt;div style=&quot;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.3)&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+  </div>
+  <script>
+    function setMode(m) {
+      const f = document.getElementById('frames');
+      const fj = document.getElementById('frame-j');
+      const fw = document.getElementById('frame-w');
+      const bj = document.getElementById('btn-j');
+      const bw = document.getElementById('btn-w');
+      const bs = document.getElementById('btn-s');
+      f.classList.remove('split');
+      fj.classList.remove('active');
+      fw.classList.remove('active');
+      bj.classList.remove('active');
+      bw.classList.remove('active');
+      bs.classList.remove('active');
+      if (m === 'jokula') { fj.classList.add('active'); bj.classList.add('active'); }
+      else if (m === 'wugweb') { fw.classList.add('active'); bw.classList.add('active'); }
+      else { f.classList.add('split'); bs.classList.add('active'); }
+    }
+  </script>
+</body>
+</html>
