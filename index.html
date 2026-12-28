@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jokula × Wugweb — Original Pattern Library (Inter Tight)</title>
+<title>Jokula (Shared &amp; Downloaded) + Wugweb (Separate)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,60 +11,85 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: #ccd3da; color: #131313; padding: 24px 16px 48px;
+    background: #ccd3da; color: #131313; padding: 24px 16px 56px;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-  .hero { background: #131313; color: #f8f8f8; border-radius: 8px; padding: clamp(24px, 5vw, 48px); }
-  .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 10px; }
-  .hero p { opacity: .8; max-width: 60ch; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+  .hero { background: #131313; color: #f8f8f8; border-radius: 8px; padding: clamp(24px, 5vw, 44px); }
+  .hero h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.06; margin-bottom: 8px; }
+  .hero p { opacity: .8; max-width: 64ch; }
+  .group { display: flex; flex-direction: column; gap: 12px; }
+  .group h2 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
   a.card {
-    background: #f8f8f8; border-radius: 8px; padding: 24px; text-decoration: none; color: #131313;
-    display: flex; flex-direction: column; gap: 8px; border: 1px solid rgba(19,19,19,.08);
-    transition: transform .18s ease, box-shadow .18s ease;
+    background: #f8f8f8; border-radius: 8px; padding: 18px; text-decoration: none; color: #131313;
+    display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(19,19,19,.08);
+    transition: transform .16s ease, box-shadow .16s ease;
   }
-  a.card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(19,19,19,.14); }
-  .tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px; background: #131313; color: #f8f8f8; width: fit-content; }
-  .tag.yellow { background: #eaff61; color: #131313; }
-  .tag.blue { background: #78abf7; color: #131313; }
-  .tag.green { background: #4ee893; color: #131313; }
-  a.card h2 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
-  a.card p { font-size: 0.9rem; opacity: .78; flex: 1; }
-  a.card span.go { font-size: 0.85rem; font-weight: 700; margin-top: 6px; }
+  a.card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(19,19,19,.12); }
+  a.card strong { font-size: 1rem; letter-spacing: -0.015em; }
+  a.card span { font-size: 0.84rem; opacity: .75; }
+  a.card.compact { padding: 14px 16px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <section class="hero">
-    <h1>Jokula × Wugweb — All 4 Pattern HTMLs</h1>
-    <p>Your exact original HTML files preserved intact (structure, layouts, and visual mockups untouched), standardized to <strong>Inter Tight</strong> font.</p>
+    <h1>Jokula &amp; Wugweb — Separated Folders</h1>
+    <p>Kept strictly separated: (1) Jokula files you shared, (2) raw pages &amp; CSS downloaded from <code>jokula.com</code>, and (3) Wugweb files parked separately for later.</p>
   </section>
-  <section class="grid">
-    <a class="card" href="jokula-all-patterns.html">
-      <span class="tag yellow">1 · All Patterns</span>
-      <h2>Jokula.com — All Patterns</h2>
-      <p>Your original <code>jokula-native (3).html</code> visual mockup deck (Homepage, Case Studies, Services, Articles, Contact, 404).</p>
-      <span class="go">Open →</span>
-    </a>
-    <a class="card" href="jokula-library.html">
-      <span class="tag">2 · Complete Library</span>
-      <h2>Jokula Library (Merged)</h2>
-      <p>Your original <code>jokula-native (4).html</code> merged with unique legacy sections from <code>jokula-patterns-complete (5).html</code> (28 sections).</p>
-      <span class="go">Open →</span>
-    </a>
-    <a class="card" href="wugweb-all-patterns.html">
-      <span class="tag blue">3 · Wugweb Style</span>
-      <h2>Jokula Patterns — Wugweb Style</h2>
-      <p>Your original <code>wugweb-version (4).html</code> visual mockup deck matching All Patterns, updated to Inter Tight.</p>
-      <span class="go">Open →</span>
-    </a>
-    <a class="card" href="case-study-ref.html">
-      <span class="tag green">4 · Case Study Ref</span>
-      <h2>Case Study Reference</h2>
-      <p>Your original <code>case-study-ref (4).html</code> — universal anatomy + 4 full case study templates (Brand, UX, Full, Interactive).</p>
-      <span class="go">Open →</span>
-    </a>
+
+  <section class="group">
+    <h2><span class="dot" style="background:#eaff61;"></span> 1. Jokula — What You Shared (<code>/jokula/</code>)</h2>
+    <div class="grid">
+      <a class="card" href="jokula/jokula-all-patterns.html">
+        <strong>Jokula.com — All Patterns</strong>
+        <span>Original <code>jokula-native (3)</code> / <code>(1).html</code> mockup deck (Inter Tight).</span>
+      </a>
+      <a class="card" href="jokula/jokula-library.html">
+        <strong>Jokula Library (Merged)</strong>
+        <span>Original <code>jokula-native (4).html</code> + unique sections from <code>patterns-complete (5).html</code>.</span>
+      </a>
+      <a class="card" href="jokula/case-study-ref.html">
+        <strong>Case Study Reference</strong>
+        <span>Original <code>case-study-ref (4).html</code> — 4 case-study templates + anatomy.</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2><span class="dot" style="background:#4ee893;"></span> 2. Jokula — Downloaded from <code>jokula.com</code> (<code>/jokula-downloaded/</code>)</h2>
+    <div class="grid">
+      <a class="card compact" href="jokula-downloaded/home.html"><strong>/ (Home)</strong><span>149 KB raw HTML</span></a>
+      <a class="card compact" href="jokula-downloaded/about.html"><strong>/about-us</strong><span>91 KB raw HTML</span></a>
+      <a class="card compact" href="jokula-downloaded/projects.html"><strong>/projects</strong><span>82 KB (27 projects)</span></a>
+      <a class="card compact" href="jokula-downloaded/hi.html"><strong>/projects/hi-website</strong><span>83 KB raw HTML</span></a>
+      <a class="card compact" href="jokula-downloaded/solar.html"><strong>/projects/a-bright-future-in-cleaning</strong><span>71 KB raw HTML</span></a>
+      <a class="card compact" href="jokula-downloaded/services.html"><strong>/services</strong><span>61 KB raw HTML</span></a>
+      <a class="card compact" href="jokula-downloaded/articles.html"><strong>/articles</strong><span>60 KB raw HTML</span></a>
+      <a class="card compact" href="jokula-downloaded/article.html"><strong>/articles/is-user-experience...</strong><span>58 KB raw HTML</span></a>
+      <a class="card compact" href="jokula-downloaded/contact.html"><strong>/contact</strong><span>47 KB raw HTML</span></a>
+      <a class="card compact" href="jokula-downloaded/jokula.css"><strong>jokula.css</strong><span>142 KB live production CSS</span></a>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2><span class="dot" style="background:#78abf7;"></span> 3. Wugweb — Separate for Later (<code>/wugweb/</code>)</h2>
+    <div class="grid">
+      <a class="card" href="wugweb/wugweb-all-patterns.html">
+        <strong>Wugweb — All Patterns</strong>
+        <span>Original <code>wugweb-version (4).html</code> (Inter Tight).</span>
+      </a>
+      <a class="card" href="wugweb/wugweb-homepage-full.html">
+        <strong>Wugweb × Jokula Patterns (Full)</strong>
+        <span>Original <code>wugweb-jokula-patterns (2).html</code> (Inter Tight).</span>
+      </a>
+      <a class="card" href="wugweb/wugweb-compact.html">
+        <strong>Wugweb — Compact Layouts</strong>
+        <span>Original <code>wugweb-version (1).html</code> (Inter Tight).</span>
+      </a>
+    </div>
   </section>
 </div>
 </body>
