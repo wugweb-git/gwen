@@ -3,752 +3,500 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jokula.com — Complete Design System & Pattern Library</title>
+<title>Jokula.com — Native Design System, Theme Docs &amp; Bento/Grid Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&display=swap');
-:root{--surface:rgba(204,211,218,1);--red:#e63946;--yellow:#f4a261;--green:#2a9d8f;--blue:#457b9d;--pink:#e76f8b;--purple:#7b2d8e;--dark:#1a1a1a;--light:#f5f5f5;--font:'Inter Tight',-apple-system,sans-serif}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:var(--font);background:var(--surface);color:var(--dark);line-height:1.6;overflow-x:hidden}
-.doc-header{background:var(--dark);color:white;padding:40px 24px;position:sticky;top:0;z-index:1000}
-.doc-header h1{font-size:clamp(1.5rem,4vw,2.5rem);margin-bottom:6px}
-.doc-header p{opacity:.7;font-size:.95rem}
-.doc-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.doc-nav a{color:white;text-decoration:none;padding:5px 12px;border:1px solid rgba(255,255,255,.3);border-radius:20px;font-size:.72rem;transition:all .2s}
-.doc-nav a:hover{background:white;color:var(--dark)}
-.use-case-banner{background:linear-gradient(135deg,#2d3436,#636e72);color:white;padding:40px 24px;margin:0}
-.use-case-banner h2{font-size:1.8rem;margin-bottom:16px}
-.usecase-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:20px}
-.usecase-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:20px;transition:all .3s}
-.usecase-card:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
-.usecase-card .tag{display:inline-block;padding:3px 10px;border-radius:100px;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
-.usecase-card .tag.showcase{background:var(--pink);color:white}
-.usecase-card .tag.content{background:var(--blue);color:white}
-.usecase-card .tag.casestudy{background:var(--green);color:white}
-.usecase-card .tag.conversion{background:var(--yellow);color:var(--dark)}
-.usecase-card .tag.blog{background:var(--purple);color:white}
-.usecase-card .tag.error{background:var(--red);color:white}
-.usecase-card h3{font-size:1rem;margin-bottom:6px}
-.usecase-card p{font-size:.8rem;opacity:.7;line-height:1.5}
-.usecase-card .url{font-size:.7rem;opacity:.5;margin-top:8px;font-family:monospace}
-.section{padding:60px 24px;max-width:1400px;margin:0 auto;border-bottom:1px solid rgba(0,0,0,.08)}
-.section-title{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:8px;font-weight:800}
-.section-subtitle{font-size:.9rem;opacity:.6;margin-bottom:30px}
-.panel{background:white;border:1px solid rgba(0,0,0,.08);border-radius:4px;overflow:hidden}
-.panel-content{padding:24px}
-.panel-content.space-xxl{padding:40px}
-.panel-content.space-xxxl{padding:56px}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
-.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.heading-xlarge{font-size:clamp(2.5rem,7vw,5rem);font-weight:800;line-height:1}
-.heading-main{font-size:clamp(1.8rem,4vw,3rem);font-weight:700;line-height:1.1}
-.heading-medium{font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:600}
-.heading-small{font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
-.body-x-large{font-size:1.3rem;line-height:1.5}
-.body-large{font-size:1.1rem;line-height:1.5}
-.body-small{font-size:.8rem;line-height:1.5;opacity:.7}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;background:var(--dark);color:white;border-radius:100px;font-size:.8rem;font-weight:600;margin-bottom:16px}
-.badge-icon{width:14px;height:14px;background:white;border-radius:50%}
-.breakbar{background:var(--dark);color:white;padding:16px 0;overflow:hidden;white-space:nowrap}
-.marquee-track{display:inline-flex;animation:marquee 20s linear infinite}
-.marquee-item{display:inline-flex;align-items:center;gap:16px;padding:0 24px;font-size:1rem;font-style:italic}
-.marquee-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.breakbar-mega{background:var(--dark);padding:24px 0;overflow:hidden}
-.breakbar-mega .marquee-track{animation:marquee 15s linear infinite}
-.breakbar-mega-item{display:inline-flex;align-items:center;gap:24px;padding:0 24px;font-size:1.8rem;font-weight:800;text-transform:uppercase;color:white}
-.button{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--dark);color:white;border:none;border-radius:100px;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .3s;text-decoration:none}
-.button:hover{background:#333;transform:translateY(-2px)}
-.button-icon{width:18px;height:18px;border:2px solid white;border-radius:50%;position:relative}
-.button-icon::after{content:'';position:absolute;top:50%;left:50%;width:5px;height:5px;background:white;border-radius:50%;transform:translate(-50%,-50%)}
-.button-light{background:white;color:var(--dark);border:1px solid rgba(0,0,0,.1)}
-.button-light:hover{background:#f0f0f0}
-.button-light .button-icon{border-color:var(--dark)}
-.button-light .button-icon::after{background:var(--dark)}
-.card{display:block;text-decoration:none;color:inherit;transition:transform .3s}
-.card:hover{transform:scale(1.02)}
-.card-thumbnail{aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.card-thumbnail.default{background:#e8e8e8}
-.card-thumbnail.red{background:var(--red)}
-.card-thumbnail.yellow{background:var(--yellow)}
-.card-thumbnail.green{background:var(--green)}
-.card-thumbnail.blue{background:var(--blue)}
-.card-thumbnail.pink{background:var(--pink)}
-.card-thumbnail.purple{background:var(--purple)}
-.card-thumbnail .card-icon{font-size:3.5rem;z-index:1}
-.card-text{padding:16px;background:white}
-.card-title{font-size:.9rem;font-weight:600;line-height:1.4}
-.pattern-checkered{background-image:linear-gradient(45deg,rgba(0,0,0,.1) 25%,transparent 25%),linear-gradient(-45deg,rgba(0,0,0,.1) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,rgba(0,0,0,.1) 75%),linear-gradient(-45deg,transparent 75%,rgba(0,0,0,.1) 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
-.pattern-stripes{background:repeating-linear-gradient(45deg,rgba(0,0,0,.08),rgba(0,0,0,.08) 2px,transparent 2px,transparent 10px)}
-.pattern-spiral{background:repeating-conic-gradient(rgba(0,0,0,.05) 0% 25%,transparent 0% 50%) 0 0/30px 30px}
-.pattern-wavy{background:repeating-radial-gradient(circle at 50% 50%,rgba(0,0,0,.05) 0px,rgba(0,0,0,.05) 2px,transparent 2px,transparent 15px)}
-.location-card{padding:24px;background:white;border:1px solid rgba(0,0,0,.08);border-radius:4px}
-.location-time{font-size:1.8rem;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:6px}
-.location-city{font-weight:600;margin-bottom:4px}
-.location-comment{font-size:.8rem;opacity:.6;font-style:italic}
-.quote-block{padding:48px;background:white;border-radius:4px}
-.quote-symbol{font-size:4rem;line-height:1;opacity:.2;font-weight:800}
-.quote-text{font-size:1.2rem;line-height:1.6;margin:16px 0}
-.quote-author{font-weight:600;opacity:.7}
-.stat-panel{padding:24px;background:white;border:1px solid rgba(0,0,0,.08);border-radius:4px;text-align:center}
-.stat-number{font-size:2.5rem;font-weight:800;line-height:1}
-.stat-label{font-size:.8rem;opacity:.6;margin-top:6px}
-.service-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-bottom:4px}
-.service-pattern{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:2.5rem}
-.service-content{padding:32px;background:white}
-.service-tags{padding:24px;background:white;display:flex;flex-direction:column;gap:10px}
-.service-tag{font-size:.85rem;font-weight:600;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.08)}
-.color-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0}
-.color-swatch{aspect-ratio:1;border-radius:8px;display:flex;align-items:flex-end;padding:8px;color:white;font-size:.7rem;font-weight:600}
-.demo-box{border:2px dashed rgba(0,0,0,.15);padding:24px;margin:16px 0;border-radius:8px;position:relative}
-.demo-label{position:absolute;top:-11px;left:16px;background:var(--surface);padding:0 8px;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(0,0,0,.5)}
-.code-block{background:var(--dark);color:#a8e6cf;padding:16px;border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:.75rem;overflow-x:auto;margin:12px 0;line-height:1.8}
-.tag-label{display:inline-block;padding:3px 8px;background:rgba(0,0,0,.06);border-radius:4px;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin:2px}
-.flex-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.spacer{height:16px}
-.spacer-lg{height:32px}
-.mt-16{margin-top:16px}
-.mb-16{margin-bottom:16px}
-.text-center{text-align:center}
-.right-aligned{text-align:right}
-.form-field{width:100%;padding:14px 18px;border:1px solid rgba(0,0,0,.15);border-radius:4px;font-size:.9rem;margin-bottom:10px;background:white;font-family:inherit}
-.video-slot{background:#111;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:white;border-radius:4px;font-size:1.5rem}
-@media(max-width:768px){.section{padding:32px 16px}.grid-2,.grid-3,.grid-4,.service-row{grid-template-columns:1fr}.color-grid{grid-template-columns:repeat(3,1fr)}}
+  :root {
+    /* REAL Jokula.com production tokens (js-exceptional-site-bde31d.shared.9873a4ab0.css) */
+    --colors--surface: #ccd3da;
+    --colors--surface_alt: #dbe2e9;
+    --colors--surface_30: #ccd3da4d;
+    --colors--black: #131313;
+    --colors--white: #f8f8f8;
+    --colors--white_8: #f8f8f814;
+    --colors--red: #fa6151;
+    --colors--yellow: #eaff61;
+    --colors--green: #4ee893;
+    --colors--blue: #78abf7;
+    --colors--pink: #f8b4fc;
+    --colors--purple: #c0c6ff;
+    --gutter: 16px;
+    --border-radius: 8px;
+    --panel-padding: 24px;
+    --nav-height: 64px;
+    --font-ui: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --space-xxl: 180px;
+    --space-xxxl: 270px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: var(--font-ui);
+    background: var(--colors--surface);
+    color: var(--colors--black);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* STICKY TOP NAV */
+  .doc-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(19, 19, 19, 0.94);
+    backdrop-filter: blur(12px);
+    color: var(--colors--white);
+    height: var(--nav-height);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 var(--gutter);
+    border-bottom: 1px solid var(--colors--white_8);
+  }
+  .doc-nav__brand { font-weight: 800; letter-spacing: -0.03em; font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
+  .doc-nav__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--colors--yellow); display: inline-block; }
+  .doc-nav__links { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 4px 0; }
+  .doc-nav__links::-webkit-scrollbar { display: none; }
+  .doc-nav__links a {
+    font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+    padding: 6px 12px; border-radius: 999px;
+    background: var(--colors--white_8);
+    transition: background .2s, color .2s;
+  }
+  .doc-nav__links a:hover { background: var(--colors--yellow); color: var(--colors--black); }
+  .doc-nav__hub { background: var(--colors--white) !important; color: var(--colors--black) !important; }
+
+  .wrap { padding: var(--gutter); display: flex; flex-direction: column; gap: var(--gutter); max-width: 1920px; margin: 0 auto; }
+
+  /* JOKULA NATIVE PANEL */
+  .panel {
+    background: var(--colors--white);
+    border-radius: var(--border-radius);
+    padding: var(--panel-padding);
+    position: relative;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .panel.is-dark { background: var(--colors--black); color: var(--colors--white); }
+  .panel.is-surface-alt { background: var(--colors--surface_alt); }
+  .panel.is-red { background: var(--colors--red); color: var(--colors--black); }
+  .panel.is-yellow { background: var(--colors--yellow); color: var(--colors--black); }
+  .panel.is-green { background: var(--colors--green); color: var(--colors--black); }
+  .panel.is-blue { background: var(--colors--blue); color: var(--colors--black); }
+  .panel.is-pink { background: var(--colors--pink); color: var(--colors--black); }
+  .panel.is-purple { background: var(--colors--purple); color: var(--colors--black); }
+  .panel.space-between { justify-content: space-between; }
+
+  /* BREAKBAR / MARQUEE */
+  .breakbar {
+    border-radius: var(--border-radius);
+    background: var(--colors--black);
+    color: var(--colors--white);
+    padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .breakbar__group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .breakbar_divider { width: 8px; height: 8px; border-radius: 8px; background: var(--colors--red); flex-shrink: 0; }
+  .breakbar_divider.yellow { background: var(--colors--yellow); }
+  .breakbar_divider.green { background: var(--colors--green); }
+  .breakbar_divider.blue { background: var(--colors--blue); }
+  .breakbar_divider.pink { background: var(--colors--pink); }
+  .breakbar_divider.purple { background: var(--colors--purple); }
+
+  /* MARQUEE */
+  .marquee-shell { overflow: hidden; border-radius: var(--border-radius); background: var(--colors--black); color: var(--colors--white); padding: 14px 0; }
+  .marquee-track { display: flex; gap: 28px; width: max-content; animation: marquee 24s linear infinite; align-items: center; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-track:hover { animation-play-state: paused; }
+
+  /* BADGES */
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--colors--surface);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-size: 0.85rem; font-weight: 500; line-height: 1;
+    background: var(--colors--white); color: var(--colors--black);
+    width: fit-content;
+  }
+  .badge.is-dark { background: var(--colors--black); color: var(--colors--white); border-color: rgba(255,255,255,.2); }
+
+  /* GRIDS */
+  .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+  .grid-10 { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--gutter); }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+
+  .span-2 { grid-column: span 2; }
+  .span-3 { grid-column: span 3; }
+  .span-4 { grid-column: span 4; }
+  .span-5 { grid-column: span 5; }
+  .span-6 { grid-column: span 6; }
+  .span-7 { grid-column: span 7; }
+  .span-8 { grid-column: span 8; }
+  .span-9 { grid-column: span 9; }
+  .span-10 { grid-column: span 10; }
+  .span-12 { grid-column: span 12; }
+  .row-2 { grid-row: span 2; }
+
+  /* TYPOGRAPHY */
+  .eyebrow { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; margin-bottom: 10px; }
+  h1 { font-size: clamp(2.25rem, 6vw, 5.2rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.0; }
+  h2 { font-size: clamp(1.5rem, 3.2vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+  h3 { font-size: clamp(1.1rem, 1.8vw, 1.45rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+  .lead { font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.5; max-width: 68ch; opacity: 0.85; }
+  code { font-family: var(--font-mono); font-size: 0.82em; background: rgba(19,19,19,.08); padding: 2px 6px; border-radius: 4px; }
+  .is-dark code { background: rgba(255,255,255,.12); }
+
+  /* SWATCHES */
+  .swatch { border-radius: var(--border-radius); padding: 16px; min-height: 112px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(19,19,19,.08); }
+  .swatch__name { font-weight: 700; font-size: 0.9rem; }
+  .swatch__meta { font-family: var(--font-mono); font-size: 0.74rem; opacity: 0.85; }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; border-radius: var(--border-radius); border: 1px solid rgba(19,19,19,.1); }
+  table { width: 100%; border-collapse: collapse; min-width: 680px; background: var(--colors--white); }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(19,19,19,.08); font-size: 0.88rem; vertical-align: top; }
+  th { background: var(--colors--surface_alt); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+  tr:last-child td { border-bottom: none; }
+
+  /* BENTO DEMO CELLS */
+  .bento-cell {
+    border-radius: var(--border-radius);
+    padding: 18px;
+    min-height: 120px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    font-size: 0.85rem;
+    border: 1px solid rgba(19,19,19,.06);
+  }
+  .bento-cell strong { font-size: 1.05rem; letter-spacing: -0.02em; }
+  .bento-cell.tall { min-height: 256px; }
+  .btn-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 999px;
+    background: var(--colors--black); color: var(--colors--white);
+    font-size: 0.88rem; font-weight: 600;
+    transition: transform .2s, background .2s, color .2s;
+    width: fit-content;
+  }
+  .btn-pill:hover { transform: translateY(-2px); background: var(--colors--blue); color: var(--colors--black); }
+  .btn-pill.is-light { background: var(--colors--white); color: var(--colors--black); }
+
+  /* STAT TILE */
+  .stat-num { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+
+  /* RESPONSIVE BREAKPOINTS MATCHING JOKULA.COM (991px, 767px, 479px) */
+  @media screen and (max-width: 991px) {
+    .grid-10 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .span-3, .span-4, .span-5, .span-6, .span-7, .span-8, .span-9 { grid-column: span 6; }
+    .span-2 { grid-column: span 4; }
+    .bento-cell.tall { min-height: 180px; }
+  }
+  @media screen and (max-width: 767px) {
+    :root { --gutter: 12px; --panel-padding: 18px; }
+    .grid-12, .grid-10, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .span-2, .span-3, .span-4, .span-5, .span-6, .span-7, .span-8, .span-9, .span-10, .span-12 { grid-column: span 1 !important; }
+    .row-2 { grid-row: span 1 !important; }
+    .bento-cell.tall { min-height: 140px; }
+    .doc-nav__links { max-width: 62vw; }
+  }
+  @media screen and (max-width: 479px) {
+    :root { --gutter: 10px; --panel-padding: 16px; }
+    .breakbar { padding: 10px 14px; font-size: 0.7rem; }
+    h1 { font-size: 2.15rem; }
+  }
 </style>
 </head>
 <body>
 
-<header class="doc-header">
-  <h1>Jokula.com — Complete Pattern Library</h1>
-  <p>Every layout, component, pattern & use case from 10+ pages audited</p>
-  <nav class="doc-nav">
-    <a href="#usecases">Use Cases</a>
-    <a href="#structure">Structure</a>
+<nav class="doc-nav">
+  <div class="doc-nav__brand">
+    <span class="doc-nav__dot"></span>
+    <span>Jokula Native Docs</span>
+  </div>
+  <div class="doc-nav__links">
+    <a href="index.html" class="doc-nav__hub">← Hub</a>
+    <a href="#theme-docs">Theme Docs</a>
+    <a href="#pages-audit">9-Page Audit</a>
     <a href="#grids">Grids</a>
-    <a href="#typography">Type</a>
-    <a href="#colors">Colors</a>
-    <a href="#panels">Panels</a>
-    <a href="#badges">Badges</a>
-    <a href="#buttons">Buttons</a>
-    <a href="#breakbars">Breakbars</a>
-    <a href="#cards">Cards</a>
-    <a href="#patterns">Patterns</a>
-    <a href="#homepage">Homepage</a>
-    <a href="#projects">Projects</a>
-    <a href="#casestudy-brand">CS: Brand</a>
-    <a href="#casestudy-ux">CS: UX/Enterprise</a>
-    <a href="#casestudy-full">CS: Full</a>
-    <a href="#casestudy-interactive">CS: Interactive</a>
-    <a href="#services">Services</a>
-    <a href="#articles">Articles</a>
-    <a href="#article-single">Article Single</a>
-    <a href="#contact">Contact</a>
-    <a href="#404">404</a>
-    <a href="#bento">Bento</a>
+    <a href="#bento">Bento Patterns</a>
     <a href="#sequences">Sequences</a>
-    <a href="#theme">Theme Docs</a>
-  </nav>
-</header>
+    <a href="#responsive">Responsive</a>
+    <a href="wugweb-jokula-homepage-full.html">Wugweb Ver</a>
+    <a href="jokula-case-study-templates.html">Case Studies</a>
+  </div>
+</nav>
 
-<!-- USE CASE MAP -->
-<section class="use-case-banner" id="usecases">
-  <h2>📋 Layout Use-Case Map</h2>
-  <p style="opacity:.7;margin-bottom:8px;">Every page type categorized by its purpose and content strategy</p>
-  <div class="usecase-grid">
-    <div class="usecase-card">
-      <span class="tag showcase">Visual Showcase</span>
-      <h3>Homepage</h3>
-      <p>Hero impression → Services overview → Project previews → Team (Figma sim) → Client logos → Article teaser. Purpose: credibility + wayfinding.</p>
-      <div class="url">jokula.com/</div>
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="panel is-dark space-between" style="min-height: 360px; gap: 36px;">
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; align-items:center;">
+      <span class="badge is-dark">Audited directly from jokula.com live HTML &amp; CSS</span>
+      <span style="font-size:.8rem; opacity:.7;">Font rendered: <strong>Inter Tight</strong> · Native font documented: <code>Bagossstandard</code></span>
     </div>
-    <div class="usecase-card">
-      <span class="tag showcase">Visual Showcase</span>
-      <h3>Projects Index</h3>
-      <p>Masonry grid of all work. No text, pure visual impact. Cursor labels on hover. Purpose: portfolio browsing.</p>
-      <div class="url">jokula.com/projects</div>
+    <div>
+      <h1>Jokula.com — Native Design System &amp; Layout Audit</h1>
+      <p class="lead" style="margin-top:16px;">Complete extraction of Jokula's live CSS tokens, spacing scale, 12/10/4-column grid architecture, panel system, breakbars, marquees, bento compositions, section sequences, and responsive behavior across all 9 audited pages.</p>
     </div>
-    <div class="usecase-card">
-      <span class="tag casestudy">Case Study — Brand</span>
-      <h3>Brand Case Study (Sólar)</h3>
-      <p>Hero → Meta → Mission → Story → Branding → Web. NO quotes, NO stats. Focus: visual identity, photography, color palette.</p>
-      <div class="url">jokula.com/projects/a-bright-future-in-cleaning</div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <a class="btn-pill is-light" href="#pages-audit">Inspect 9-Page Audit</a>
+      <a class="btn-pill" href="jokula-case-study-templates.html">Open Case Study Reference →</a>
+      <a class="btn-pill" href="wugweb-jokula-homepage-full.html">Open Wugweb Edition →</a>
     </div>
-    <div class="usecase-card">
-      <span class="tag casestudy">Case Study — UX/Enterprise</span>
-      <h3>UX Case Study (Walmart)</h3>
-      <p>Hero → Meta → Mission → Feature statements (Audience Builder, Segment Creator, Onboarding). Focus: product design, UX decisions.</p>
-      <div class="url">jokula.com/projects/walmart</div>
+  </section>
+
+  <!-- BREAKBAR -->
+  <div class="breakbar">
+    <div class="breakbar__group">
+      <span>Surface #ccd3da</span><span class="breakbar_divider"></span>
+      <span>Black #131313</span><span class="breakbar_divider yellow"></span>
+      <span>White #f8f8f8</span><span class="breakbar_divider green"></span>
+      <span>Gutter 16px</span><span class="breakbar_divider blue"></span>
+      <span>Radius 8px</span><span class="breakbar_divider pink"></span>
+      <span>Panel Padding 24px</span><span class="breakbar_divider purple"></span>
     </div>
-    <div class="usecase-card">
-      <span class="tag casestudy">Case Study — Full</span>
-      <h3>Full Case Study (HÍ)</h3>
-      <p>Everything: Hero → Meta → Mission → 5 statements → 2 quotes → Stats → Next. Most comprehensive format.</p>
-      <div class="url">jokula.com/projects/hi-website</div>
+    <span>27 Projects Indexed</span>
+  </div>
+
+  <!-- THEME DOCS -->
+  <section id="theme-docs" class="panel" style="gap: 24px;">
+    <div>
+      <div class="eyebrow">01 · Real Production Theme Documentation</div>
+      <h2>CSS Custom Properties (from live Webflow stylesheet)</h2>
+      <p class="lead" style="margin-top:8px;">Source: <code>js-exceptional-site-bde31d.shared.9873a4ab0.css</code>. Every surface, accent dot, radius, and spacing token below is verbatim from production.</p>
     </div>
-    <div class="usecase-card">
-      <span class="tag casestudy">Case Study — Interactive</span>
-      <h3>Interactive Case Study (Volcano Express)</h3>
-      <p>Has VIDEO embeds in statement sections. Challenges → Behind the scenes → Development. Focus: motion, interactivity.</p>
-      <div class="url">jokula.com/projects/volcano-express</div>
+
+    <div class="grid-4">
+      <div class="swatch" style="background:#ccd3da; color:#131313;"><span class="swatch__name">Surface (Canvas)</span><span class="swatch__meta">--colors--surface<br>#ccd3da</span></div>
+      <div class="swatch" style="background:#dbe2e9; color:#131313;"><span class="swatch__name">Surface Alt</span><span class="swatch__meta">--colors--surface_alt<br>#dbe2e9</span></div>
+      <div class="swatch" style="background:#131313; color:#f8f8f8;"><span class="swatch__name">Black (Ink / Breakbar)</span><span class="swatch__meta">--colors--black<br>#131313</span></div>
+      <div class="swatch" style="background:#f8f8f8; color:#131313;"><span class="swatch__name">White (Panel)</span><span class="swatch__meta">--colors--white<br>#f8f8f8</span></div>
+      <div class="swatch" style="background:#fa6151; color:#131313;"><span class="swatch__name">Red Accent</span><span class="swatch__meta">--colors--red<br>#fa6151</span></div>
+      <div class="swatch" style="background:#eaff61; color:#131313;"><span class="swatch__name">Yellow Accent</span><span class="swatch__meta">--colors--yellow<br>#eaff61</span></div>
+      <div class="swatch" style="background:#4ee893; color:#131313;"><span class="swatch__name">Green Accent</span><span class="swatch__meta">--colors--green<br>#4ee893</span></div>
+      <div class="swatch" style="background:#78abf7; color:#131313;"><span class="swatch__name">Blue Accent</span><span class="swatch__meta">--colors--blue<br>#78abf7</span></div>
+      <div class="swatch" style="background:#f8b4fc; color:#131313;"><span class="swatch__name">Pink Accent</span><span class="swatch__meta">--colors--pink<br>#f8b4fc</span></div>
+      <div class="swatch" style="background:#c0c6ff; color:#131313;"><span class="swatch__name">Purple Accent</span><span class="swatch__meta">--colors--purple<br>#c0c6ff</span></div>
+      <div class="swatch" style="background:#ccd3da4d; color:#131313;"><span class="swatch__name">Surface 30%</span><span class="swatch__meta">--colors--surface_30<br>#ccd3da4d</span></div>
+      <div class="swatch" style="background:#131313; color:#f8f8f8;"><span class="swatch__name">White 8% (Overlay)</span><span class="swatch__meta">--colors--white_8<br>#f8f8f814</span></div>
     </div>
-    <div class="usecase-card">
-      <span class="tag content">Content / Sales</span>
-      <h3>Services Page</h3>
-      <p>Min-hero → 4 service rows (pattern | description | tags) → CTA. Purpose: explain offerings, convert visitors.</p>
-      <div class="url">jokula.com/services</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Token / Class</th><th>Production Value</th><th>Purpose / Use Case</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>--gutter</code></td><td><code>16px</code></td><td>Uniform gap between panels, grid columns, and viewport edges — creates the floating bento card aesthetic.</td></tr>
+          <tr><td><code>--border-radius</code></td><td><code>8px</code></td><td>Applied globally to <code>.panel</code>, <code>.breakbar</code>, media frames, and divider dots.</td></tr>
+          <tr><td><code>--panel-padding</code></td><td><code>24px</code></td><td>Internal breathing room inside every rounded surface card.</td></tr>
+          <tr><td><code>.space-xxl</code></td><td><code>gap: 180px</code></td><td>Vertical rhythm inside tall editorial/statement panels before bottom-aligned copy.</td></tr>
+          <tr><td><code>.space-xxxl</code> / <code>.space-home-services</code></td><td><code>gap: 270px</code></td><td>Signature homepage vertical stretch creating dramatic whitespace between title and statement.</td></tr>
+          <tr><td><code>font-family</code> (original)</td><td><code>Bagossstandard, sans-serif</code></td><td>Jokula's native grotesque font. Rendered here with <strong>Inter Tight</strong> (weights 300–900) per audit requirement.</td></tr>
+          <tr><td><code>.badge</code></td><td><code>radius: 100px</code>, <code>border: 1px solid var(--colors--surface)</code></td><td>Pill-shaped category tags, services chips, and article labels (<code>padding: 8px 16px</code> on mobile).</td></tr>
+          <tr><td><code>.breakbar_divider</code></td><td><code>8px × 8px</code> colored dot</td><td>Color-coded separators inside black breakbars cycling red → yellow → green → blue → pink → purple.</td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="usecase-card">
-      <span class="tag blog">Blog Listing</span>
-      <h3>Articles Index</h3>
-      <p>Hero article (featured) → Grid of article cards with color-coded thumbnails. Purpose: content marketing, SEO.</p>
-      <div class="url">jokula.com/articles</div>
+  </section>
+
+  <!-- 9-PAGE AUDIT -->
+  <section id="pages-audit" class="panel" style="gap: 20px;">
+    <div>
+      <div class="eyebrow">02 · Live Site Audit &amp; Use-Case Map</div>
+      <h2>All 9 Audited Jokula.com Pages</h2>
+      <p class="lead" style="margin-top:8px;">Every page shares the same modular DNA: a <code>#ccd3da</code> surface canvas filled with <code>8px</code>-radius floating panels separated by <code>16px</code> gutters and punctuated by black <code>.breakbar</code> / <code>.marquee</code> strips.</p>
     </div>
-    <div class="usecase-card">
-      <span class="tag blog">Blog Single</span>
-      <h3>Article Page</h3>
-      <p>Meta (author, date, photo) → Title → Intro → Rich text body with images → CTA → Related articles. Purpose: thought leadership.</p>
-      <div class="url">jokula.com/articles/is-user-experience-a-matter-of-life-and-death</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Page / Route</th><th>Size</th><th>Section Stack</th><th>Key Grid &amp; Panel Classes</th><th>Primary Use Case</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong><code>/</code></strong> Home</td><td>148.9 KB</td><td>11 sections</td><td><code>section_hero</code>, <code>panel</code>, <code>panel_content space-xxxl</code>, <code>grid-10</code>, <code>breakbar</code>, <code>marquee_wrapper</code>, <code>side panel</code></td><td>Agency flagship showcase, capabilities, marquee ticker, featured work (11 projects) &amp; team breakbars.</td></tr>
+          <tr><td><strong><code>/about-us</code></strong></td><td>91.4 KB</td><td>4 sections</td><td><code>section_min-hero</code>, <code>hero-img</code>, <code>hero-text</code>, <code>breakbar</code>, <code>marquee</code>, <code>panel_content</code></td><td>Story-led intro, team culture bento, manifesto blocks &amp; visual mosaic.</td></tr>
+          <tr><td><strong><code>/projects</code></strong></td><td>81.9 KB</td><td>3 sections</td><td><code>section_projects-header</code>, <code>panel</code>, <code>panel_content</code></td><td>Filterable portfolio index covering <strong>27 live project pages</strong>.</td></tr>
+          <tr><td><strong><code>/projects/hi-website</code></strong></td><td>83.3 KB</td><td>11 sections</td><td><code>section_project-hero</code>, 5× <code>section_statement grid-12</code>, <code>section_stats</code>, <code>section_next-project grid-12</code></td><td>Full end-to-end UX + UI + Design System case study with KPI stats band.</td></tr>
+          <tr><td><strong><code>/projects/a-bright-future-in-cleaning</code></strong> (Sólar)</td><td>70.7 KB</td><td>8 sections</td><td><code>section_project-hero</code>, 3× <code>section_statement grid-12</code>, <code>section_next-project grid-12</code></td><td>Brand &amp; visual identity showcase — storytelling led with large media panels.</td></tr>
+          <tr><td><strong><code>/services</code></strong></td><td>61.2 KB</td><td>4 sections</td><td><code>section_min-hero</code>, <code>hero-text</code>, <code>breakbar</code>, <code>marquee</code></td><td>Service capabilities &amp; discipline cards with bold color accent pills.</td></tr>
+          <tr><td><strong><code>/articles</code></strong></td><td>60.5 KB</td><td>4 sections</td><td><code>section_hero</code>, <code>breakbar</code>, <code>marquee</code>, <code>panel_content</code></td><td>Editorial / blog index featuring high-contrast card grid.</td></tr>
+          <tr><td><strong><code>/articles/is-user-experience-a-matter-of-life-and-death</code></strong></td><td>58.0 KB</td><td>3 sections</td><td><code>grid-12</code>, <code>breakbar</code>, <code>marquee</code>, <code>panel_content</code></td><td>Long-form editorial reading layout with asymmetric 12-col pull-quotes &amp; side notes.</td></tr>
+          <tr><td><strong><code>/contact</code></strong></td><td>46.9 KB</td><td>4 sections</td><td><code>section_contact grid-12</code>, <code>panel</code>, <code>panel_content</code></td><td>Split-screen inquiry panel, direct contact details, office location bento.</td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="usecase-card">
-      <span class="tag conversion">Conversion</span>
-      <h3>Contact Page</h3>
-      <p>Form + decorative pattern panel. Minimal, focused. Purpose: lead generation.</p>
-      <div class="url">jokula.com/contact</div>
-    </div>
-    <div class="usecase-card">
-      <span class="tag error">Error / Personality</span>
-      <h3>404 Page</h3>
-      <p>Skull image + Error 404 + "Blame him" joke + pattern tiles. Purpose: brand personality, recovery.</p>
-      <div class="url">jokula.com/about (404)</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-shell" aria-label="Grid and pattern ticker">
+    <div class="marquee-track">
+      <span>12-Col Editorial Grid</span><span class="breakbar_divider yellow"></span>
+      <span>10-Col Asymmetric Grid</span><span class="breakbar_divider green"></span>
+      <span>4-Col Card Matrix</span><span class="breakbar_divider blue"></span>
+      <span>Split Hero Panel</span><span class="breakbar_divider pink"></span>
+      <span>Sticky Breakbar</span><span class="breakbar_divider purple"></span>
+      <span>Case Study Stats Band</span><span class="breakbar_divider"></span>
+      <span>12-Col Editorial Grid</span><span class="breakbar_divider yellow"></span>
+      <span>10-Col Asymmetric Grid</span><span class="breakbar_divider green"></span>
+      <span>4-Col Card Matrix</span><span class="breakbar_divider blue"></span>
+      <span>Split Hero Panel</span><span class="breakbar_divider pink"></span>
+      <span>Sticky Breakbar</span><span class="breakbar_divider purple"></span>
+      <span>Case Study Stats Band</span><span class="breakbar_divider"></span>
     </div>
   </div>
-</section>
 
-<!-- STRUCTURE -->
-<section class="section" id="structure">
-  <h2 class="section-title">1. Global Structure</h2>
-  <p class="section-subtitle">Page shell hierarchy — same across ALL pages</p>
-  <div class="code-block">page-wrapper → global → [cursor_label] → content → main → [sections]</div>
-  <div class="demo-box">
-    <span class="demo-label">Shell</span>
-    <div style="border:2px solid var(--dark);padding:16px;border-radius:4px">
-      <strong>page-wrapper</strong>
-      <div style="border:2px solid var(--blue);padding:12px;margin-top:8px;border-radius:4px">
-        <strong>global</strong> — cursor_label + embed_css
-        <div style="border:2px solid var(--red);padding:10px;margin-top:8px;border-radius:4px">
-          <strong>content → main</strong> — all page sections render here
+  <!-- GRIDS -->
+  <section id="grids" class="panel" style="gap: 24px;">
+    <div>
+      <div class="eyebrow">03 · Grid Architecture</div>
+      <h2>Native CSS Grid Primitives (<code>.grid-12</code>, <code>.grid-10</code>, <code>.grid-4</code>, <code>.grid-404</code>)</h2>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom:10px;">A. 12-Column Statement Split (<code>.section_statement.grid-12</code>)</h3>
+      <div class="grid-12">
+        <div class="bento-cell span-5 is-surface-alt" style="background:var(--colors--surface_alt);">
+          <span class="eyebrow">5 cols · Sticky Heading</span>
+          <strong>Section Headline</strong>
+          <span>Use for case-study chapter titles &amp; long-form intros.</span>
+        </div>
+        <div class="bento-cell span-7" style="background:var(--colors--yellow);">
+          <span class="eyebrow">7 cols · Body / Proof</span>
+          <strong>Narrative &amp; Visual Proof Block</strong>
+          <span>Use for problem framing, research synthesis, and visual mockups.</span>
         </div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- GRIDS -->
-<section class="section" id="grids">
-  <h2 class="section-title">2. Grid System</h2>
-  <p class="section-subtitle">grid-10 (content sections) and grid-12 (project/article layouts)</p>
-  <div class="grid-2">
-    <div class="demo-box"><span class="demo-label">grid-10</span>
-      <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:8px">
-        <div style="background:var(--blue);height:30px;border-radius:3px;opacity:.3" ></div><div style="background:var(--blue);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--blue);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--blue);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--blue);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--blue);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--blue);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--blue);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--blue);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--blue);height:30px;border-radius:3px;opacity:.3"></div>
+    <div>
+      <h3 style="margin-bottom:10px;">B. 10-Column Showcase Row (<code>.grid-10</code> → collapses to 4-col on tablet, 1-col on mobile)</h3>
+      <div class="grid-10">
+        <div class="bento-cell span-4" style="background:var(--colors--blue);"><strong>4 / 10</strong><span>Lead Card</span></div>
+        <div class="bento-cell span-3" style="background:var(--colors--green);"><strong>3 / 10</strong><span>Secondary</span></div>
+        <div class="bento-cell span-3" style="background:var(--colors--pink);"><strong>3 / 10</strong><span>Supporting</span></div>
       </div>
     </div>
-    <div class="demo-box"><span class="demo-label">grid-12</span>
-      <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:8px">
-        <div style="background:var(--green);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--green);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--green);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--green);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--green);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--green);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--green);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--green);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--green);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--green);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--green);height:30px;border-radius:3px;opacity:.3"></div><div style="background:var(--green);height:30px;border-radius:3px;opacity:.3"></div>
+
+    <div>
+      <h3 style="margin-bottom:10px;">C. 4-Column Feature / Stats Grid (<code>.grid-4</code>)</h3>
+      <div class="grid-4">
+        <div class="bento-cell" style="background:var(--colors--surface_alt);"><span class="stat-num">27</span><span>Audited Projects</span></div>
+        <div class="bento-cell" style="background:var(--colors--surface_alt);"><span class="stat-num">9</span><span>Core Pages</span></div>
+        <div class="bento-cell" style="background:var(--colors--surface_alt);"><span class="stat-num">6</span><span>Breakpoints</span></div>
+        <div class="bento-cell" style="background:var(--colors--black); color:var(--colors--white);"><span class="stat-num">16px</span><span>Universal Gutter</span></div>
       </div>
     </div>
-  </div>
-  <div class="flex-row mt-16">
-    <span class="tag-label">is-tablet-4</span><span class="tag-label">is-mobile-4</span><span class="tag-label">hide-mobile</span><span class="tag-label">hide-desktop</span><span class="tag-label">hide-xs</span><span class="tag-label">is-hero-text</span><span class="tag-label">is-project-hero</span>
-  </div>
-</section>
+  </section>
 
-<!-- TYPOGRAPHY -->
-<section class="section" id="typography">
-  <h2 class="section-title">3. Typography Scale</h2>
-  <p class="section-subtitle">4 heading sizes + 3 body sizes. Font: Inter (Webflow default)</p>
-  <div class="demo-box"><span class="demo-label">heading-xlarge</span><p class="heading-xlarge">Catchy title goes here*</p></div>
-  <div class="demo-box"><span class="demo-label">heading-main</span><p class="heading-main">Experience is everything</p></div>
-  <div class="demo-box"><span class="demo-label">heading-medium</span><p class="heading-medium">Engaging interactive learning</p></div>
-  <div class="demo-box"><span class="demo-label">heading-small</span><p class="heading-small">Our Roles · Client · Description</p></div>
-  <div class="spacer"></div>
-  <div class="demo-box"><span class="demo-label">body-x-large</span><p class="body-x-large">We create user-friendly solutions guided by accessibility and performance.</p></div>
-  <div class="demo-box"><span class="demo-label">body-large</span><p class="body-large">We craft brands, interfaces, and experiences that people love</p></div>
-  <div class="demo-box"><span class="demo-label">body-small</span><p class="body-small">UX/UI Design · Web Accessibility · Global design system</p></div>
-</section>
-
-<!-- COLORS -->
-<section class="section" id="colors">
-  <h2 class="section-title">4. Color System</h2>
-  <p class="section-subtitle">Surface + 6 accent colors. Breakbar mega cycles all 6 in sequence.</p>
-  <div class="color-grid">
-    <div class="color-swatch" style="background:var(--red)">Red<br>#e63946</div>
-    <div class="color-swatch" style="background:var(--yellow)">Yellow<br>#f4a261</div>
-    <div class="color-swatch" style="background:var(--green)">Green<br>#2a9d8f</div>
-    <div class="color-swatch" style="background:var(--blue)">Blue<br>#457b9d</div>
-    <div class="color-swatch" style="background:var(--pink)">Pink<br>#e76f8b</div>
-    <div class="color-swatch" style="background:var(--purple)">Purple<br>#7b2d8e</div>
-  </div>
-  <div class="demo-box"><span class="demo-label">Surface</span><div style="background:var(--surface);padding:16px;border-radius:8px;border:1px solid rgba(0,0,0,.1)"><code>--colors--surface: rgba(204, 211, 218, 1)</code></div></div>
-</section>
-
-<!-- PANELS -->
-<section class="section" id="panels">
-  <h2 class="section-title">5. Panel System</h2>
-  <p class="section-subtitle">The atomic building block. Every layout element is a panel.</p>
-  <div class="flex-row">
-    <span class="tag-label">.panel</span><span class="tag-label">.panel.space-between</span><span class="tag-label">.panel.is-hero-img</span><span class="tag-label">.panel.is-min-width-0</span><span class="tag-label">.panel.is-growing</span><span class="tag-label">.panel_content</span><span class="tag-label">.panel_content.bottom-left</span><span class="tag-label">.panel_content.top-right</span><span class="tag-label">.panel_content.space-xxxl</span><span class="tag-label">.panel_content.space-xxl</span><span class="tag-label">.panel_content.has-clip</span><span class="tag-label">.panel_content.is-article-title</span><span class="tag-label">.panel_content.is-heading</span><span class="tag-label">.panel_content.clip</span>
-  </div>
-</section>
-
-<!-- BADGES -->
-<section class="section" id="badges">
-  <h2 class="section-title">6. Badge Component</h2>
-  <p class="section-subtitle">Dark pill with icon + label. Used to introduce every section.</p>
-  <div class="flex-row">
-    <div class="badge"><div class="badge-icon"></div>What we do</div>
-    <div class="badge"><div class="badge-icon"></div>Our work</div>
-    <div class="badge"><div class="badge-icon"></div>Who we are</div>
-    <div class="badge"><div class="badge-icon"></div>Our friends</div>
-    <div class="badge"><div class="badge-icon"></div>From our desk</div>
-    <div class="badge"><div class="badge-icon"></div>The mission</div>
-    <div class="badge"><div class="badge-icon"></div>UX Design</div>
-    <div class="badge"><div class="badge-icon"></div>Visual Design</div>
-    <div class="badge"><div class="badge-icon"></div>Development</div>
-    <div class="badge"><div class="badge-icon"></div>Accessibility</div>
-    <div class="badge"><div class="badge-icon"></div>Analysis</div>
-    <div class="badge"><div class="badge-icon"></div>User experience</div>
-    <div class="badge"><div class="badge-icon"></div>Design</div>
-    <div class="badge"><div class="badge-icon"></div>Iteration</div>
-    <div class="badge"><div class="badge-icon"></div>Intro</div>
-    <div class="badge"><div class="badge-icon"></div>Foundation</div>
-    <div class="badge"><div class="badge-icon"></div>Web</div>
-    <div class="badge"><div class="badge-icon"></div>Challenges</div>
-    <div class="badge"><div class="badge-icon"></div>Behind the scenes</div>
-    <div class="badge"><div class="badge-icon"></div>Audience Builder</div>
-    <div class="badge"><div class="badge-icon"></div>Segment Creator</div>
-    <div class="badge"><div class="badge-icon"></div>Onboarding</div>
-    <div class="badge"><div class="badge-icon"></div>Conclusion</div>
-    <div class="badge"><div class="badge-icon"></div>Let's connect!</div>
-  </div>
-</section>
-
-<!-- BUTTONS -->
-<section class="section" id="buttons">
-  <h2 class="section-title">7. Button System</h2>
-  <p class="section-subtitle">Rolling hover: icon + text that slides vertically on hover</p>
-  <div class="flex-row">
-    <a href="#" class="button"><div class="button-icon"></div>Discover our process</a>
-    <a href="#" class="button"><div class="button-icon"></div>visit live site</a>
-    <a href="#" class="button"><div class="button-icon"></div>Contact us</a>
-    <a href="#" class="button"><div class="button-icon"></div>Send message</a>
-  </div>
-  <div class="spacer"></div>
-  <div class="flex-row">
-    <a href="#" class="button button-light"><div class="button-icon"></div>see all projects</a>
-    <a href="#" class="button button-light"><div class="button-icon"></div>see case study</a>
-    <a href="#" class="button button-light"><div class="button-icon"></div>See all articles</a>
-  </div>
-</section>
-
-<!-- BREAKBARS -->
-<section class="section" id="breakbars">
-  <h2 class="section-title">8. Breakbar / Marquee System</h2>
-  <p class="section-subtitle">Infinite scrolling text dividers — the site's signature element</p>
-  <h3 class="heading-medium mb-16">Standard Breakbar (italic text + icon)</h3>
-  <div class="breakbar"><div class="marquee-track"><span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span><span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span><span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span><span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span><span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span><span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span></div></div>
-  <h3 class="heading-medium mt-16 mb-16">Fun Fact Breakbars (humorous, per-page)</h3>
-  <div class="breakbar"><div class="marquee-track" style="animation-duration:25s"><span class="marquee-item">◆ <em>News from the Office: Diego left his credit card on the desk—free donuts for everybody!</em></span><span class="marquee-item">◆ <em>News from the Office: Diego left his credit card on the desk—free donuts for everybody!</em></span><span class="marquee-item">◆ <em>News from the Office: Diego left his credit card on the desk—free donuts for everybody!</em></span><span class="marquee-item">◆ <em>News from the Office: Diego left his credit card on the desk—free donuts for everybody!</em></span></div></div>
-  <div class="breakbar" style="margin-top:4px"><div class="marquee-track" style="animation-duration:22s"><span class="marquee-item">◆ <em>Is hot lava considered land or water?</em></span><span class="marquee-item">◆ <em>Is hot lava considered land or water?</em></span><span class="marquee-item">◆ <em>Is hot lava considered land or water?</em></span><span class="marquee-item">◆ <em>Is hot lava considered land or water?</em></span></div></div>
-  <h3 class="heading-medium mt-16 mb-16">Mega "See Our Work" Breakbar (links to /projects)</h3>
-  <div class="breakbar-mega"><div class="marquee-track"><span class="breakbar-mega-item">SEE OUR WORK <span class="marquee-dot" style="background:var(--red)"></span></span><span class="breakbar-mega-item">SEE OUR WORK <span class="marquee-dot" style="background:var(--yellow)"></span></span><span class="breakbar-mega-item">SEE OUR WORK <span class="marquee-dot" style="background:var(--green)"></span></span><span class="breakbar-mega-item">SEE OUR WORK <span class="marquee-dot" style="background:var(--blue)"></span></span><span class="breakbar-mega-item">SEE OUR WORK <span class="marquee-dot" style="background:var(--pink)"></span></span><span class="breakbar-mega-item">SEE OUR WORK <span class="marquee-dot" style="background:var(--purple)"></span></span><span class="breakbar-mega-item">SEE OUR WORK <span class="marquee-dot" style="background:var(--red)"></span></span><span class="breakbar-mega-item">SEE OUR WORK <span class="marquee-dot" style="background:var(--yellow)"></span></span><span class="breakbar-mega-item">SEE OUR WORK <span class="marquee-dot" style="background:var(--green)"></span></span><span class="breakbar-mega-item">SEE OUR WORK <span class="marquee-dot" style="background:var(--blue)"></span></span><span class="breakbar-mega-item">SEE OUR WORK <span class="marquee-dot" style="background:var(--pink)"></span></span><span class="breakbar-mega-item">SEE OUR WORK <span class="marquee-dot" style="background:var(--purple)"></span></span></div></div>
-  <h3 class="heading-medium mt-16 mb-16">Location Cards Marquee (live clocks)</h3>
-  <div class="grid-4">
-    <div class="location-card"><div class="location-time">17:53</div><div class="location-city">Denver, CO</div><div class="location-comment">Coffee brewed, ideas stewing!</div></div>
-    <div class="location-card"><div class="location-time">01:53</div><div class="location-city">Stockholm</div><div class="location-comment">Kanelbullar and code.</div></div>
-    <div class="location-card"><div class="location-time">00:53</div><div class="location-city">Reykjavík</div><div class="location-comment">Dark and quiet.</div></div>
-    <div class="location-card"><div class="location-time">01:53</div><div class="location-city">Granada</div><div class="location-comment">Tortilla española!</div></div>
-  </div>
-</section>
-
-<!-- CARDS -->
-<section class="section" id="cards">
-  <h2 class="section-title">9. Card Systems</h2>
-  <p class="section-subtitle">Article cards (color+pattern combos), quote blocks, stat panels, drop area easter egg</p>
-  <h3 class="heading-medium mb-16">Article Cards — All Color + Pattern Combinations</h3>
-  <div class="grid-4 mb-16">
-    <a href="#" class="card"><div class="card-thumbnail default"><div class="pattern-checkered" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">🧊</span></div><div class="card-text"><div class="card-title">Does online accessibility matter?</div></div></a>
-    <a href="#" class="card"><div class="card-thumbnail red"><div class="pattern-stripes" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">💀</span></div><div class="card-text"><div class="card-title">Is UX a Matter of Life and Death?</div></div></a>
-    <a href="#" class="card"><div class="card-thumbnail green"><div class="pattern-checkered" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">🚦</span></div><div class="card-text"><div class="card-title">Why you shouldn't skip 'Skip navigation'</div></div></a>
-    <a href="#" class="card"><div class="card-thumbnail yellow"><div class="pattern-spiral" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">👁️</span></div><div class="card-text"><div class="card-title">What does our eye scanner do?</div></div></a>
-  </div>
-  <div class="grid-4 mb-16">
-    <a href="#" class="card"><div class="card-thumbnail pink"><div class="pattern-checkered" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">🤖</span></div><div class="card-text"><div class="card-title">Chatbots in wrong jobs</div></div></a>
-    <a href="#" class="card"><div class="card-thumbnail blue"><div class="pattern-checkered" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">❓</span></div><div class="card-text"><div class="card-title">What is UX and what does it mean?</div></div></a>
-    <a href="#" class="card"><div class="card-thumbnail yellow"><div class="pattern-stripes" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">📺</span></div><div class="card-text"><div class="card-title">Behind the scenes of Vörður design system</div></div></a>
-    <a href="#" class="card"><div class="card-thumbnail red"><div class="pattern-wavy" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">😮</span></div><div class="card-text"><div class="card-title">Words used by only web designers</div></div></a>
-  </div>
-  <h3 class="heading-medium mb-16">Quote Block</h3>
-  <div class="quote-block"><div class="quote-symbol">"</div><div class="quote-text">Jökulá played a pivotal role in developing a new web design system for the University of Iceland…</div><div class="quote-author">The University of Iceland Web Team</div></div>
-  <h3 class="heading-medium mt-16 mb-16">Stat Panels</h3>
-  <div class="grid-3"><div class="stat-panel"><div class="stat-number">83</div><div class="stat-label">Figma pages created</div></div><div class="stat-panel"><div class="stat-number">3k</div><div class="stat-label">Figma elements</div></div><div class="stat-panel"><div class="stat-number">1041</div><div class="stat-label">Comments resolved</div></div></div>
-  <h3 class="heading-medium mt-16 mb-16">Drop Area Easter Egg</h3>
-  <div class="panel" style="padding:32px;text-align:center;border:2px dashed rgba(0,0,0,.2)"><p style="font-weight:600">Drop your logo here</p><p class="body-small">We reserved this spot for you</p></div>
-</section>
-
-<!-- PATTERNS -->
-<section class="section" id="patterns">
-  <h2 class="section-title">10. Pattern / Texture System</h2>
-  <p class="section-subtitle">Background patterns for cards, panels, service sections</p>
-  <div class="grid-4 mb-16">
-    <div><div style="aspect-ratio:1;border-radius:8px" class="pattern-checkered"></div><p class="body-small mt-16 text-center">checkered-minimizing</p></div>
-    <div><div style="aspect-ratio:1;border-radius:8px" class="pattern-spiral"></div><p class="body-small mt-16 text-center">boxy-spiral</p></div>
-    <div><div style="aspect-ratio:1;border-radius:8px" class="pattern-stripes"></div><p class="body-small mt-16 text-center">spiral-stripes</p></div>
-    <div><div style="aspect-ratio:1;border-radius:8px" class="pattern-wavy"></div><p class="body-small mt-16 text-center">wavy</p></div>
-  </div>
-  <h3 class="heading-medium mb-16">Service Section Patterns (color + pattern + icons)</h3>
-  <div class="grid-4">
-    <div class="service-pattern" style="background:var(--pink);border-radius:8px"><div class="pattern-wavy" style="position:absolute;inset:0;opacity:.3;border-radius:8px"></div>🧠</div>
-    <div class="service-pattern" style="background:var(--yellow);border-radius:8px"><div class="pattern-stripes" style="position:absolute;inset:0;opacity:.3;border-radius:8px"></div>♟️</div>
-    <div class="service-pattern" style="background:var(--green);border-radius:8px"><div class="pattern-stripes" style="position:absolute;inset:0;opacity:.3;border-radius:8px"></div>🖌️</div>
-    <div class="service-pattern" style="background:var(--red);border-radius:8px"><div class="pattern-wavy" style="position:absolute;inset:0;opacity:.3;border-radius:8px"></div>🖐️</div>
-  </div>
-</section>
-
-<!-- HOMEPAGE -->
-<section class="section" id="homepage">
-  <h2 class="section-title">11. Homepage Layout</h2>
-  <p class="section-subtitle">Visual Showcase — Hero → Services → Projects → About → Clients → Articles</p>
-  <div class="demo-box"><span class="demo-label">Hero</span>
-    <div class="panel"><div class="panel-content space-xxxl" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px"><h1 class="heading-xlarge">Catchy title goes here*</h1><p class="body-large right-aligned">We craft brands, interfaces, and<br>experiences that people love</p></div></div>
-    <div class="breakbar" style="margin-top:4px"><div class="marquee-track"><span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span><span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span><span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span><span class="marquee-item">◆ <em>Probably the hardest part about design...</em></span></div></div>
-  </div>
-  <div class="demo-box"><span class="demo-label">Services Bento</span>
-    <div class="panel"><div class="panel-content space-xxl"><div class="badge"><div class="badge-icon"></div>What we do</div><p class="body-x-large">We create user-friendly solutions guided by accessibility and performance.</p><div class="spacer-lg"></div><div class="flex-row" style="font-size:2.5rem">🍔 🍺 🕶️ 📺 🖐️</div></div></div>
-    <div class="grid-3" style="margin-top:4px">
-      <div class="panel"><div class="panel-content" style="display:flex;align-items:flex-end;height:100%"><p class="heading-main">Experience is everything</p></div></div>
-      <div class="panel"><div class="pattern-checkered" style="background:var(--red);height:100%;min-height:180px;border-radius:4px"></div></div>
-      <div class="panel"><div class="panel-content"><p class="right-aligned"><strong>And everything is an experience.</strong><br><br>That's why we focus on creating good experiences.</p><div class="spacer"></div><a href="#" class="button"><div class="button-icon"></div>Discover our process</a></div></div>
+  <!-- BENTO POSSIBILITIES -->
+  <section id="bento" class="panel" style="gap: 24px;">
+    <div>
+      <div class="eyebrow">04 · Bento Compositions (Extracted from / &amp; /about-us)</div>
+      <h2>Reusable Bento &amp; Visual Showcase Layouts</h2>
+      <p class="lead" style="margin-top:8px;">High-leverage combinations ready for homepages, about pages, service hubs, and visual case studies.</p>
     </div>
-  </div>
-  <div class="demo-box"><span class="demo-label">Projects Masonry</span>
-    <div class="panel"><div class="panel-content space-xxxl"><div class="badge"><div class="badge-icon"></div>Our work</div><p class="body-x-large">Some of our favorite projects</p></div></div>
-    <div class="grid-4" style="margin-top:4px">
-      <div class="panel" style="aspect-ratio:4/3;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:white;font-weight:600">HÍ Website</div>
-      <div class="panel" style="aspect-ratio:3/4;background:linear-gradient(135deg,#f093fb,#f5576c);display:flex;align-items:center;justify-content:center;color:white;font-weight:600">Volcano Express</div>
-      <div class="panel" style="aspect-ratio:1/1;background:linear-gradient(135deg,#4facfe,#00f2fe);display:flex;align-items:center;justify-content:center;color:white;font-weight:600">Fuglar</div>
-      <div class="panel" style="aspect-ratio:4/5;background:linear-gradient(135deg,#43e97b,#38f9d7);display:flex;align-items:center;justify-content:center;color:white;font-weight:600">Asembla</div>
-    </div>
-  </div>
-  <div class="demo-box"><span class="demo-label">About (Figma Sim) + Clients + Mega Breakbar + Articles</span>
-    <p class="body-large">→ Figma toolbar with staff strip (12 color-coded avatars)<br>→ Animated cursors on canvas with names<br>→ Location cards marquee (4 cities)<br>→ Client logo grid (12 + drop area)<br>→ "SEE OUR WORK" mega breakbar<br>→ Article teaser (badge + brain image + 2 cards + button)</p>
-  </div>
-</section>
 
-<!-- PROJECTS PAGE -->
-<section class="section" id="projects">
-  <h2 class="section-title">12. Projects Index</h2>
-  <p class="section-subtitle">Visual Showcase — Macy.js masonry, 2 columns, staggered heights</p>
-  <div class="panel mb-16"><div class="panel-content"><p class="body-x-large">We create disruptive brandings, problem-solving websites, and some sleek apps for the world's biggest brands.</p></div></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
-    <div style="display:flex;flex-direction:column;gap:4px">
-      <div class="panel" style="aspect-ratio:4/3;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:white;font-weight:600">Tjónamál</div>
-      <div class="panel" style="aspect-ratio:3/4;background:linear-gradient(135deg,#f093fb,#f5576c);display:flex;align-items:center;justify-content:center;color:white;font-weight:600">Volcano Express</div>
-      <div class="panel" style="aspect-ratio:1/1;background:linear-gradient(135deg,#4facfe,#00f2fe);display:flex;align-items:center;justify-content:center;color:white;font-weight:600">Asembla</div>
-      <div class="panel" style="aspect-ratio:4/5;background:linear-gradient(135deg,#43e97b,#38f9d7);display:flex;align-items:center;justify-content:center;color:white;font-weight:600">National Hospital</div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:4px">
-      <div class="panel" style="aspect-ratio:1/1;background:linear-gradient(135deg,#89f7fe,#66a6ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:600">HÍ Website</div>
-      <div class="panel" style="aspect-ratio:4/3;background:linear-gradient(135deg,#fddb92,#d1fdff);display:flex;align-items:center;justify-content:center;color:var(--dark);font-weight:600">Viska</div>
-      <div class="panel" style="aspect-ratio:3/4;background:linear-gradient(135deg,#c471f5,#fa71cd);display:flex;align-items:center;justify-content:center;color:white;font-weight:600">SVEF</div>
-      <div class="panel" style="aspect-ratio:1/1;background:linear-gradient(135deg,#48c6ef,#6f86d6);display:flex;align-items:center;justify-content:center;color:white;font-weight:600">Björninn</div>
-    </div>
-  </div>
-</section>
+    <div class="grid-12">
+      <div class="bento-cell span-6 row-2 tall" style="background:var(--colors--black); color:var(--colors--white);">
+        <span class="badge is-dark">Hero Feature · 6×2</span>
+        <div>
+          <h3>Primary Brand / Visual Story</h3>
+          <p style="opacity:.78; margin-top:8px;">Full-bleed image or looping product video panel. Ideal for homepage hero or flagship work.</p>
+        </div>
+      </div>
+      <div class="bento-cell span-3" style="background:var(--colors--purple);">
+        <span class="eyebrow">3×1 · Metric</span>
+        <strong class="stat-num">+42%</strong>
+        <span>Conversion lift example</span>
+      </div>
+      <div class="bento-cell span-3" style="background:var(--colors--green);">
+        <span class="eyebrow">3×1 · Discipline</span>
+        <strong>UX &amp; Design Systems</strong>
+        <span>Token-driven components</span>
+      </div>
+      <div class="bento-cell span-6" style="background:var(--colors--yellow);">
+        <span class="eyebrow">6×1 · Quote / Positioning</span>
+        <h3>"Clarity, accessibility, and craft — never bolted on at the end."</h3>
+      </div>
 
-<!-- CASE STUDY: BRAND (Sólar) -->
-<section class="section" id="casestudy-brand">
-  <h2 class="section-title">13. Case Study: Brand (Sólar)</h2>
-  <p class="section-subtitle">Brand-focused — Story → Branding → Web. No quotes, no stats. Visual identity emphasis.</p>
-  <div class="demo-box"><span class="demo-label">Hero + Meta</span>
-    <div class="panel" style="background:linear-gradient(135deg,#1a1a2e,#16213e);min-height:200px;display:flex;align-items:center;justify-content:center;color:white"><p style="opacity:.5">[Full-bleed hero — 1873×99471 scroll]</p></div>
-    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:4px;margin-top:4px">
-      <div class="panel"><div class="panel-content"><h1 class="heading-main" style="font-size:2rem">A Bright Future in Cleaning</h1></div></div>
-      <div class="panel"><div class="panel-content"><p class="heading-small">Our Roles</p><div class="spacer"></div><p class="body-small">Branding<br>Web design<br>Development</p></div></div>
-      <div class="panel"><div class="panel-content"><p class="heading-small">Client</p><div class="spacer"></div><p class="body-small">Sólar</p></div></div>
-    </div>
-  </div>
-  <div class="demo-box"><span class="demo-label">Mission + Gallery</span>
-    <div class="panel"><div class="panel-content space-xxl"><div class="badge"><div class="badge-icon"></div>The mission</div><div class="body-x-large">Modernize Sólar's identity to be both professional and approachable, positioning them as a trusted cleaning partner.</div></div></div>
-    <div class="grid-3" style="margin-top:4px"><div class="panel" style="aspect-ratio:16/10;background:#ddd;display:flex;align-items:center;justify-content:center">📸</div><div class="panel" style="aspect-ratio:16/10;background:#ccc;display:flex;align-items:center;justify-content:center">📸</div><div class="panel" style="aspect-ratio:16/10;background:#bbb;display:flex;align-items:center;justify-content:center">📸</div></div>
-  </div>
-  <div class="demo-box"><span class="demo-label">Statements (3 — simpler than full CS)</span>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:4px">
-      <div class="panel"><div class="panel-content"><div class="badge"><div class="badge-icon"></div>Intro</div><div class="spacer"></div><h2 class="heading-medium">The story</h2><p style="margin-top:10px" class="body-large">In 2002, Einar Ólafsson began the journey...</p></div></div>
-      <div class="panel" style="background:#ddd;display:flex;align-items:center;justify-content:center">📸 Images (3)</div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:4px">
-      <div class="panel"><div class="panel-content"><div class="badge"><div class="badge-icon"></div>Foundation</div><div class="spacer"></div><h2 class="heading-medium">Branding</h2><p style="margin-top:10px" class="body-large">Human-centered photography that dignifies staff members...</p></div></div>
-      <div class="panel" style="background:#ddd;display:flex;align-items:center;justify-content:center">📸 Images (2)</div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
-      <div class="panel"><div class="panel-content"><div class="badge"><div class="badge-icon"></div>Web</div><div class="spacer"></div><h2 class="heading-medium">Digital identity</h2><p style="margin-top:10px" class="body-large">Professional, modern and cleanly structured...</p></div></div>
-      <div class="panel" style="background:#ddd;display:flex;align-items:center;justify-content:center">📸 Images (3)</div>
-    </div>
-  </div>
-  <div class="demo-box"><span class="demo-label">Next Project (no quotes, no stats)</span>
-    <div class="grid-4"><div class="panel"><div class="panel-content"><h2 class="heading-main">Next project</h2></div></div><div class="panel"><div class="panel-content" style="display:flex;align-items:center"><a href="#" class="button button-light"><div class="button-icon"></div>see all projects</a></div></div><div class="panel" style="aspect-ratio:4/3;background:linear-gradient(135deg,#2d3436,#636e72);display:flex;align-items:center;justify-content:center;color:white">📸</div><div class="panel" style="aspect-ratio:4/3;background:linear-gradient(135deg,#0c0c0c,#434343);display:flex;align-items:center;justify-content:center;color:white">📸</div></div>
-  </div>
-</section>
-
-<!-- CASE STUDY: UX/ENTERPRISE (Walmart) -->
-<section class="section" id="casestudy-ux">
-  <h2 class="section-title">14. Case Study: UX/Enterprise (Walmart)</h2>
-  <p class="section-subtitle">Product-focused — Feature statements. No quotes, empty stats. UX decisions emphasis.</p>
-  <div class="demo-box"><span class="demo-label">Hero + Meta</span>
-    <div class="panel"><div class="panel-content"><h1 class="heading-main" style="font-size:2rem">Comprehensive Advertising Ecosystem</h1><p class="body-small mt-16">In partnership with Big Bad Goose, we designed a unified advertising ecosystem for Walmart.</p></div></div>
-  </div>
-  <div class="demo-box"><span class="demo-label">Feature Statements (3)</span>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:4px">
-      <div class="panel"><div class="panel-content"><div class="badge"><div class="badge-icon"></div>Audience Builder</div><div class="spacer"></div><h2 class="heading-medium">Making Audience Creation Effortless</h2><p style="margin-top:10px">Iterative prototyping and research guided the development...</p></div></div>
-      <div class="panel" style="background:#ddd;display:flex;align-items:center;justify-content:center">📸 (2 images)</div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:4px">
-      <div class="panel"><div class="panel-content"><div class="badge"><div class="badge-icon"></div>Segment Creator</div><div class="spacer"></div><h2 class="heading-medium">Intuitive Tools for Smarter Segmentation</h2><p style="margin-top:10px">Drag-and-drop functionality and customizable filters...</p></div></div>
-      <div class="panel" style="background:#ddd;display:flex;align-items:center;justify-content:center">📸 (2 images)</div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
-      <div class="panel"><div class="panel-content"><div class="badge"><div class="badge-icon"></div>Onboarding</div><div class="spacer"></div><h2 class="heading-medium">Removing Barriers for New Users</h2><p style="margin-top:10px">Guided Cold Start experience. Complex tasks broken into clear steps...</p></div></div>
-      <div class="panel" style="background:#ddd;display:flex;align-items:center;justify-content:center">📸 (2 images)</div>
-    </div>
-  </div>
-</section>
-
-<!-- CASE STUDY: FULL (HÍ) -->
-<section class="section" id="casestudy-full">
-  <h2 class="section-title">15. Case Study: Full (HÍ)</h2>
-  <p class="section-subtitle">Most comprehensive — 5 statements + 2 quotes + stats. Maximum depth.</p>
-  <div class="demo-box"><span class="demo-label">Statements (5) + Quotes (2) + Stats</span>
-    <p class="body-large"><strong>Statements:</strong> UX Design → Visual Design → Development → Accessibility → Conclusion</p>
-    <div class="spacer"></div>
-    <p class="body-large"><strong>Quotes:</strong> 2 testimonial blocks from client</p>
-    <div class="spacer"></div>
-    <div class="grid-3"><div class="stat-panel"><div class="stat-number">83</div><div class="stat-label">Figma pages</div></div><div class="stat-panel"><div class="stat-number">3k</div><div class="stat-label">Elements</div></div><div class="stat-panel"><div class="stat-number">1041</div><div class="stat-label">Comments</div></div></div>
-  </div>
-</section>
-
-<!-- CASE STUDY: INTERACTIVE (Volcano Express) -->
-<section class="section" id="casestudy-interactive">
-  <h2 class="section-title">16. Case Study: Interactive (Volcano Express)</h2>
-  <p class="section-subtitle">Has VIDEO embeds in statement sections. Motion/interactivity emphasis.</p>
-  <div class="demo-box"><span class="demo-label">Statements with Video Slots</span>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:4px">
-      <div class="panel"><div class="panel-content"><div class="badge"><div class="badge-icon"></div>Challenges</div><div class="spacer"></div><h2 class="heading-medium">Design for the masses</h2><p style="margin-top:10px">Accessibility was a key focus...</p></div></div>
-      <div style="display:flex;flex-direction:column;gap:4px">
-        <div class="panel" style="background:#ddd;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center">📸</div>
-        <div class="video-slot">▶ Video</div>
-        <div class="panel" style="background:#ddd;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center">📸</div>
+      <div class="bento-cell span-4" style="background:var(--colors--red);">
+        <span class="eyebrow">4×1 · Culture / About</span>
+        <strong>Team Snapshot</strong>
+        <span>Portrait + role badge</span>
+      </div>
+      <div class="bento-cell span-4" style="background:var(--colors--surface_alt);">
+        <span class="eyebrow">4×1 · Editorial</span>
+        <strong>Latest Insight Card</strong>
+        <span>Date pill + bold headline</span>
+      </div>
+      <div class="bento-cell span-4" style="background:var(--colors--blue);">
+        <span class="eyebrow">4×1 · Action</span>
+        <strong>Start a Project →</strong>
+        <span>Direct CTA tile</span>
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
-      <div class="panel"><div class="panel-content"><div class="badge"><div class="badge-icon"></div>Development</div><div class="spacer"></div><h2 class="heading-medium">Make it alive</h2><p style="margin-top:10px">Dynamic animations, custom-developed interactive elements...</p></div></div>
-      <div style="display:flex;flex-direction:column;gap:4px">
-        <div class="video-slot">▶ Video</div>
-        <div class="panel" style="background:#ddd;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center">📸</div>
+  </section>
+
+  <!-- SEQUENCES -->
+  <section id="sequences" class="panel" style="gap: 20px;">
+    <div>
+      <div class="eyebrow">05 · Recurring Section Sequences</div>
+      <h2>Proven Page-Level Rhythm Patterns</h2>
+    </div>
+    <div class="grid-3">
+      <div class="bento-cell" style="background:var(--colors--surface_alt); gap:10px;">
+        <span class="badge">Homepage / Flagship</span>
+        <p>1. Split Hero Panel → 2. Black Breakbar → 3. <code>space-xxxl</code> Intro → 4. Services Bento → 5. Work Marquee → 6. Case Study Cards → 7. Culture / Team Strip → 8. Footer Panel</p>
+      </div>
+      <div class="bento-cell" style="background:var(--colors--surface_alt); gap:10px;">
+        <span class="badge">About Us / Narrative</span>
+        <p>1. Minimal Hero (<code>section_min-hero</code>) → 2. Full-Width Visual → 3. 12-Col Manifesto → 4. Team Bento Grid → 5. Breakbar Values → 6. CTA Panel</p>
+      </div>
+      <div class="bento-cell" style="background:var(--colors--surface_alt); gap:10px;">
+        <span class="badge">Case Study / Proof</span>
+        <p>1. Project Hero + Badges → 2. 3–5× <code>section_statement.grid-12</code> → 3. Full-Bleed Visuals → 4. <code>section_stats</code> → 5. <code>section_next-project.grid-12</code></p>
       </div>
     </div>
-  </div>
-  <div class="demo-box"><span class="demo-label">Stats (different from HÍ)</span>
-    <div class="grid-3"><div class="stat-panel"><div class="stat-number">971</div><div class="stat-label">Lines of custom code</div></div><div class="stat-panel"><div class="stat-number">245</div><div class="stat-label">Comments in Figma</div></div><div class="stat-panel"><div class="stat-number">34</div><div class="stat-label">Total new grey hairs</div></div></div>
-  </div>
-</section>
+  </section>
 
-<!-- SERVICES -->
-<section class="section" id="services">
-  <h2 class="section-title">17. Services Page</h2>
-  <p class="section-subtitle">Content/Sales — Min-hero → 4 service rows → CTA</p>
-  <div class="demo-box"><span class="demo-label">Service Rows (pattern | content | tags)</span>
-    <div class="service-row"><div class="service-pattern" style="background:var(--pink);border-radius:4px 0 0 4px"><div class="pattern-wavy" style="position:absolute;inset:0;opacity:.3"></div>🧠🧠🧠</div><div class="service-content"><div class="badge"><div class="badge-icon"></div>Analysis</div><p>Our experts study projects to analyze challenges, opportunities, target audiences.</p></div><div class="service-tags"><div class="service-tag">Workshops</div><div class="service-tag">Design sprints</div><div class="service-tag">Digital strategy</div><div class="service-tag">Analysis</div></div></div>
-    <div class="service-row" style="margin-top:4px"><div class="service-pattern" style="background:var(--yellow);border-radius:4px 0 0 4px"><div class="pattern-stripes" style="position:absolute;inset:0;opacity:.3"></div>♟️♟️♟️♟️</div><div class="service-content"><div class="badge"><div class="badge-icon"></div>User experience</div><p>The user's experience shapes their long-term opinion of the company.</p></div><div class="service-tags"><div class="service-tag">User testing</div><div class="service-tag">User flow</div><div class="service-tag">Wireframe</div><div class="service-tag">Information architecture</div></div></div>
-    <div class="service-row" style="margin-top:4px"><div class="service-pattern" style="background:var(--green);border-radius:4px 0 0 4px"><div class="pattern-stripes" style="position:absolute;inset:0;opacity:.3"></div>🖌️🖌️🖌️</div><div class="service-content"><div class="badge"><div class="badge-icon"></div>Design</div><p>Everything we make will act as your brand ambassador.</p></div><div class="service-tags"><div class="service-tag">Interface design</div><div class="service-tag">Design branding</div><div class="service-tag">Design system</div><div class="service-tag">Creative direction</div></div></div>
-    <div class="service-row" style="margin-top:4px"><div class="service-pattern" style="background:var(--red);border-radius:4px 0 0 4px"><div class="pattern-wavy" style="position:absolute;inset:0;opacity:.3"></div>🖐️🖐️🖐️🖐️</div><div class="service-content"><div class="badge"><div class="badge-icon"></div>Iteration</div><p>Our job isn't done until it's done.</p></div><div class="service-tags"><div class="service-tag">User tests</div><div class="service-tag">Optimization</div><div class="service-tag">UX audits</div><div class="service-tag">Accessibility analysis</div></div></div>
-  </div>
-  <div class="demo-box"><span class="demo-label">CTA Section</span>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px">
-      <div class="panel"><div class="panel-content"><h2 class="heading-main">Together, we can achieve great things.</h2></div></div>
-      <div class="panel" style="background:#eee;display:flex;align-items:center;justify-content:center;font-size:3rem">✉️</div>
-      <div class="panel"><div class="panel-content" style="display:flex;align-items:center"><p>Let's have coffee.<br>It's on us!</p></div></div>
-      <div class="panel"><div class="panel-content" style="display:flex;align-items:center;justify-content:center"><a href="#" class="button"><div class="button-icon"></div>Contact us</a></div></div>
+  <!-- RESPONSIVE & SCROLL -->
+  <section id="responsive" class="panel is-dark" style="gap: 20px;">
+    <div>
+      <div class="eyebrow">06 · Responsive Breakpoints &amp; Scroll Behavior</div>
+      <h2>Live Media Queries &amp; Motion Rules</h2>
     </div>
-  </div>
-</section>
-
-<!-- ARTICLES -->
-<section class="section" id="articles">
-  <h2 class="section-title">18. Articles Listing</h2>
-  <p class="section-subtitle">Blog — Hero article + grid of cards</p>
-  <div class="demo-box"><span class="demo-label">Hero Article</span>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;min-height:300px">
-      <div class="panel" style="background:var(--red);display:flex;align-items:center;justify-content:center"><div class="pattern-checkered" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:4px"><span style="font-size:3rem">💀</span></div></div>
-      <div class="panel"><div class="panel-content" style="display:flex;align-items:flex-end;height:100%"><h2 class="heading-medium">Is User Experience a Matter of Life and Death?</h2></div></div>
-      <div class="panel"><div class="panel-content" style="display:flex;align-items:center;justify-content:center;height:100%"><span class="tag-label" style="font-size:.9rem;padding:8px 16px">Read It</span></div></div>
-    </div>
-  </div>
-  <div class="demo-box"><span class="demo-label">Article Grid (10 cards, all combos)</span>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px">
-      <a href="#" class="card"><div class="card-thumbnail green"><div class="pattern-checkered" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">🚦</span></div><div class="card-text"><div class="card-title">Why you shouldn't skip 'Skip navigation'</div></div></a>
-      <a href="#" class="card"><div class="card-thumbnail yellow"><div class="pattern-spiral" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">👁️</span></div><div class="card-text"><div class="card-title">What does our eye scanner do?</div></div></a>
-      <a href="#" class="card"><div class="card-thumbnail default"><div class="pattern-checkered" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">🧊</span></div><div class="card-text"><div class="card-title">Does online accessibility matter?</div></div></a>
-      <a href="#" class="card"><div class="card-thumbnail green"><div class="pattern-checkered" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">📱</span></div><div class="card-text"><div class="card-title">In defense of whitespace</div></div></a>
-      <a href="#" class="card"><div class="card-thumbnail pink"><div class="pattern-checkered" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">🤖</span></div><div class="card-text"><div class="card-title">Chatbots in wrong jobs</div></div></a>
-      <a href="#" class="card"><div class="card-thumbnail yellow"><div class="pattern-checkered" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">🔟</span></div><div class="card-text"><div class="card-title">The 10 Accessibility Heuristics</div></div></a>
-      <a href="#" class="card"><div class="card-thumbnail red"><div class="pattern-wavy" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">😮</span></div><div class="card-text"><div class="card-title">Words used by only web designers</div></div></a>
-      <a href="#" class="card"><div class="card-thumbnail yellow"><div class="pattern-stripes" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">📺</span></div><div class="card-text"><div class="card-title">Behind the scenes of Vörður design system</div></div></a>
-      <a href="#" class="card"><div class="card-thumbnail green"><div class="pattern-wavy" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">🐱</span></div><div class="card-text"><div class="card-title">Are we forgetting reality?</div></div></a>
-      <a href="#" class="card"><div class="card-thumbnail blue"><div class="pattern-checkered" style="position:absolute;inset:0;opacity:.3"></div><span class="card-icon">❓</span></div><div class="card-text"><div class="card-title">What is UX and what does it mean?</div></div></a>
-    </div>
-  </div>
-</section>
-
-<!-- ARTICLE SINGLE -->
-<section class="section" id="article-single">
-  <h2 class="section-title">19. Article Single</h2>
-  <p class="section-subtitle">Blog Content — Meta → Title → Body → CTA → Related</p>
-  <div class="demo-box"><span class="demo-label">Article Layout</span>
-    <div class="grid-3" style="margin-bottom:4px">
-      <div class="panel" style="background:var(--red);aspect-ratio:1;display:flex;align-items:center;justify-content:center"><div class="pattern-checkered" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:4px"><span style="font-size:3rem">💀</span></div></div>
-      <div class="panel"><div class="panel-content" style="display:flex;flex-direction:column;justify-content:flex-end;height:100%"><p class="heading-small">Björgvin Pétur</p><p class="body-small">September 19, 2025</p></div></div>
-      <div class="panel" style="display:flex;align-items:center;justify-content:center;background:#f0f0f0"><div style="width:70px;height:70px;border-radius:50%;background:var(--red);border:3px solid var(--red)"></div></div>
-    </div>
-    <div class="panel"><div class="panel-content space-xxl"><h1 class="heading-main">Is User Experience a Matter of Life and Death?</h1></div></div>
-    <div class="panel" style="margin-top:4px"><div class="panel-content"><p class="body-large">When we talk about UX, most people think of websites, apps, or that one annoying button...</p></div></div>
-    <div class="panel" style="margin-top:4px"><div class="panel-content space-xxl"><h2 class="heading-medium">What Is UX, Really?</h2><p style="margin-top:12px">UX covers all the touchpoints and interactions...</p><div style="background:#f5f5f5;padding:20px;border-radius:8px;margin-top:16px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center">[Full-width article image]</div></div></div>
-  </div>
-  <div class="demo-box"><span class="demo-label">Article CTA + Related</span>
-    <div class="grid-3"><div class="panel"><div class="panel-content" style="display:flex;align-items:flex-end;height:100%"><p class="body-large">Do you need help with UX?</p></div></div><div class="panel"><div class="panel-content" style="display:flex;align-items:center"><a href="#" class="button"><div class="button-icon"></div>Contact us</a></div></div><div class="breakbar" style="border-radius:4px"><div class="marquee-track"><span class="marquee-item">◆ <em>Word count: 500…ish?</em></span><span class="marquee-item">◆ <em>Word count: 500…ish?</em></span><span class="marquee-item">◆ <em>Word count: 500…ish?</em></span></div></div></div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="section" id="contact">
-  <h2 class="section-title">20. Contact Page</h2>
-  <p class="section-subtitle">Conversion — Form + decorative pattern</p>
-  <div class="demo-box"><span class="demo-label">Contact Layout</span>
-    <div class="grid-2">
-      <div class="panel"><div class="panel-content space-xxl"><div class="badge"><div class="badge-icon"></div>Let's connect!</div><div class="spacer-lg"></div><input type="text" class="form-field" placeholder="Your name"><input type="email" class="form-field" placeholder="Your email"><textarea class="form-field" placeholder="Your message" rows="3"></textarea><div class="spacer"></div><a href="#" class="button"><div class="button-icon"></div>Send message</a></div></div>
-      <div class="panel" style="background:var(--purple);display:flex;align-items:center;justify-content:center;min-height:350px"><div class="pattern-wavy" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:4px"><span style="font-size:4rem">✉️</span></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 404 -->
-<section class="section" id="404">
-  <h2 class="section-title">21. 404 Page</h2>
-  <p class="section-subtitle">Error/Personality — Skull + blame joke + patterns</p>
-  <div class="demo-box"><span class="demo-label">404 Layout</span>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;min-height:350px">
-      <div class="panel"><div class="panel-content" style="display:flex;flex-direction:column;justify-content:center;height:100%"><div style="font-size:4rem;margin-bottom:16px">💀</div><p class="body-large">Oh no! You broke our website.</p><div class="spacer-lg"></div><h1 style="font-size:5rem;font-weight:800"><em style="font-style:italic;color:var(--red)">Error</em> 404</h1><div class="spacer"></div><a href="#" class="button"><div class="button-icon"></div>Take me back</a></div></div>
-      <div style="display:flex;flex-direction:column;gap:4px">
-        <div class="panel" style="flex:1"><div class="pattern-checkered" style="background:var(--green);width:100%;height:100%;border-radius:4px"></div></div>
-        <div class="panel" style="flex:1"><div class="pattern-checkered" style="background:var(--red);width:100%;height:100%;border-radius:4px"></div></div>
-        <div class="panel"><div class="panel-content"><p class="body-small">You did nothing wrong.<br>It was his fault → <a href="#" style="color:var(--pink)">Blame him.</a></p></div></div>
-        <div class="panel" style="background:var(--pink);display:flex;align-items:center;justify-content:center"><div style="width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.3)"></div></div>
+    <div class="grid-3">
+      <div class="bento-cell" style="background:var(--colors--white_8); color:var(--colors--white); border-color:rgba(255,255,255,.12);">
+        <strong><code>min-width: 1920px</code> &amp; <code>1440px</code></strong>
+        <p style="opacity:.8;">Wide desktop expansion; maintains <code>16px</code> gutter and generous <code>space-xxl</code> / <code>space-xxxl</code> vertical rhythm.</p>
+      </div>
+      <div class="bento-cell" style="background:var(--colors--white_8); color:var(--colors--white); border-color:rgba(255,255,255,.12);">
+        <strong><code>max-width: 991px</code> (Tablet)</strong>
+        <p style="opacity:.8;"><code>.grid-10.is-tablet-4</code> drops to 4 columns; <code>.grid-4.is-tablet-2</code> drops to 2 columns; hero heights tighten.</p>
+      </div>
+      <div class="bento-cell" style="background:var(--colors--white_8); color:var(--colors--white); border-color:rgba(255,255,255,.12);">
+        <strong><code>max-width: 767px</code> &amp; <code>479px</code></strong>
+        <p style="opacity:.8;">All multi-column grids collapse to 1 column; <code>.badge</code> compacts to <code>8px 16px</code>; <code>min-height: calc(100dvh - var(--nav-height) - var(--gutter))</code> handles mobile browser chrome.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- BENTO -->
-<section class="section" id="bento">
-  <h2 class="section-title">22. Bento Compositions</h2>
-  <p class="section-subtitle">All bento grid configurations used across pages</p>
-  <div style="display:grid;grid-template-columns:2fr 1fr;gap:4px;margin-bottom:4px"><div class="panel" style="padding:24px"><strong>Hero Title</strong> + tagline</div><div class="breakbar" style="border-radius:4px"><div class="marquee-track"><span class="marquee-item">◆ <em>marquee</em></span><span class="marquee-item">◆ <em>marquee</em></span></div></div></div>
-  <div class="panel" style="padding:24px;margin-bottom:4px"><strong>Badge + Body-X-Large + Floating Images</strong></div>
-  <div class="grid-3" style="margin-bottom:4px"><div class="panel" style="padding:24px;display:flex;align-items:flex-end"><strong>heading-main</strong></div><div class="panel" style="padding:24px;background:var(--red)"><span style="color:white">pattern</span></div><div class="panel" style="padding:24px">body + button</div></div>
-  <div class="grid-4" style="margin-bottom:4px"><div class="panel" style="aspect-ratio:1;background:linear-gradient(135deg,#667eea,#764ba2)"></div><div class="panel" style="aspect-ratio:1;background:linear-gradient(135deg,#f093fb,#f5576c)"></div><div class="panel" style="aspect-ratio:1;background:linear-gradient(135deg,#4facfe,#00f2fe)"></div><div class="panel" style="aspect-ratio:1;background:linear-gradient(135deg,#43e97b,#38f9d7)"></div></div>
-  <div class="panel" style="padding:16px;background:var(--dark);color:white;text-align:center;margin-bottom:4px">🏢 Figma Toolbar + Staff Strip</div>
-  <div class="panel" style="padding:24px;background:#2c2c2c;color:white;margin-bottom:4px"><strong>Figma Canvas</strong> — animated cursors + body text</div>
-  <div class="panel" style="padding:16px;background:var(--dark);color:white;text-align:center;margin-bottom:4px">🌍 Location Cards Marquee</div>
-  <div class="panel" style="padding:24px;margin-bottom:4px"><strong>Client Logo Grid (4×3 + drop area)</strong></div>
-  <div class="panel" style="padding:16px;background:var(--dark);color:white;text-align:center;margin-bottom:4px;font-size:1.3rem;font-weight:800">SEE OUR WORK • SEE OUR WORK • SEE OUR WORK</div>
-  <div style="display:grid;grid-template-columns:2fr 1fr;gap:4px"><div class="panel" style="padding:24px"><strong>Article Teaser</strong> + 2 cards</div><div class="panel" style="padding:24px;display:flex;align-items:center;justify-content:center">Button CTA</div></div>
-</section>
+  <footer class="panel" style="flex-direction:row; justify-content:space-between; flex-wrap:wrap; gap:12px; align-items:center;">
+    <span><strong>Jokula Native Design System &amp; Audit</strong> · Source: <code>jokula.com</code></span>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <a href="index.html">Hub Index</a>
+      <a href="wugweb-jokula-homepage-full.html">Wugweb Edition</a>
+      <a href="jokula-case-study-templates.html">Case Study Ref</a>
+    </div>
+  </footer>
 
-<!-- SEQUENCES -->
-<section class="section" id="sequences">
-  <h2 class="section-title">23. Sequence Patterns</h2>
-  <p class="section-subtitle">Compositional formulas that repeat across all pages</p>
-  <div class="demo-box"><span class="demo-label">A: Section Intro</span><div class="code-block">badge("Name") → heading-main/body-x-large → [optional image]</div></div>
-  <div class="demo-box"><span class="demo-label">B: Statement Block</span><div class="code-block">badge(category) → spacer-10 → statement(h2 + p) → image(s)</div></div>
-  <div class="demo-box"><span class="demo-label">C: CTA Block</span><div class="code-block">body-large(prompt) → rolling-hover-button → breakbar(fun fact)</div></div>
-  <div class="demo-box"><span class="demo-label">D: Article Card</span><div class="code-block">card_thumbnail(color + pattern) → card_text(card_main)</div></div>
-  <div class="demo-box"><span class="demo-label">E: Breakbar Divider</span><div class="code-block">shapeicon.break + rich-text(em text) → infinite scroll</div></div>
-  <div class="demo-box"><span class="demo-label">F: Project Thumbnail</span><div class="code-block">panel → link(jo-cursor-label) → img.work-image</div></div>
-  <div class="demo-box"><span class="demo-label">G: Service Row</span><div class="code-block">panel(pattern + icons) | panel(badge + desc) | panel(tags list)</div></div>
-  <div class="demo-box"><span class="demo-label">H: Case Study Statement</span><div class="code-block">statement-header: badge → spacer → h2 + p | images: 1-3 panels or video slots</div></div>
-  <div class="demo-box"><span class="demo-label">I: Next Project</span><div class="code-block">grid-12: "Next project" heading | "see all" button | 2 thumbs | title | tags | "see case study" button</div></div>
-</section>
-
-<!-- THEME DOCS -->
-<section class="section" id="theme">
-  <h2 class="section-title">24. Theme Documentation</h2>
-  <p class="section-subtitle">Technical implementation details</p>
-  <div class="demo-box"><span class="demo-label">Platform</span>
-    <p class="body-large"><strong>Webflow</strong> — data-wf-site="6599c0ad1df5a8f2566aa26f"</p>
-    <p class="body-small mt-16">Built on Webflow CMS with custom attributes (jo-*) for interactions</p>
-  </div>
-  <div class="demo-box"><span class="demo-label">Custom Attributes (jo-*)</span>
-    <div class="code-block">jo-marquee-element="marquee" — Infinite scroll container
-jo-marquee-element="inner" — Scroll content
-jo-marquee-overflowingonly="true" — Only show when overflowing
-jo-cursor-label="text" — Custom cursor label on hover
-jo-rollinghover-element="button" — Rolling hover parent
-jo-rollinghover-element="text" — Rolling hover text
-jo-fittext-element="container" — Responsive text container
-jo-fittext-element="text" — Text that scales to fit
-jo-figma-element="container" — Figma simulation wrapper
-jo-figma-element="buttons" — Figma toolbar
-jo-figma-element="canvas" — Figma canvas area
-jo-figma-effect="move|hand|text" — Figma tool effects
-jo-location-element="location-card" — Location card
-jo-location-timezone="Zone" — Live clock timezone
-jo-droparea-element="area" — Drop area easter egg
-jo-submitlink-element="wrapper" — Form submission wrapper
-jo-backbutton-element="button" — Back button behavior</div>
-  </div>
-  <div class="demo-box"><span class="demo-label">CSS Variables</span>
-    <div class="code-block">--colors--surface: rgba(204, 211, 218, 1)
---marquee-out: translateX(-25%) /* mega breakbar */
---marquee-out: translateX(-33.33%) /* location marquee (3 sets) */
---rollinghover-padding: 32px /* button text animation */</div>
-  </div>
-  <div class="demo-box"><span class="demo-label">Responsive Strategy</span>
-    <div class="code-block">• hide-mobile / hide-desktop — Visibility toggles
-• is-tablet-4 / is-mobile-4 — Grid column overrides
-• hide-xs — Extra small breakpoint hiding
-• Fluid typography via clamp() and fit-text (jo-fittext)
-• Masonry via Macy.js (projects page)
-• Staff: 12 on desktop, 3 + "+11" on mobile</div>
-  </div>
-  <div class="demo-box"><span class="demo-label">Image Strategy</span>
-    <div class="code-block">• .webp — Primary format (performance)
-• .png — Decorative/illustration images
-• .svg — Client logos, shape icons
-• Hero images: 1873px wide, very tall (99000+ px height for scroll effect)
-• loading="lazy" on most images, loading="eager" on above-fold
-• CDN: cdn.prod.website-files.com</div>
-  </div>
-  <div class="demo-box"><span class="demo-label">Case Study Variants Summary</span>
-    <div class="code-block">BRAND (Sólar):     Story → Branding → Web | NO quotes, NO stats
-UX/ENTERPRISE (Walmart): Feature statements | NO quotes, empty stats
-FULL (HÍ):          5 statements + 2 quotes + stats | Maximum depth
-INTERACTIVE (Volcano): Video embeds + behind-the-scenes | Motion focus
-
-All share: Hero → Meta → Mission → Statements → [Breakbar] → Next Project</div>
-  </div>
-  <div style="text-align:center;padding:40px;opacity:.5"><p class="heading-medium">— End of Pattern Library —</p><p class="body-small">All patterns extracted from jokula.com across 10+ pages</p></div>
-</section>
-
+</main>
 </body>
 </html>
