@@ -1,7 +1,8 @@
 # Jokula / Wugweb HTML Audit & Naming Map
 
 Audit date: 2026-12-28
-- **Original source URL:** https://www.jokula.com/about-us
+
+- **Original source URL:** <https://www.jokula.com/about-us>
 - **Focus:** Extracting **bento** and **grid** layout patterns (plus supporting design system, section, and case-study templates)
 - **Typography standard:** `Inter Tight` (Google Fonts weights 300–900) applied across all `public/*.html` files
 
