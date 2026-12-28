@@ -2,7 +2,7 @@
 
 Audit date: 2026-12-28
 
-This document records the audit of the 6 uploaded HTML files against the existing repository contents (`jokula-website-structure-audit-9d578` branch), along with standardized filenames and duplicate checks.
+This document records the audit of the 7 uploaded HTML files against the existing repository contents (`jokula-website-structure-audit-9d578` branch), along with standardized filenames and duplicate checks.
 
 ## Summary & Rename Map
 
@@ -14,6 +14,7 @@ This document records the audit of the 6 uploaded HTML files against the existin
 | `jokula-patterns-complete (5).html` | `public/jokula-patterns-reference.html` | 93,445 B | 2,133 | `d6d5fb8c6b` | **Added** |
 | `wugweb-jokula-patterns (2).html` | `public/wugweb-jokula-homepage-full.html` | 54,355 B | 1,348 | `5ddf19e1e0` | **Added** |
 | `wugweb-version (1).html` | `public/wugweb-jokula-layouts-compact.html` | 38,961 B | 416 | `6184b37758` | **Added** |
+| `case-study-ref (4).html` | `public/jokula-case-study-templates.html` | 43,606 B | 606 | `de660b8553` | **Added** |
 
 ---
 
@@ -46,7 +47,14 @@ This document records the audit of the 6 uploaded HTML files against the existin
 - **Structure:** 7 `<section id="...">` sections (`hero`, `intro`, `services`, `work`, `casestudies`, `blog`, `contact`), 10 `<h2>` headings, 1 `<nav>`, 1 `<footer>`, 0 `<form>`, 9 external `<img>` tags (3 unique URLs on `cdn.wugweb.com`), 0 `<svg>`.
 - **Key differences vs `wugweb-jokula-homepage-full.html`:** Compact formatting (416 lines), includes a dedicated `Case study variants` section, omits the Error 404 section and the `i0.wp.com` logo asset.
 
-### 5. Existing Files Verified (Exact Duplicates of Uploaded Files)
+### 5. `public/jokula-case-study-templates.html` *(from `case-study-ref (4).html`)*
+- **Title:** `Case Study Reference — Jokula.com Pattern Templates`
+- **CSS / Fonts:** 9 CSS custom properties; loads `Inter` (300–900) from Google Fonts; 1 `<style>` block, 0 `<script>` blocks, 1 `@media` query.
+- **Structure:** 7 `<section id="...">` sections (`anatomy`, `brand`, `ux`, `full`, `interactive`, `components`, `checklist`), 5 `<h1>`, 24 `<h2>` headings, 1 `<nav>`, 0 `<footer>`, 0 `<form>`, 0 `<img>`, 0 `<svg>`.
+- **Includes:** Universal Case Study Anatomy, 4 full case-study templates (Brand: Sólar, UX/Enterprise: Walmart, Full: HÍ, Interactive: Volcano Express), Components reference, and Checklist.
+- **Assessment:** Standalone, self-contained case-study pattern reference with no external image dependencies.
+
+### 6. Existing Files Verified (Exact Duplicates of Uploaded Files)
 - **`public/jokula-native.html`** (`4bbbe5000a`, 53,044 B, 672 lines): Exact match to `jokula-native (3).html`.
 - **`public/wugweb-version.html`** (`119d23d9ed`, 57,579 B, 664 lines): Exact match to `wugweb-version (4).html`.
 
@@ -60,4 +68,4 @@ This document records the audit of the 6 uploaded HTML files against the existin
 2. **External Dependencies:** The two new Wugweb files reference external images (`cdn.wugweb.com` and `i0.wp.com`). Consider mirroring assets locally if offline/archival rendering is required.
 3. **Missing Webfont Link:** `public/jokula-patterns-reference.html` does not include a Google Fonts `<link>` tag.
 4. **Root vs `public/` Drift:** The repo still has older root-level `jokula-native.html` and `wugweb-version.html` files that differ in size and content from the `public/` versions.
-5. **Interactivity / Accessibility:** All 4 added files are pure static HTML/CSS (`0 <script>`, `0 <form>`), and have only 1 `@media` query each — check mobile responsiveness before using as production templates.
+5. **Interactivity / Accessibility:** All 5 added files are pure static HTML/CSS (`0 <script>`, `0 <form>`), and have only 1 `@media` query each — check mobile responsiveness before using as production templates.
