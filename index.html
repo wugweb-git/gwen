@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jokula × Wugweb — Complete Pattern Library Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F4F4;
+    --raised: #FFFFFF;
+    --ink: #191919;
+    --text: #2E2E2E;
+    --muted: #636363;
+    --line: #DFDFDF;
+    --accent: #C6D2E0;
+    --accent-ink: #0062b8;
+    --radius: 12px;
+    --font: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.55; padding: 20px 16px 56px; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+  header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  header img { height: 34px; }
+  .hero { background: var(--ink); color: #fff; border-radius: var(--radius); padding: clamp(28px, 5vw, 52px); }
+  .pill { display: inline-flex; padding: 6px 14px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(255,255,255,0.14); color: #fff; margin-bottom: 16px; }
+  h1 { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; margin-bottom: 12px; }
+  .hero p { color: rgba(255,255,255,0.78); max-width: 62ch; font-size: 1.05rem; }
+  h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; text-decoration: none; color: inherit;
+    display: flex; flex-direction: column; gap: 10px;
+    transition: transform .2s cubic-bezier(.2,.7,.2,1), box-shadow .2s, border-color .2s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(20,20,20,.10); border-color: var(--accent-ink); }
+  .badge { display: inline-flex; width: fit-content; padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; background: #eaf1fc; color: var(--accent-ink); }
+  .badge.dark { background: #191919; color: #fff; }
+  .badge.green { background: #f0fdf4; color: #15803d; }
+  .badge.muted { background: #F4F4F4; color: #636363; }
+  .card h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .card p { font-size: 0.9rem; color: var(--muted); flex: 1; }
+  .card span.cta { font-size: 0.85rem; font-weight: 600; color: var(--accent-ink); }
+  footer { text-align: center; font-size: 0.82rem; color: var(--muted); padding-top: 12px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="https://i0.wp.com/cdn.wugweb.com/wp-content/uploads/2026/11/wugweb-logo.png?fit=596%2C216&ssl=1" alt="Wugweb">
+    <a href="https://github.com/wugweb-git/gwen" style="font-size:0.88rem; font-weight:600; color:#0062b8; text-decoration:none;">GitHub Repo →</a>
+  </header>
+
+  <section class="hero">
+    <span class="pill">Live GitHub Pages Preview · Inter Tight</span>
+    <h1>Jokula × Wugweb Pattern Library</h1>
+    <p>Complete 9-page audit of jokula.com, real Kits v4.2 design tokens from wugweb-git/Kits, real wugweb.com header/footer &amp; CDN assets — plus the full preserved previous library.</p>
+  </section>
+
+  <h2>Primary Updated Deliverables (3 Core HTMLs)</h2>
+  <section class="grid">
+    <a class="card" href="jokula-native-design-system.html">
+      <span class="badge dark">1 · Native + Theme Docs</span>
+      <h3>Jokula Native Design System</h3>
+      <p>Real jokula.com CSS tokens (#ccd3da, #131313, accents), 9-page audit table, grid primitives, bento compositions, sequences &amp; responsive specs.</p>
+      <span class="cta">Open Native Docs →</span>
+    </a>
+    <a class="card" href="wugweb-jokula-homepage-full.html">
+      <span class="badge">2 · Wugweb Kits v4.2</span>
+      <h3>Wugweb × Jokula Edition</h3>
+      <p>Real kits-tokens v4.2 (#F4F4F4, #191919, #0062b8), real wugweb.com header &amp; footer, Inter Tight CDN font, and real cdn.wugweb.com portfolio media.</p>
+      <span class="cta">Open Wugweb Edition →</span>
+    </a>
+    <a class="card" href="jokula-case-study-templates.html">
+      <span class="badge green">3 · Case Study Ref</span>
+      <h3>Case Study Pattern Templates</h3>
+      <p>Universal anatomy + all 5 variants: Brand (Sólar), UX/Enterprise (Walmart), Full (HÍ), Interactive (Volcano Express), and Editorial Article.</p>
+      <span class="cta">Open Case Studies →</span>
+    </a>
+  </section>
+
+  <h2>Preserved Previous Library (Intact)</h2>
+  <section class="grid">
+    <a class="card" href="jokula-native.html">
+      <span class="badge muted">Preserved</span>
+      <h3>jokula-native.html</h3>
+      <p>Original native patterns HTML (updated to Inter Tight).</p>
+      <span class="cta">Open File →</span>
+    </a>
+    <a class="card" href="jokula-patterns-reference.html">
+      <span class="badge muted">Preserved</span>
+      <h3>jokula-patterns-reference.html</h3>
+      <p>2,133-line unminified pattern reference (updated to Inter Tight).</p>
+      <span class="cta">Open File →</span>
+    </a>
+    <a class="card" href="wugweb-jokula-layouts-compact.html">
+      <span class="badge muted">Preserved</span>
+      <h3>wugweb-jokula-layouts-compact.html</h3>
+      <p>Compact Wugweb layout showcase (updated to Inter Tight).</p>
+      <span class="cta">Open File →</span>
+    </a>
+    <a class="card" href="wugweb-version.html">
+      <span class="badge muted">Preserved</span>
+      <h3>wugweb-version.html</h3>
+      <p>Original Wugweb patterns version (updated to Inter Tight).</p>
+      <span class="cta">Open File →</span>
+    </a>
+  </section>
+
+  <footer>
+    Audited from jokula.com · Tokens from wugweb-git/Kits · Media from cdn.wugweb.com · © 2020 to 2026 Wugweb
+  </footer>
+</div>
+</body>
+</html>
