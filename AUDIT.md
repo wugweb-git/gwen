@@ -1,6 +1,9 @@
 # Jokula / Wugweb HTML Audit & Naming Map
 
 Audit date: 2026-12-28
+- **Original source URL:** https://www.jokula.com/about-us
+- **Focus:** Extracting **bento** and **grid** layout patterns (plus supporting design system, section, and case-study templates)
+- **Typography standard:** `Inter Tight` (Google Fonts weights 300–900) applied across all `public/*.html` files
 
 This document records the audit of the 7 uploaded HTML files against the existing repository contents (`jokula-website-structure-audit-9d578` branch), along with standardized filenames and duplicate checks.
 
@@ -66,6 +69,6 @@ This document records the audit of the 7 uploaded HTML files against the existin
 ## Audit Findings & Recommendations
 1. **Deduplication:** `jokula-native (3).html` and `wugweb-version (4).html` are identical to files already in `public/`, so they were not duplicated in git.
 2. **External Dependencies:** The two new Wugweb files reference external images (`cdn.wugweb.com` and `i0.wp.com`). Consider mirroring assets locally if offline/archival rendering is required.
-3. **Missing Webfont Link:** `public/jokula-patterns-reference.html` does not include a Google Fonts `<link>` tag.
+3. **Font Standardized (`Inter Tight`):** All 7 `public/*.html` files have been updated to load and use `Inter Tight` (weights 300–900) via Google Fonts, including adding the previously missing font `<link>` to `public/jokula-patterns-reference.html` and replacing `Inter` / `Space Grotesk` tokens.
 4. **Root vs `public/` Drift:** The repo still has older root-level `jokula-native.html` and `wugweb-version.html` files that differ in size and content from the `public/` versions.
 5. **Interactivity / Accessibility:** All 5 added files are pure static HTML/CSS (`0 <script>`, `0 <form>`), and have only 1 `@media` query each — check mobile responsiveness before using as production templates.
