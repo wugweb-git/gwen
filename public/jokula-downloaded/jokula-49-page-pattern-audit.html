@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jokula.com — Complete 49-Page Desktop &amp; Mobile Pattern Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surface: #ccd3da;
+    --surface-alt: #dbe2e9;
+    --black: #131313;
+    --white: #f8f8f8;
+    --red: #fa6151;
+    --yellow: #eaff61;
+    --green: #4ee893;
+    --blue: #78abf7;
+    --pink: #f8b4fc;
+    --purple: #c0c6ff;
+    --gutter: 16px;
+    --radius: 8px;
+    --pad: 24px;
+    --font: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--surface); color: var(--black); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(19,19,19,.95); backdrop-filter: blur(12px);
+    color: var(--white); padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .topbar__title { font-weight: 800; font-size: .95rem; white-space: nowrap; }
+  .topbar__nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .topbar__nav::-webkit-scrollbar { display: none; }
+  .topbar__nav a { text-decoration: none; font-size: .76rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); white-space: nowrap; }
+  .topbar__nav a:hover { background: var(--yellow); color: var(--black); }
+  .topbar__nav a.hub { background: var(--white); color: var(--black); }
+
+  .wrap { max-width: 1440px; margin: 0 auto; padding: var(--gutter); display: flex; flex-direction: column; gap: var(--gutter); }
+  .panel { background: var(--white); border-radius: var(--radius); padding: var(--pad); display: flex; flex-direction: column; gap: 18px; overflow: hidden; }
+  .panel.dark { background: var(--black); color: var(--white); }
+  .panel.alt { background: var(--surface-alt); }
+  .eyebrow { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; opacity: .68; }
+  h1 { font-size: clamp(2rem, 5vw, 4.4rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+  h2 { font-size: clamp(1.35rem, 2.8vw, 2.2rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.12; }
+  h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -.015em; }
+  code { font-family: var(--mono); font-size: .82em; background: rgba(19,19,19,.08); padding: 2px 6px; border-radius: 4px; }
+  .dark code { background: rgba(255,255,255,.12); }
+
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  .stat-card { border-radius: var(--radius); padding: 20px; background: var(--surface-alt); display: flex; flex-direction: column; gap: 4px; }
+  .stat-card strong { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+  .stat-card span { font-size: .86rem; opacity: .78; }
+
+  .chip { display: inline-flex; padding: 5px 12px; border-radius: 999px; font-size: .74rem; font-weight: 700; background: var(--surface-alt); color: var(--black); margin: 2px; }
+  .chip.yellow { background: var(--yellow); }
+  .chip.green { background: var(--green); }
+  .chip.blue { background: var(--blue); }
+  .chip.pink { background: var(--pink); }
+  .chip.purple { background: var(--purple); }
+  .chip.red { background: var(--red); }
+  .chip.dark { background: var(--black); color: var(--white); }
+
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid rgba(19,19,19,.1); }
+  table { width: 100%; border-collapse: collapse; min-width: 720px; background: var(--white); }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid rgba(19,19,19,.08); font-size: .86rem; vertical-align: top; }
+  th { background: var(--surface-alt); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+  tr:last-child td { border-bottom: none; }
+
+  .arch-card { border-radius: var(--radius); padding: 18px; border: 1px solid rgba(19,19,19,.08); background: var(--surface-alt); display: flex; flex-direction: column; gap: 10px; }
+  .seq { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .8rem; font-weight: 600; }
+  .seq span { padding: 5px 10px; border-radius: 6px; background: var(--white); border: 1px solid rgba(19,19,19,.1); }
+  .seq span.s-stats { background: var(--yellow); }
+  .seq span.s-hero { background: var(--black); color: var(--white); }
+  .seq span.s-next { background: var(--green); }
+
+  /* Desktop vs Mobile Wireframe Comparison */
+  .wire-box { border: 1px solid rgba(19,19,19,.15); border-radius: var(--radius); padding: 16px; background: var(--surface); }
+  .wire-grid-desk { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; margin-top: 10px; }
+  .wire-grid-mob { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; max-width: 280px; }
+  .wb { background: var(--white); border-radius: 6px; padding: 12px; font-size: .76rem; font-weight: 700; text-align: center; border: 1px solid rgba(19,19,19,.08); }
+  .wb.dark { background: var(--black); color: var(--white); }
+  .wb.yel { background: var(--yellow); }
+  .wb.blu { background: var(--blue); }
+  .wb.grn { background: var(--green); }
+  .wb.pnk { background: var(--pink); }
+
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fbtn { font-family: inherit; font-size: .8rem; font-weight: 700; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(19,19,19,.18); background: var(--white); cursor: pointer; }
+  .fbtn.active { background: var(--black); color: var(--white); border-color: var(--black); }
+
+  @media (max-width: 991px) {
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    :root { --gutter: 12px; --pad: 18px; }
+    .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .topbar__title { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="topbar__title">Jokula 49-Page Audit</span>
+  <div class="topbar__nav">
+    <a href="../index.html" class="hub">← Hub</a>
+    <a href="#overview">Overview</a>
+    <a href="#sections">14 Section Types</a>
+    <a href="#archetypes">7 Project Archetypes</a>
+    <a href="#modifiers">Panel &amp; Grid Modifiers</a>
+    <a href="#responsive">Desktop vs Mobile</a>
+    <a href="#articles">11 Articles</a>
+    <a href="#scroll">Scroll &amp; Motion</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section id="overview" class="panel dark" style="gap:24px;">
+    <span class="chip yellow">Live Sitemap Audit · 96 Total URLs · 49 Unique English Pages</span>
+    <h1>Jokula.com — Exhaustive 49-Page Pattern Extraction</h1>
+    <p style="max-width:72ch; opacity:.82;">Every single English page from <code>https://www.jokula.com/sitemap.xml</code> was downloaded and analyzed programmatically (0 failures) alongside the live production stylesheet <code>js-exceptional-site-bde31d.shared.9873a4ab0.css</code> (142 KB). Icelandic <code>/is/</code> URLs mirror the English templates.</p>
+    <div class="grid-4">
+      <div class="stat-card" style="background:rgba(255,255,255,.08); color:#fff;"><strong>49 / 49</strong><span>Unique English pages audited (HTTP 200)</span></div>
+      <div class="stat-card" style="background:rgba(255,255,255,.08); color:#fff;"><strong>29</strong><span>Live project case studies (7 archetypes)</span></div>
+      <div class="stat-card" style="background:rgba(255,255,255,.08); color:#fff;"><strong>11</strong><span>Published editorial articles</span></div>
+      <div class="stat-card" style="background:rgba(255,255,255,.08); color:#fff;"><strong>307</strong><span>Total responsive <code>@media</code> CSS rules</span></div>
+    </div>
+  </section>
+
+  <!-- 14 UNIQUE SECTION PATTERNS -->
+  <section id="sections" class="panel">
+    <div>
+      <div class="eyebrow">01 · Frequency Analysis Across All 49 Pages</div>
+      <h2>All 14 Unique <code>&lt;section&gt;</code> Patterns Found Site-Wide</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Count</th><th>Section Class</th><th>Where Used</th><th>Role / Use Case</th></tr></thead>
+        <tbody>
+          <tr><td><strong>98×</strong></td><td><code>section_statement grid-12</code></td><td>All 29 projects + case studies</td><td>Core storytelling split: sticky headline left + scrolling narrative &amp; proof media right.</td></tr>
+          <tr><td><strong>49×</strong></td><td><code>content</code></td><td>Every page</td><td>Outer page wrapper directly below sticky navbar.</td></tr>
+          <tr><td><strong>49×</strong></td><td><code>footer</code></td><td>Every page</td><td>Modular multi-panel footer (address, socials, links, CTA).</td></tr>
+          <tr><td><strong>46×</strong></td><td><code>main</code></td><td>Most pages</td><td>Semantic main content wrapper.</td></tr>
+          <tr><td><strong>29×</strong></td><td><code>section_project-hero</code></td><td>All 29 projects</td><td>Title, client/role badges, full-bleed hero media.</td></tr>
+          <tr><td><strong>29×</strong></td><td><code>section_next-project grid-12</code></td><td>All 29 projects</td><td>Bottom conversion strip linking to the next case study.</td></tr>
+          <tr><td><strong>28×</strong></td><td><code>section_stats</code></td><td>27 of 29 projects (avg 1, max 1)</td><td>Metrics, KPIs &amp; side-by-side outcome imagery (<code>stats_info</code> + <code>stats_images</code>).</td></tr>
+          <tr><td><strong>10×</strong></td><td><code>panel</code></td><td>Homepage &amp; showcase pages</td><td>Rounded floating card primitive (<code>border-radius: 8px</code>, <code>padding: 24px</code>).</td></tr>
+          <tr><td><strong>3×</strong></td><td><code>section_hero</code></td><td>Home, Articles index</td><td>Primary viewport-filling hero split.</td></tr>
+          <tr><td><strong>2×</strong></td><td><code>section_min-hero</code></td><td>About Us, Services</td><td>Compact minimal hero leading straight into visual/manifesto blocks.</td></tr>
+          <tr><td><strong>2×</strong></td><td><code>panel_content space-xxxl</code></td><td>Home</td><td>Dramatic 270px vertical whitespace between label and display statement.</td></tr>
+          <tr><td><strong>2×</strong></td><td><code>side panel</code></td><td>Home</td><td>Sticky right/left companion rail (<code>top: calc(var(--nav-height) - 8px)</code>).</td></tr>
+          <tr><td><strong>1×</strong></td><td><code>section_contact grid-12</code></td><td>Contact</td><td>12-column inquiry split &amp; office metadata.</td></tr>
+          <tr><td><strong>1×</strong></td><td><code>section_projects-header</code></td><td>Projects index</td><td>Portfolio index header above all 29 project cards.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7 CASE STUDY ARCHETYPES -->
+  <section id="archetypes" class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+      <div>
+        <div class="eyebrow">02 · Complete Cluster of All 29 Case Studies</div>
+        <h2>7 Exact Case Study Sequence Archetypes</h2>
+      </div>
+      <div class="filter-bar" id="archFilter">
+        <button class="fbtn active" data-f="all">All (7)</button>
+        <button class="fbtn" data-f="standard">Stats at Bottom</button>
+        <button class="fbtn" data-f="stats-first">Stats First</button>
+        <button class="fbtn" data-f="no-stats">No Stats (Pure Brand)</button>
+      </div>
+    </div>
+
+    <div class="grid-2" id="archGrid">
+      <div class="arch-card" data-kind="standard">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Archetype 1 · Classic 3-Act</h3><span class="chip yellow">12 projects (41%)</span></div>
+        <div class="seq"><span class="s-hero">project-hero</span><span>statement ×3</span><span class="s-stats">stats</span><span class="s-next">next-project</span></div>
+        <p style="font-size:.84rem;">Pages: <code>advania-co2</code>, <code>bjorninn</code>, <code>elko</code>, <code>konfetti</code>, <code>nori</code>, <code>nova-app</code>, <code>olgerdin</code>, <code>streamlining-the-internet-signup-experience</code>, +4 more.</p>
+      </div>
+      <div class="arch-card" data-kind="standard">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Archetype 2 · Deep 4-Act</h3><span class="chip green">10 projects (34%)</span></div>
+        <div class="seq"><span class="s-hero">project-hero</span><span>statement ×4</span><span class="s-stats">stats</span><span class="s-next">next-project</span></div>
+        <p style="font-size:.84rem;">Pages: <code>asembla</code>, <code>fly-fishing-bar</code>, <code>frodleiksfusi</code>, <code>fuglar</code>, <code>gefum-saman</code>, <code>lsh</code>, <code>piratar</code>, <code>synia</code>, +2 more.</p>
+      </div>
+      <div class="arch-card" data-kind="standard">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Archetype 3 · Flagship 5-Act</h3><span class="chip blue">2 projects</span></div>
+        <div class="seq"><span class="s-hero">project-hero</span><span>statement ×5</span><span class="s-stats">stats</span><span class="s-next">next-project</span></div>
+        <p style="font-size:.84rem;">Pages: <code>hi-website</code>, <code>raektum-vitid</code>. Full end-to-end UX, accessibility &amp; design-system narrative.</p>
+      </div>
+      <div class="arch-card" data-kind="standard">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Archetype 4 · Compact 2-Act</h3><span class="chip purple">2 projects</span></div>
+        <div class="seq"><span class="s-hero">project-hero</span><span>statement ×2</span><span class="s-stats">stats</span><span class="s-next">next-project</span></div>
+        <p style="font-size:.84rem;">Pages: <code>orkan</code>, <code>tjonamal</code>. Tight punchy delivery story for faster reading.</p>
+      </div>
+      <div class="arch-card" data-kind="no-stats">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Archetype 5 · Pure Brand Story</h3><span class="chip pink">1 project</span></div>
+        <div class="seq"><span class="s-hero">project-hero</span><span>statement ×3</span><span class="s-next">next-project</span></div>
+        <p style="font-size:.84rem;">Page: <code>a-bright-future-in-cleaning</code> (Sólar). Visual identity led — intentionally omits KPI stats.</p>
+      </div>
+      <div class="arch-card" data-kind="stats-first">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Archetype 6 · Stats-First Extended</h3><span class="chip red">1 project</span></div>
+        <div class="seq"><span class="s-hero">project-hero</span><span class="s-stats">stats</span><span>statement ×4</span><span class="s-next">next-project</span></div>
+        <p style="font-size:.84rem;">Page: <code>svef</code>. Leads immediately with measurable proof before walking through process.</p>
+      </div>
+      <div class="arch-card" data-kind="stats-first">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Archetype 7 · Stats-First Minimal</h3><span class="chip red">1 project</span></div>
+        <div class="seq"><span class="s-hero">project-hero</span><span class="s-stats">stats</span><span>statement ×1</span><span class="s-next">next-project</span></div>
+        <p style="font-size:.84rem;">Page: <code>yrkir</code>. Ultra-lean hero → metrics → single statement → next project.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL & GRID MODIFIERS -->
+  <section id="modifiers" class="panel">
+    <div>
+      <div class="eyebrow">03 · Production CSS Pattern Modifiers</div>
+      <h2>Every <code>.panel.*</code>, <code>.grid-*.*</code> &amp; Utility Token</h2>
+    </div>
+    <div class="grid-3">
+      <div class="arch-card">
+        <h3>11 Panel Modifiers</h3>
+        <div>
+          <span class="chip">.panel.bottom-left</span>
+          <span class="chip">.panel.bottom-right</span>
+          <span class="chip">.panel.hide-desktop</span>
+          <span class="chip">.panel.is-full-height</span>
+          <span class="chip">.panel.is-growing</span>
+          <span class="chip">.panel.is-growing-2</span>
+          <span class="chip">.panel.is-hero-img</span>
+          <span class="chip">.panel.is-min-width-0</span>
+          <span class="chip">.panel.space-between</span>
+          <span class="chip">.panel.space-xxl</span>
+          <span class="chip">.panel.space-xxxl</span>
+        </div>
+      </div>
+      <div class="arch-card">
+        <h3>10 Grid Responsive Modifiers</h3>
+        <div>
+          <span class="chip blue">.grid-10.is-tablet-4</span>
+          <span class="chip blue">.grid-10.is-mobile-4</span>
+          <span class="chip green">.grid-12.is-hero-text</span>
+          <span class="chip green">.grid-12.is-project-hero</span>
+          <span class="chip green">.grid-12.is-tablet-4</span>
+          <span class="chip green">.grid-12.is-mobile-4</span>
+          <span class="chip yellow">.grid-4.is-hero-text</span>
+          <span class="chip yellow">.grid-4.is-tablet-2</span>
+          <span class="chip yellow">.grid-4.is-tablet-4</span>
+          <span class="chip yellow">.grid-4.is-mobile-4</span>
+        </div>
+      </div>
+      <div class="arch-card">
+        <h3>Breakbar &amp; Spacing Usage</h3>
+        <div>
+          <span class="chip dark">.breakbar (88×)</span>
+          <span class="chip dark">.breakbar_all-work (24×)</span>
+          <span class="chip dark">.breakbar_divider (24×)</span>
+          <span class="chip dark">.breakbar_staff-member (4×)</span>
+          <span class="chip pink">.space-xxl: 180px (53×)</span>
+          <span class="chip pink">.space-xxxl: 270px (4×)</span>
+          <span class="chip purple">.hide-mobile (16×)</span>
+          <span class="chip purple">.hide-desktop (6×)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESKTOP VS MOBILE -->
+  <section id="responsive" class="panel">
+    <div>
+      <div class="eyebrow">04 · Breakpoint Distribution (307 Real Media-Query Rules)</div>
+      <h2>Desktop vs. Tablet vs. Mobile Behavior</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Breakpoint</th><th>CSS Blocks</th><th>Rules</th><th>Key Layout Shifts</th></tr></thead>
+        <tbody>
+          <tr><td><code>min-width: 1920px</code></td><td>1</td><td>2</td><td>Ultrawide scaling refinements.</td></tr>
+          <tr><td><code>min-width: 1440px</code></td><td>2</td><td>25</td><td>Large desktop display padding, typography &amp; hero proportions.</td></tr>
+          <tr><td><code>max-width: 991px</code> *(Tablet)*</td><td>4</td><td><strong>163</strong></td><td>Largest shift: <code>.grid-10</code> → 4 cols, <code>.grid-4</code> → 2 cols, hero heights compress, sticky rails relax.</td></tr>
+          <tr><td><code>max-width: 767px</code> *(Mobile L)*</td><td>4</td><td>64</td><td>Grids stack to single column; <code>.hide-mobile</code> activates; badges shrink to <code>8px 16px</code>.</td></tr>
+          <tr><td><code>max-width: 479px</code> *(Mobile P)*</td><td>5</td><td>53</td><td>Fine-grained phone typography, tight margins &amp; single-column media cards.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="wire-box">
+        <strong>Desktop Wireframe (≥ 1024px · 12-Col Bento)</strong>
+        <div class="wire-grid-desk">
+          <div class="wb dark" style="grid-column:span 7;">Hero Text (7 col)</div>
+          <div class="wb blu" style="grid-column:span 5;">Hero Visual (5 col)</div>
+          <div class="wb yel" style="grid-column:span 12;">Black Breakbar / Marquee (12 col)</div>
+          <div class="wb grn" style="grid-column:span 4;">Sticky Statement Header</div>
+          <div class="wb" style="grid-column:span 8;">Scrolling Narrative + Proof Grid (8 col)</div>
+        </div>
+      </div>
+      <div class="wire-box">
+        <strong>Mobile Wireframe (≤ 767px · Stacked)</strong>
+        <div class="wire-grid-mob">
+          <div class="wb dark">Hero Text (100%)</div>
+          <div class="wb blu">Hero Visual (100%)</div>
+          <div class="wb yel">Breakbar (wrapped)</div>
+          <div class="wb grn">Statement Header (un-stuck)</div>
+          <div class="wb">Narrative + Proof (1 col)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 ARTICLES -->
+  <section id="articles" class="panel">
+    <div>
+      <div class="eyebrow">05 · Editorial Patterns (All 11 Articles)</div>
+      <h2>Content Length &amp; Media Density Breakdown</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Article Slug</th><th>HTML Size</th><th>H2 Headings</th><th>Images</th></tr></thead>
+        <tbody>
+          <tr><td><code>the-10-accessibility-heuristics</code></td><td>63 KB</td><td>11</td><td><strong>19</strong></td></tr>
+          <tr><td><code>why-you-shouldnt-skip-skip-navigation</code></td><td>59 KB</td><td>4</td><td>11</td></tr>
+          <tr><td><code>behind-the-scenes-of-vordur-design-system</code></td><td>58 KB</td><td>6</td><td>14</td></tr>
+          <tr><td><code>does-online-accessibility-matter</code></td><td>58 KB</td><td>4</td><td>11</td></tr>
+          <tr><td><code>in-defense-of-whitespace</code></td><td>57 KB</td><td>3</td><td>10</td></tr>
+          <tr><td><code>what-is-ux-and-what-does-it-mean</code></td><td>57 KB</td><td>4</td><td>11</td></tr>
+          <tr><td><code>words-used-by-only-web-designers</code></td><td>56 KB</td><td><strong>14</strong></td><td>10</td></tr>
+          <tr><td><code>is-user-experience-a-matter-of-life-and-death</code></td><td>56 KB</td><td>5</td><td>11</td></tr>
+          <tr><td><code>what-does-our-eye-scanner-do</code></td><td>56 KB</td><td>5</td><td>11</td></tr>
+          <tr><td><code>chatbots-in-wrong-jobs</code></td><td>56 KB</td><td>3</td><td>11</td></tr>
+          <tr><td><code>are-we-forgetting-reality</code></td><td>55 KB</td><td>4</td><td>10</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SCROLL & MOTION -->
+  <section id="scroll" class="panel dark">
+    <div class="eyebrow">06 · Scroll, Sticky &amp; Motion Mechanics</div>
+    <h2>Why Jokula Feels Crisp Without Heavy JS</h2>
+    <div class="grid-3">
+      <div class="stat-card" style="background:rgba(255,255,255,.08); color:#fff;"><strong>6</strong><span>Sticky selectors (<code>.navbar</code>, <code>.side.panel</code>, <code>.statement-header</code>, <code>.section_article_metainfo</code>, <code>.div-block-12</code>)</span></div>
+      <div class="stat-card" style="background:rgba(255,255,255,.08); color:#fff;"><strong>10</strong><span><code>overflow: clip</code> rules — preserves sticky context inside rounded panels</span></div>
+      <div class="stat-card" style="background:rgba(255,255,255,.08); color:#fff;"><strong>11</strong><span><code>100dvh</code>/<code>100svh</code> rules — fixes mobile browser address-bar jump</span></div>
+    </div>
+    <p style="opacity:.8; font-size:.9rem;">Zero Lenis / GSAP / ScrollTrigger overhead — powered purely by native Webflow IX2 (<code>data-w-id=4</code> per page), jQuery 3.5.1, Finsweet Accordion (<code>/about-us</code>), CSS marquee tickers, and custom <code>[jo-figma-effect]</code> underline transitions.</p>
+  </section>
+
+</main>
+
+<script>
+  document.getElementById('archFilter').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-f]');
+    if (!btn) return;
+    document.querySelectorAll('#archFilter .fbtn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.f;
+    document.querySelectorAll('#archGrid .arch-card').forEach(card => {
+      card.style.display = (f === 'all' || card.dataset.kind === f) ? 'flex' : 'none';
+    });
+  });
+</script>
+</body>
+</html>
