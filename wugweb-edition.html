@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wugweb × Jokula Patterns — Real Kits v4.2 Tokens &amp; CDN Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+<style>
+  /* REAL Wugweb Inter Tight CDN font (fallback to Google Fonts) */
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('https://cdn.wugweb.com/assets/site/global/fonts/inter-tight-normal-latin.woff2') format('woff2');
+  }
+
+  :root {
+    /* REAL Kits v4.2 tokens from wugweb-git/Kits → themes/kits-by-wugweb/assets/css/kit-tokens.css */
+    --kit-color-bg: #F4F4F4;
+    --kit-color-surface: #F4F4F4;
+    --kit-color-raised: #FFFFFF;
+    --kit-color-ink: #191919;
+    --kit-color-text: #2E2E2E;
+    --kit-color-muted: #636363;
+    --kit-color-line: #DFDFDF;
+    --kit-color-accent: #C6D2E0;
+    --kit-color-accent-ink: #0062b8;
+    --kit-color-on-ink: #FFFFFF;
+    --kit-color-danger: #c8102e;
+    --kit-color-danger-soft: #fef2f2;
+    --kit-color-success: #15803d;
+    --kit-color-success-soft: #f0fdf4;
+    --kit-color-warning: #8a5a00;
+    --kit-color-warning-soft: #fff6e0;
+    --kit-color-info-soft: #eaf1fc;
+    --kit-color-focus: #0062b8;
+
+    --fluid-caption: clamp(0.625rem, 0.5682rem + 0.2424vw, 0.75rem);
+    --fluid-label: clamp(0.75rem, 0.6932rem + 0.2424vw, 0.875rem);
+    --fluid-body-sm: clamp(0.8125rem, 0.7841rem + 0.1212vw, 0.875rem);
+    --fluid-body-md: clamp(0.9375rem, 0.9091rem + 0.1212vw, 1rem);
+    --fluid-body-lg: clamp(1rem, 0.9432rem + 0.2424vw, 1.125rem);
+    --fluid-h4: clamp(1.0625rem, 1.0341rem + 0.1212vw, 1.125rem);
+    --fluid-h3: clamp(1.25rem, 1.1932rem + 0.2424vw, 1.375rem);
+    --fluid-h2: clamp(1.5rem, 1.3864rem + 0.4848vw, 1.75rem);
+    --fluid-h1: clamp(2rem, 1.5455rem + 1.9394vw, 3rem);
+    --fluid-display: clamp(2.6rem, 1.6364rem + 5.2vw, 5.5rem);
+
+    --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
+    --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px;
+    --kit-space-section: clamp(48px, 6vw, 96px);
+    --kit-space-gutter: 16px;
+    --kit-width-wide: 1280px;
+
+    --kit-radius-control: 8px;
+    --kit-radius-card: 12px;
+    --kit-radius-media: 12px;
+    --kit-radius-pill: 9999px;
+
+    --kit-elevation-1: 0 1px 2px rgba(20,20,20,.06), 0 2px 8px rgba(20,20,20,.06);
+    --kit-elevation-2: 0 4px 10px rgba(20,20,20,.08), 0 14px 32px rgba(20,20,20,.10);
+    --kit-elevation-3: 0 20px 48px rgba(20,20,20,.18);
+    --kit-motion-fast: 120ms;
+    --kit-motion-base: 200ms;
+    --kit-motion-slow: 320ms;
+    --kit-motion-ease: cubic-bezier(.2,.7,.2,1);
+
+    --kit-font-display: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+    --kit-font-body: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+    --kit-header-height: 75px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--kit-font-body);
+    background: var(--kit-color-bg);
+    color: var(--kit-color-text);
+    line-height: 1.6;
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* REAL WUGWEB HEADER */
+  .ww-header {
+    position: sticky; top: 0; z-index: 40;
+    height: var(--kit-header-height);
+    background: rgba(244, 244, 244, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--kit-color-line);
+    display: flex; align-items: center;
+  }
+  .ww-header__inner {
+    width: 100%; max-width: var(--kit-width-wide);
+    margin: 0 auto; padding: 0 var(--kit-space-gutter);
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  }
+  .ww-logo img { height: 34px; width: auto; }
+  .ww-nav { display: flex; align-items: center; gap: var(--s-6); font-size: var(--fluid-body-sm); font-weight: 500; }
+  .ww-nav a { color: var(--kit-color-text); transition: color var(--kit-motion-fast) var(--kit-motion-ease); }
+  .ww-nav a:hover { color: var(--kit-color-accent-ink); }
+  .ww-actions { display: flex; align-items: center; gap: var(--s-3); }
+
+  .kit-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 0 20px;
+    border-radius: var(--kit-radius-pill);
+    font-family: var(--kit-font-body);
+    font-size: var(--fluid-body-sm); font-weight: 600;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform var(--kit-motion-base) var(--kit-motion-ease), box-shadow var(--kit-motion-base) var(--kit-motion-ease), background var(--kit-motion-base);
+    white-space: nowrap;
+  }
+  .kit-btn--primary { background: var(--kit-color-ink); color: var(--kit-color-on-ink); }
+  .kit-btn--primary:hover { transform: translateY(-2px); box-shadow: var(--kit-elevation-2); background: var(--kit-color-accent-ink); }
+  .kit-btn--ghost { background: var(--kit-color-raised); color: var(--kit-color-ink); border-color: var(--kit-color-line); }
+  .kit-btn--ghost:hover { border-color: var(--kit-color-accent-ink); color: var(--kit-color-accent-ink); }
+
+  .ww-container { max-width: var(--kit-width-wide); margin: 0 auto; padding: var(--s-6) var(--kit-space-gutter); display: flex; flex-direction: column; gap: var(--kit-space-gutter); }
+
+  /* PANELS (Jokula structure × Wugweb Kits v4.2 tokens) */
+  .kit-panel {
+    background: var(--kit-color-raised);
+    border: 1px solid var(--kit-color-line);
+    border-radius: var(--kit-radius-card);
+    padding: clamp(20px, 3vw, 36px);
+    box-shadow: var(--kit-elevation-1);
+    overflow: hidden;
+  }
+  .kit-panel--ink { background: var(--kit-color-ink); color: var(--kit-color-on-ink); border-color: var(--kit-color-ink); }
+  .kit-panel--accent { background: var(--kit-color-accent); color: var(--kit-color-ink); border-color: transparent; }
+
+  .kit-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: var(--kit-radius-pill);
+    font-size: var(--fluid-caption); font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    background: var(--kit-color-info-soft); color: var(--kit-color-accent-ink);
+    width: fit-content;
+  }
+  .kit-pill--dark { background: rgba(255,255,255,0.12); color: #FFFFFF; }
+
+  h1.display { font-size: var(--fluid-display); font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; color: var(--kit-color-ink); }
+  .kit-panel--ink h1.display { color: var(--kit-color-on-ink); }
+  h2.section-title { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; color: var(--kit-color-ink); }
+  .kit-panel--ink h2.section-title { color: var(--kit-color-on-ink); }
+  h3.card-title { font-size: var(--fluid-h3); font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
+  .lead { font-size: var(--fluid-body-lg); color: var(--kit-color-muted); max-width: 66ch; }
+  .kit-panel--ink .lead { color: rgba(255,255,255,0.78); }
+
+  /* GRIDS */
+  .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--kit-space-gutter); }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--kit-space-gutter); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--kit-space-gutter); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--kit-space-gutter); }
+  .span-4 { grid-column: span 4; }
+  .span-5 { grid-column: span 5; }
+  .span-6 { grid-column: span 6; }
+  .span-7 { grid-column: span 7; }
+  .span-8 { grid-column: span 8; }
+  .span-12 { grid-column: span 12; }
+  .row-2 { grid-row: span 2; }
+
+  /* BREAKBAR / MARQUEE */
+  .ww-breakbar {
+    background: var(--kit-color-ink); color: var(--kit-color-on-ink);
+    border-radius: var(--kit-radius-card);
+    padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap;
+    font-size: var(--fluid-label); font-weight: 600;
+  }
+  .ww-marquee { overflow: hidden; border-radius: var(--kit-radius-card); background: var(--kit-color-ink); color: var(--kit-color-on-ink); padding: 14px 0; }
+  .ww-marquee__track { display: flex; gap: 32px; width: max-content; animation: ww-scroll 26s linear infinite; align-items: center; font-size: var(--fluid-label); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .ww-marquee__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--kit-color-accent-ink); flex-shrink: 0; }
+  @keyframes ww-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ww-marquee__track:hover { animation-play-state: paused; }
+
+  /* MEDIA CARDS (Real CDN Assets) */
+  .media-card {
+    background: var(--kit-color-raised);
+    border: 1px solid var(--kit-color-line);
+    border-radius: var(--kit-radius-card);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform var(--kit-motion-slow) var(--kit-motion-ease), box-shadow var(--kit-motion-slow) var(--kit-motion-ease), border-color var(--kit-motion-base);
+  }
+  .media-card:hover { transform: translateY(-4px); box-shadow: var(--kit-elevation-2); border-color: var(--kit-color-accent-ink); }
+  .media-card__img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; background: var(--kit-color-accent); }
+  .media-card__img--wide { aspect-ratio: 16 / 9; }
+  .media-card__body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .media-card__meta { font-size: var(--fluid-caption); color: var(--kit-color-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+
+  /* TOKEN SWATCHES */
+  .tok { border-radius: var(--kit-radius-control); padding: 14px; border: 1px solid var(--kit-color-line); min-height: 92px; display: flex; flex-direction: column; justify-content: space-between; font-size: var(--fluid-caption); }
+  .tok code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; }
+
+  /* REAL WUGWEB FOOTER */
+  .ww-footer {
+    margin-top: var(--s-8);
+    background: var(--kit-color-ink);
+    color: var(--kit-color-on-ink);
+    border-radius: var(--kit-radius-card);
+    padding: clamp(28px, 4vw, 56px);
+    display: flex; flex-direction: column; gap: var(--s-8);
+  }
+  .ww-footer__cta { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: var(--s-6); border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: var(--s-8); }
+  .ww-footer__title { font-size: clamp(1.9rem, 4vw, 3.2rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; max-width: 18ch; }
+  .ww-footer__contacts { display: flex; flex-direction: column; gap: 8px; font-size: var(--fluid-body-lg); }
+  .ww-footer__contacts a:hover { color: var(--kit-color-accent); text-decoration: underline; }
+  .ww-footer__bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--s-4); font-size: var(--fluid-body-sm); color: rgba(255,255,255,0.7); }
+  .ww-footer__links { display: flex; gap: var(--s-6); flex-wrap: wrap; }
+  .ww-footer__links a:hover { color: #FFFFFF; }
+
+  /* SUB-NAV FOR DOC JUMP */
+  .doc-strip {
+    background: var(--kit-color-raised); border: 1px solid var(--kit-color-line);
+    border-radius: var(--kit-radius-pill); padding: 6px;
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; width: fit-content; max-width: 100%;
+  }
+  .doc-strip a { padding: 8px 14px; border-radius: var(--kit-radius-pill); font-size: var(--fluid-caption); font-weight: 600; white-space: nowrap; }
+  .doc-strip a:hover { background: var(--kit-color-bg); color: var(--kit-color-accent-ink); }
+
+  @media (max-width: 991px) {
+    .ww-nav { display: none; }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .span-4, .span-5, .span-7, .span-8 { grid-column: span 6; }
+  }
+  @media (max-width: 767px) {
+    .grid-12, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .span-4, .span-5, .span-6, .span-7, .span-8, .span-12 { grid-column: span 1 !important; }
+    .row-2 { grid-row: span 1 !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- REAL WUGWEB.COM HEADER -->
+<header class="ww-header">
+  <div class="ww-header__inner">
+    <a class="ww-logo" href="https://wugweb.com/" target="_blank" rel="noopener">
+      <img src="https://i0.wp.com/cdn.wugweb.com/wp-content/uploads/2026/11/wugweb-logo.png?fit=596%2C216&ssl=1" alt="Wugweb">
+    </a>
+    <nav class="ww-nav" aria-label="Primary">
+      <a href="https://wugweb.com/">Home</a>
+      <a href="https://wugweb.com/about/">About</a>
+      <a href="https://wugweb.com/services/">Services</a>
+      <a href="https://wugweb.com/work/">Work</a>
+      <a href="https://wugweb.com/blog/">Blog</a>
+    </nav>
+    <div class="ww-actions">
+      <a class="kit-btn kit-btn--ghost" href="index.html">← Hub</a>
+      <a class="kit-btn kit-btn--primary" href="https://wugweb.com/contact-us/">Let’s Talk</a>
+    </div>
+  </div>
+</header>
+
+<main class="ww-container">
+
+  <!-- JUMP BAR -->
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <div class="doc-strip">
+      <a href="#tokens">Kits v4.2 Tokens</a>
+      <a href="#services">Services Bento</a>
+      <a href="#work">Work Grid (CDN)</a>
+      <a href="#blog">Insights Grid</a>
+      <a href="#bento-lab">Bento Patterns</a>
+      <a href="jokula-live-audit.html">Native Docs</a>
+      <a href="case-study-reference.html">Case Studies</a>
+    </div>
+    <span class="kit-pill">Real tokens: wugweb-git/Kits</span>
+  </div>
+
+  <!-- HERO (Jokula Split Hero × Wugweb Kits v4.2 + Real CDN Media) -->
+  <section class="grid-12">
+    <div class="kit-panel span-7" style="display:flex; flex-direction:column; justify-content:space-between; gap:28px;">
+      <span class="kit-pill">Digital Experience Agency · Strategy to Launch</span>
+      <div>
+        <h1 class="display">Jokula Bento &amp; Grid Patterns, Built on Wugweb Kits v4.2</h1>
+        <p class="lead" style="margin-top:16px;">Every color, radius, elevation, fluid type clamp, header/footer link, and CDN media asset below is sourced directly from <strong>wugweb-git/Kits</strong> and <strong>wugweb.com</strong> — rendered with <strong>Inter Tight</strong>.</p>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a class="kit-btn kit-btn--primary" href="#work">Explore Work Grid</a>
+        <a class="kit-btn kit-btn--ghost" href="#tokens">Inspect Kits Tokens</a>
+      </div>
+    </div>
+    <div class="media-card span-5" style="padding:0;">
+      <img class="media-card__img" style="height:100%; min-height:280px; aspect-ratio:auto;" src="https://cdn.wugweb.com/assets/site/home/home-poster.webp" alt="Wugweb Home Showcase">
+    </div>
+  </section>
+
+  <!-- BREAKBAR -->
+  <div class="ww-breakbar">
+    <span>Inter Tight (CDN woff2)</span>
+    <span>Canvas #F4F4F4 · Ink #191919 · Accent Ink #0062b8</span>
+    <span>Card Radius 12px · Control Radius 8px · Gutter 16px</span>
+  </div>
+
+  <!-- REAL KITS v4.2 TOKENS -->
+  <section id="tokens" class="kit-panel" style="display:flex; flex-direction:column; gap:20px;">
+    <div>
+      <span class="kit-pill">01 · kits-tokens v4.2</span>
+      <h2 class="section-title" style="margin-top:10px;">Verified Wugweb Design Tokens</h2>
+      <p class="lead" style="margin-top:6px;">Pulled directly from <code>themes/kits-by-wugweb/assets/css/kit-tokens.css</code> in <code>wugweb-git/Kits</code>.</p>
+    </div>
+    <div class="grid-4">
+      <div class="tok" style="background:#F4F4F4; color:#191919;"><strong>Canvas / Surface</strong><code>--kit-color-bg: #F4F4F4</code></div>
+      <div class="tok" style="background:#FFFFFF; color:#191919;"><strong>Raised Card</strong><code>--kit-color-raised: #FFFFFF</code></div>
+      <div class="tok" style="background:#191919; color:#FFFFFF;"><strong>Ink</strong><code>--kit-color-ink: #191919</code></div>
+      <div class="tok" style="background:#2E2E2E; color:#FFFFFF;"><strong>Text</strong><code>--kit-color-text: #2E2E2E</code></div>
+      <div class="tok" style="background:#636363; color:#FFFFFF;"><strong>Muted</strong><code>--kit-color-muted: #636363</code></div>
+      <div class="tok" style="background:#DFDFDF; color:#191919;"><strong>Line / Border</strong><code>--kit-color-line: #DFDFDF</code></div>
+      <div class="tok" style="background:#C6D2E0; color:#191919;"><strong>Accent</strong><code>--kit-color-accent: #C6D2E0</code></div>
+      <div class="tok" style="background:#0062b8; color:#FFFFFF;"><strong>Accent Ink / Focus</strong><code>--kit-color-accent-ink: #0062b8</code></div>
+    </div>
+  </section>
+
+  <!-- SERVICES BENTO (Jokula 12-col Asymmetric Bento × Real Wugweb CDN Assets) -->
+  <section id="services" style="display:flex; flex-direction:column; gap:16px;">
+    <div class="kit-panel" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;">
+      <div>
+        <span class="kit-pill">02 · Capabilities Bento</span>
+        <h2 class="section-title" style="margin-top:8px;">Strategy, Design, Engineering &amp; Growth</h2>
+      </div>
+      <p class="lead" style="max-width:46ch;">Jokula’s asymmetric bento rhythm adapted to Wugweb’s 12px radius cards, subtle elevation, and real CDN media posters.</p>
+    </div>
+
+    <div class="grid-12">
+      <article class="media-card span-6">
+        <img class="media-card__img media-card__img--wide" src="https://cdn.wugweb.com/assets/site/home/brand-strategy-poster.webp" alt="Brand Strategy">
+        <div class="media-card__body">
+          <span class="media-card__meta">01 · Strategy</span>
+          <h3 class="card-title">Brand Strategy &amp; Positioning</h3>
+          <p class="lead" style="font-size:var(--fluid-body-sm);">Clarity across messaging, identity systems, and market differentiation.</p>
+        </div>
+      </article>
+      <article class="media-card span-6">
+        <img class="media-card__img media-card__img--wide" src="https://cdn.wugweb.com/assets/site/home/experience-design-poster.webp" alt="Experience Design">
+        <div class="media-card__body">
+          <span class="media-card__meta">02 · Experience</span>
+          <h3 class="card-title">UI/UX &amp; Experience Design</h3>
+          <p class="lead" style="font-size:var(--fluid-body-sm);">Accessible interfaces, design systems, and high-converting digital journeys.</p>
+        </div>
+      </article>
+      <article class="media-card span-4">
+        <img class="media-card__img" src="https://cdn.wugweb.com/assets/site/home/web-app-development-poster.webp" alt="Web & App Development">
+        <div class="media-card__body">
+          <span class="media-card__meta">03 · Engineering</span>
+          <h3 class="card-title">Web &amp; App Development</h3>
+        </div>
+      </article>
+      <article class="media-card span-4">
+        <img class="media-card__img" src="https://cdn.wugweb.com/assets/site/home/martech-genai-poster.webp" alt="MarTech & GenAI">
+        <div class="media-card__body">
+          <span class="media-card__meta">04 · Automation</span>
+          <h3 class="card-title">MarTech &amp; GenAI</h3>
+        </div>
+      </article>
+      <article class="media-card span-4">
+        <img class="media-card__img" src="https://cdn.wugweb.com/assets/site/services/growth/posters/seo.webp" alt="Growth & SEO">
+        <div class="media-card__body">
+          <span class="media-card__meta">05 · Growth</span>
+          <h3 class="card-title">SEO &amp; Digital Transformation</h3>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="ww-marquee">
+    <div class="ww-marquee__track">
+      <span>Adneto</span><span class="ww-marquee__dot"></span>
+      <span>NTUC U Care Fund</span><span class="ww-marquee__dot"></span>
+      <span>Plufo</span><span class="ww-marquee__dot"></span>
+      <span>RideEV</span><span class="ww-marquee__dot"></span>
+      <span>Sadhan</span><span class="ww-marquee__dot"></span>
+      <span>Valyu AI</span><span class="ww-marquee__dot"></span>
+      <span>Adneto</span><span class="ww-marquee__dot"></span>
+      <span>NTUC U Care Fund</span><span class="ww-marquee__dot"></span>
+      <span>Plufo</span><span class="ww-marquee__dot"></span>
+      <span>RideEV</span><span class="ww-marquee__dot"></span>
+      <span>Sadhan</span><span class="ww-marquee__dot"></span>
+      <span>Valyu AI</span><span class="ww-marquee__dot"></span>
+    </div>
+  </div>
+
+  <!-- WORK GRID (Real Wugweb Portfolio CDN Assets) -->
+  <section id="work" style="display:flex; flex-direction:column; gap:16px;">
+    <div class="kit-panel kit-panel--ink" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+      <div>
+        <span class="kit-pill kit-pill--dark">03 · Selected Work Grid</span>
+        <h2 class="section-title" style="margin-top:8px;">Real Wugweb Case Studies (CDN Posters)</h2>
+      </div>
+      <a class="kit-btn kit-btn--ghost" href="case-study-reference.html">Open Case Study Ref →</a>
+    </div>
+    <div class="grid-3">
+      <article class="media-card">
+        <img class="media-card__img" src="https://cdn.wugweb.com/assets/work/crafting-digital-authority-the-adneto-website-showcase/adneto-thumb-poster.webp" alt="Adneto">
+        <div class="media-card__body"><span class="media-card__meta">Website Showcase</span><h3 class="card-title">Adneto</h3></div>
+      </article>
+      <article class="media-card">
+        <img class="media-card__img" src="https://cdn.wugweb.com/assets/work/ntuc-u-care-fund-digital-transformation-for-enhanced-member-support/ntuc-thumb-poster.webp" alt="NTUC U Care Fund">
+        <div class="media-card__body"><span class="media-card__meta">Digital Transformation</span><h3 class="card-title">NTUC U Care Fund</h3></div>
+      </article>
+      <article class="media-card">
+        <img class="media-card__img" src="https://cdn.wugweb.com/assets/work/valyu-ai-empowering-indias-workforce-with-on-demand-earned-wages/Valyu-thumb-poster.webp" alt="Valyu AI">
+        <div class="media-card__body"><span class="media-card__meta">Product &amp; Brand</span><h3 class="card-title">Valyu AI</h3></div>
+      </article>
+      <article class="media-card">
+        <img class="media-card__img" src="https://cdn.wugweb.com/assets/work/plufo/plufo-thumb-poster.webp" alt="Plufo">
+        <div class="media-card__body"><span class="media-card__meta">UX / Web</span><h3 class="card-title">Plufo</h3></div>
+      </article>
+      <article class="media-card">
+        <img class="media-card__img" src="https://cdn.wugweb.com/assets/work/rideev/RideEV-thumb-poster.webp" alt="RideEV">
+        <div class="media-card__body"><span class="media-card__meta">Mobility Brand</span><h3 class="card-title">RideEV</h3></div>
+      </article>
+      <article class="media-card">
+        <img class="media-card__img" src="https://cdn.wugweb.com/assets/work/sadhan/sadhan-thumb-poster.webp" alt="Sadhan">
+        <div class="media-card__body"><span class="media-card__meta">Digital Platform</span><h3 class="card-title">Sadhan</h3></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- BLOG / INSIGHTS GRID (Real CDN Covers) -->
+  <section id="blog" style="display:flex; flex-direction:column; gap:16px;">
+    <div class="kit-panel">
+      <span class="kit-pill">04 · Editorial / Articles Pattern</span>
+      <h2 class="section-title" style="margin-top:8px;">Insights &amp; Buyer Guides</h2>
+    </div>
+    <div class="grid-3">
+      <article class="media-card">
+        <img class="media-card__img media-card__img--wide" src="https://cdn.wugweb.com/wp-content/uploads/2026/12/buyer-cost-cover.webp" alt="Website Cost Guide">
+        <div class="media-card__body"><span class="media-card__meta">Buyer Guide</span><h3 class="card-title">Understanding Website Redesign Cost</h3></div>
+      </article>
+      <article class="media-card">
+        <img class="media-card__img media-card__img--wide" src="https://cdn.wugweb.com/wp-content/uploads/2026/12/buyer-redesign-rebuild-cover.webp" alt="Redesign vs Rebuild">
+        <div class="media-card__body"><span class="media-card__meta">Strategy</span><h3 class="card-title">Redesign vs. Rebuild: How to Decide</h3></div>
+      </article>
+      <article class="media-card">
+        <img class="media-card__img media-card__img--wide" src="https://cdn.wugweb.com/wp-content/uploads/2026/12/buyer-ux-agency-cover.webp" alt="Choosing a UX Agency">
+        <div class="media-card__body"><span class="media-card__meta">UX / Advisory</span><h3 class="card-title">How to Choose the Right UX Agency</h3></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- BENTO LAB (Jokula statement split + device mockup) -->
+  <section id="bento-lab" class="grid-12">
+    <div class="kit-panel kit-panel--accent span-5" style="display:flex; flex-direction:column; justify-content:space-between; gap:20px;">
+      <span class="kit-pill">05 · Split Feature Bento</span>
+      <div>
+        <h2 class="section-title">Desktop &amp; Mobile Ready</h2>
+        <p style="margin-top:10px; color:var(--kit-color-text);">Fluid typography clamps, 16px universal gutters, and graceful grid collapse across tablet (991px) and mobile (767px).</p>
+      </div>
+      <a class="kit-btn kit-btn--primary" href="https://wugweb.com/contact-us/">Start a Project</a>
+    </div>
+    <div class="kit-panel span-7" style="display:grid; grid-template-columns:1.2fr 0.8fr; gap:16px; align-items:center;">
+      <img src="https://cdn.wugweb.com/assets/brand/Laptop.png" alt="Wugweb Laptop Showcase">
+      <img src="https://cdn.wugweb.com/assets/brand/Mobile.png" alt="Wugweb Mobile Showcase" style="max-height:260px; margin:0 auto;">
+    </div>
+  </section>
+
+  <!-- REAL WUGWEB.COM FOOTER -->
+  <footer class="ww-footer">
+    <div class="ww-footer__cta">
+      <h2 class="ww-footer__title">Let’s build great experiences together</h2>
+      <div class="ww-footer__contacts">
+        <a href="mailto:hello@wugweb.com">hello@wugweb.com</a>
+        <a href="https://wa.me/919205996219">+91 92059 96219</a>
+      </div>
+    </div>
+    <div class="ww-footer__bottom">
+      <div class="ww-footer__links">
+        <a href="https://wugweb.com/faq/">FAQs</a>
+        <a href="https://wugweb.com/industries/">Industries</a>
+        <a href="https://wugweb.com/sitemap/">Sitemap</a>
+        <a href="https://wugweb.com/privacy-policy/">Legal &amp; Policies</a>
+      </div>
+      <span>© 2020 to 2026 Wugweb. All rights reserved.</span>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>

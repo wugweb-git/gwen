@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study Reference — Jokula × Wugweb Pattern Templates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surface: #F4F4F4;
+    --surface-jokula: #ccd3da;
+    --ink: #191919;
+    --text: #2E2E2E;
+    --muted: #636363;
+    --line: #DFDFDF;
+    --raised: #FFFFFF;
+    --accent: #C6D2E0;
+    --accent-ink: #0062b8;
+    --red: #fa6151;
+    --yellow: #eaff61;
+    --green: #4ee893;
+    --blue: #78abf7;
+    --pink: #f8b4fc;
+    --purple: #c0c6ff;
+    --gutter: 16px;
+    --radius: 12px;
+    --font: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--surface); color: var(--text); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  .top-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(25,25,25,0.95); backdrop-filter: blur(12px);
+    color: #fff; padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .top-nav__brand { font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+  .top-nav__links { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .top-nav__links a { font-size: 0.78rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.1); white-space: nowrap; }
+  .top-nav__links a:hover { background: var(--accent-ink); }
+  .top-nav__links a.hub { background: #fff; color: #191919; }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 20px var(--gutter) 48px; display: flex; flex-direction: column; gap: var(--gutter); }
+  .panel { background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px; }
+  .panel.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .panel.jokula { background: var(--surface-jokula); border-color: rgba(19,19,19,.1); }
+
+  .pill { display: inline-flex; padding: 6px 14px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; background: #eaf1fc; color: var(--accent-ink); width: fit-content; }
+  .pill.dark { background: rgba(255,255,255,0.14); color: #fff; }
+  .pill.yellow { background: var(--yellow); color: #131313; }
+  .pill.green { background: var(--green); color: #131313; }
+  .pill.pink { background: var(--pink); color: #131313; }
+  .pill.blue { background: var(--blue); color: #131313; }
+
+  h1 { font-size: clamp(2rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.04; color: var(--ink); }
+  .dark h1 { color: #fff; }
+  h2 { font-size: clamp(1.4rem, 2.8vw, 2.2rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; color: var(--ink); }
+  .dark h2 { color: #fff; }
+  h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.015em; }
+
+  .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  .span-4 { grid-column: span 4; }
+  .span-5 { grid-column: span 5; }
+  .span-6 { grid-column: span 6; }
+  .span-7 { grid-column: span 7; }
+  .span-8 { grid-column: span 8; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .cover { border-radius: 10px; aspect-ratio: 16 / 9; width: 100%; object-fit: cover; background: var(--accent); }
+  .stat { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
+  .seq { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .seq span { padding: 8px 14px; border-radius: 8px; background: var(--raised); border: 1px solid var(--line); font-size: 0.82rem; font-weight: 600; }
+  .dark .seq span { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.16); color: #fff; }
+  .checklist li { margin-left: 20px; margin-bottom: 6px; font-size: 0.92rem; }
+
+  @media (max-width: 991px) {
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .span-4, .span-5, .span-7, .span-8 { grid-column: span 6; }
+  }
+  @media (max-width: 767px) {
+    .grid-12, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 1 !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <span class="top-nav__brand">Case Study Ref</span>
+  <div class="top-nav__links">
+    <a href="index.html" class="hub">← Hub</a>
+    <a href="#anatomy">Anatomy</a>
+    <a href="#brand">Brand (Sólar)</a>
+    <a href="#ux">UX (Walmart)</a>
+    <a href="#full">Full (HÍ)</a>
+    <a href="#interactive">Interactive</a>
+    <a href="#article">Article</a>
+    <a href="jokula-live-audit.html">Native Docs</a>
+    <a href="wugweb-edition.html">Wugweb Ver</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="panel dark">
+    <span class="pill dark">3rd Deliverable · Case Study &amp; Editorial Reference</span>
+    <h1>Universal Case Study Pattern Templates</h1>
+    <p style="max-width:68ch; opacity:.82;">Synthesized from live audits of <code>jokula.com/projects/hi-website</code>, <code>/projects/a-bright-future-in-cleaning</code>, <code>/projects</code>, and <code>/articles/is-user-experience-a-matter-of-life-and-death</code> — paired with real Wugweb CDN imagery and <strong>Inter Tight</strong> typography.</p>
+  </section>
+
+  <!-- ANATOMY -->
+  <section id="anatomy" class="panel jokula">
+    <span class="pill">00 · Universal Case Study Anatomy</span>
+    <h2>Every Jokula Case Study Follows This Spine</h2>
+    <div class="seq">
+      <span>1. Project Hero (<code>section_project-hero</code>)</span>
+      <span>2. Scope Badges</span>
+      <span>3. 3–5× Statement Split (<code>grid-12</code>)</span>
+      <span>4. Full-Bleed Visual Proof</span>
+      <span>5. Impact Stats (<code>section_stats</code>)</span>
+      <span>6. Next Project (<code>section_next-project.grid-12</code>)</span>
+    </div>
+  </section>
+
+  <!-- VARIANT 1: BRAND -->
+  <section id="brand" class="panel">
+    <div class="grid-12" style="align-items:center;">
+      <div class="span-6" style="display:flex; flex-direction:column; gap:12px;">
+        <span class="pill yellow">Variant 1 · Brand &amp; Visual Identity</span>
+        <h2>Sólar — "A Bright Future in Cleaning"</h2>
+        <p><strong>Audited live:</strong> 8 sections · 3× <code>section_statement.grid-12</code> · Next Project band.</p>
+        <p><strong>Use case:</strong> Rebrands, identity systems, photography-led launches where visual craft carries the narrative.</p>
+        <div class="seq"><span>The story</span><span>Branding</span><span>Digital identity</span><span>Next project</span></div>
+      </div>
+      <div class="span-6">
+        <img class="cover" src="https://cdn.wugweb.com/assets/work/rideev/RideEV-thumb-poster.webp" alt="Brand Case Study Example">
+      </div>
+    </div>
+  </section>
+
+  <!-- VARIANT 2: UX / ENTERPRISE -->
+  <section id="ux" class="panel">
+    <div class="grid-12" style="align-items:center;">
+      <div class="span-6">
+        <img class="cover" src="https://cdn.wugweb.com/assets/work/valyu-ai-empowering-indias-workforce-with-on-demand-earned-wages/Valyu-thumb-poster.webp" alt="UX Enterprise Example">
+      </div>
+      <div class="span-6" style="display:flex; flex-direction:column; gap:12px;">
+        <span class="pill blue">Variant 2 · UX / Enterprise Product</span>
+        <h2>Walmart — Comprehensive Advertising Ecosystem</h2>
+        <p><strong>Use case:</strong> Complex SaaS, internal tools, dashboards, and B2B workflows where clarity and before/after flows matter most.</p>
+        <div class="grid-2">
+          <div class="card"><h3>Challenge Framing</h3><p style="font-size:.86rem; color:var(--muted);">5-col sticky title + 7-col problem statement.</p></div>
+          <div class="card"><h3>Solution Modules</h3><p style="font-size:.86rem; color:var(--muted);">Step-by-step segmentation &amp; onboarding wins.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VARIANT 3: FULL END-TO-END -->
+  <section id="full" class="panel">
+    <span class="pill green">Variant 3 · Full End-to-End (HÍ Website)</span>
+    <h2>HÍ — "Accessible design for higher education"</h2>
+    <p><strong>Audited live:</strong> 11 sections · 5× <code>section_statement.grid-12</code> · <code>section_stats</code> · <code>section_next-project.grid-12</code>.</p>
+    <img class="cover" style="max-height:360px;" src="https://cdn.wugweb.com/assets/work/ntuc-u-care-fund-digital-transformation-for-enhanced-member-support/ntuc-thumb-poster.webp" alt="Full Digital Transformation Example">
+    <div class="grid-4">
+      <div class="card"><span class="stat">11</span><span>Total Sections</span></div>
+      <div class="card"><span class="stat">5×</span><span>12-Col Statements</span></div>
+      <div class="card"><span class="stat">AA+</span><span>Accessibility Focus</span></div>
+      <div class="card"><span class="stat">100%</span><span>Responsive Grid</span></div>
+    </div>
+  </section>
+
+  <!-- VARIANT 4: INTERACTIVE -->
+  <section id="interactive" class="panel">
+    <div class="grid-12" style="align-items:center;">
+      <div class="span-7" style="display:flex; flex-direction:column; gap:12px;">
+        <span class="pill pink">Variant 4 · Interactive Showcase</span>
+        <h2>Volcano Express — "Accessible doesn't mean boring"</h2>
+        <p><strong>Use case:</strong> Immersive launches, motion-rich microsites, and high-engagement consumer experiences.</p>
+        <div class="seq"><span>Design for the masses</span><span>Before the design ever happens</span><span>Make it alive</span></div>
+      </div>
+      <div class="span-5">
+        <img class="cover" src="https://cdn.wugweb.com/assets/work/crafting-digital-authority-the-adneto-website-showcase/adneto-thumb-poster.webp" alt="Interactive Showcase Example">
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL / ARTICLE CASE -->
+  <section id="article" class="panel">
+    <span class="pill">Variant 5 · Editorial / Long-Form Article</span>
+    <h2>"Is User Experience a Matter of Life and Death?"</h2>
+    <p><strong>Audited live:</strong> 3 core sections using <code>grid-12</code>, <code>breakbar</code>, <code>marquee</code>, and <code>panel_content</code>.</p>
+    <div class="grid-3">
+      <div class="card"><h3>Header Block</h3><p style="font-size:.86rem; color:var(--muted);">Category pill, high-impact title, author &amp; reading time.</p></div>
+      <div class="card"><h3>12-Col Reading Spine</h3><p style="font-size:.86rem; color:var(--muted);">68ch body measure flanked by sticky TOC or pull-quotes.</p></div>
+      <div class="card"><h3>Related Strip</h3><p style="font-size:.86rem; color:var(--muted);">Breakbar divider + 3-card next-read bento.</p></div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section class="panel dark">
+    <h2>Pre-Launch Case Study Checklist</h2>
+    <ul class="checklist">
+      <li>Hero fits within viewport height on desktop and mobile (<code>100svh</code> / <code>100dvh</code>).</li>
+      <li>Every statement block uses a clean 5/7 or 4/8 split on desktop and collapses to 1 col below <code>767px</code>.</li>
+      <li>Fonts loaded via <code>Inter Tight</code> (weights 300–900) with crisp negative tracking on display headings.</li>
+      <li>All images use real optimized CDN URLs (<code>.webp</code>) with defined <code>aspect-ratio</code> to avoid CLS.</li>
+      <li>Ends with a high-contrast <code>Next Project</code> / CTA card driving the user forward.</li>
+    </ul>
+  </section>
+
+</main>
+</body>
+</html>
