@@ -3,92 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jokula × Wugweb — Pattern Library Hub</title>
+<title>Jokula × Wugweb — Original Pattern Library (Inter Tight)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #F4F4F4;
-    --raised: #FFFFFF;
-    --ink: #191919;
-    --text: #2E2E2E;
-    --muted: #636363;
-    --line: #DFDFDF;
-    --accent-ink: #0062b8;
-    --radius: 12px;
-    --font: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #ccd3da; color: #131313; padding: 24px 16px 48px;
+    -webkit-font-smoothing: antialiased;
   }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.55; padding: 20px 16px 56px; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
-  header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-  header img { height: 34px; }
-  .hero { background: var(--ink); color: #fff; border-radius: var(--radius); padding: clamp(28px, 5vw, 52px); }
-  .pill { display: inline-flex; padding: 6px 14px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(255,255,255,0.14); color: #fff; margin-bottom: 16px; }
-  h1 { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; margin-bottom: 12px; }
-  .hero p { color: rgba(255,255,255,0.78); max-width: 62ch; font-size: 1.05rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-  .card {
-    background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 24px; text-decoration: none; color: inherit;
-    display: flex; flex-direction: column; gap: 10px;
-    transition: transform .2s cubic-bezier(.2,.7,.2,1), box-shadow .2s, border-color .2s;
+  .wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .hero { background: #131313; color: #f8f8f8; border-radius: 8px; padding: clamp(24px, 5vw, 48px); }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 10px; }
+  .hero p { opacity: .8; max-width: 60ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  a.card {
+    background: #f8f8f8; border-radius: 8px; padding: 24px; text-decoration: none; color: #131313;
+    display: flex; flex-direction: column; gap: 8px; border: 1px solid rgba(19,19,19,.08);
+    transition: transform .18s ease, box-shadow .18s ease;
   }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(20,20,20,.10); border-color: var(--accent-ink); }
-  .badge { display: inline-flex; width: fit-content; padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; background: #eaf1fc; color: var(--accent-ink); }
-  .badge.dark { background: #191919; color: #fff; }
-  .badge.green { background: #f0fdf4; color: #15803d; }
-  .badge.amber { background: #fff6e0; color: #8a5a00; }
-  .card h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
-  .card p { font-size: 0.92rem; color: var(--muted); flex: 1; }
-  .card span.cta { font-size: 0.85rem; font-weight: 600; color: var(--accent-ink); }
-  footer { text-align: center; font-size: 0.82rem; color: var(--muted); padding-top: 12px; border-top: 1px solid var(--line); }
+  a.card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(19,19,19,.14); }
+  .tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px; background: #131313; color: #f8f8f8; width: fit-content; }
+  .tag.yellow { background: #eaff61; color: #131313; }
+  .tag.blue { background: #78abf7; color: #131313; }
+  .tag.green { background: #4ee893; color: #131313; }
+  a.card h2 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
+  a.card p { font-size: 0.9rem; opacity: .78; flex: 1; }
+  a.card span.go { font-size: 0.85rem; font-weight: 700; margin-top: 6px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <img src="https://i0.wp.com/cdn.wugweb.com/wp-content/uploads/2026/11/wugweb-logo.png?fit=596%2C216&ssl=1" alt="Wugweb">
-    <a href="https://github.com/wugweb-git/gwen" style="font-size:0.88rem; font-weight:600; color:#0062b8; text-decoration:none;">GitHub Repo →</a>
-  </header>
-
   <section class="hero">
-    <span class="pill">4 Consolidated HTMLs · Inter Tight · Live on GitHub Pages</span>
-    <h1>Jokula × Wugweb Pattern Library</h1>
-    <p>Cleanly merged and organized into 4 focused HTML5 references — live 9-page jokula.com audit, full merged Jokula library, Wugweb Kits v4.2 edition with real CDN media, and case study templates.</p>
+    <h1>Jokula × Wugweb — All 4 Pattern HTMLs</h1>
+    <p>Your exact original HTML files preserved intact (structure, layouts, and visual mockups untouched), standardized to <strong>Inter Tight</strong> font.</p>
   </section>
-
   <section class="grid">
-    <a class="card" href="jokula-live-audit.html">
-      <span class="badge dark">01 · Live Audit</span>
-      <h3>jokula-live-audit.html</h3>
-      <p>9-page jokula.com audit, real production CSS tokens (#ccd3da, #131313, accents), grid primitives, bento compositions, sequences &amp; responsive specs.</p>
-      <span class="cta">Open Live Audit →</span>
+    <a class="card" href="jokula-all-patterns.html">
+      <span class="tag yellow">1 · All Patterns</span>
+      <h2>Jokula.com — All Patterns</h2>
+      <p>Your original <code>jokula-native (3).html</code> visual mockup deck (Homepage, Case Studies, Services, Articles, Contact, 404).</p>
+      <span class="go">Open →</span>
     </a>
     <a class="card" href="jokula-library.html">
-      <span class="badge amber">02 · Merged Library</span>
-      <h3>jokula-library.html</h3>
-      <p>Merged jokula-native (4).html + jokula-patterns-complete (5).html — 28 sections covering structure, typography, components, pages &amp; legacy appendix.</p>
-      <span class="cta">Open Jokula Library →</span>
+      <span class="tag">2 · Complete Library</span>
+      <h2>Jokula Library (Merged)</h2>
+      <p>Your original <code>jokula-native (4).html</code> merged with unique legacy sections from <code>jokula-patterns-complete (5).html</code> (28 sections).</p>
+      <span class="go">Open →</span>
     </a>
-    <a class="card" href="wugweb-edition.html">
-      <span class="badge">03 · Wugweb Kits v4.2</span>
-      <h3>wugweb-edition.html</h3>
-      <p>Real kits-tokens v4.2 (#F4F4F4, #191919, #0062b8), real wugweb.com header &amp; footer, Inter Tight CDN font &amp; real cdn.wugweb.com media.</p>
-      <span class="cta">Open Wugweb Edition →</span>
+    <a class="card" href="wugweb-all-patterns.html">
+      <span class="tag blue">3 · Wugweb Style</span>
+      <h2>Jokula Patterns — Wugweb Style</h2>
+      <p>Your original <code>wugweb-version (4).html</code> visual mockup deck matching All Patterns, updated to Inter Tight.</p>
+      <span class="go">Open →</span>
     </a>
-    <a class="card" href="case-study-reference.html">
-      <span class="badge green">04 · Case Studies</span>
-      <h3>case-study-reference.html</h3>
-      <p>Universal anatomy + 5 variants: Brand (Sólar), UX/Enterprise (Walmart), Full (HÍ), Interactive (Volcano Express) &amp; Editorial Article.</p>
-      <span class="cta">Open Case Studies →</span>
+    <a class="card" href="case-study-ref.html">
+      <span class="tag green">4 · Case Study Ref</span>
+      <h2>Case Study Reference</h2>
+      <p>Your original <code>case-study-ref (4).html</code> — universal anatomy + 4 full case study templates (Brand, UX, Full, Interactive).</p>
+      <span class="go">Open →</span>
     </a>
   </section>
-
-  <footer>
-    Audited from jokula.com · Tokens from wugweb-git/Kits · Media from cdn.wugweb.com · © 2020 to 2026 Wugweb
-  </footer>
 </div>
 </body>
 </html>
